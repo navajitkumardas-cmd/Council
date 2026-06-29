@@ -1,0 +1,3 @@
+email,name,company,role,custom_note
+jane.smith@example.com,Jane Smith,Acme Robotics,Senior Backend Engineer,I saw the Series B announcement and your post about scaling the fleet control plane — would love to talk.
+ravi.kumar@example.com,Ravi Kumar,Beacon Health,Full-Stack Engineer,Your team's writeup on the patient-records migration was the cleanest postmortem I've read this year.

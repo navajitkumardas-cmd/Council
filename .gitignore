@@ -1,0 +1,21 @@
+# Secrets / OAuth
+credentials.json
+token.json
+.env
+
+# Local state
+outreach/outreach.db
+outreach/recipients.csv
+outreach/cv.pdf
+outreach/*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# OS
+.DS_Store
