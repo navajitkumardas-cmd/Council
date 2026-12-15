@@ -10,10 +10,11 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter  # noqa: F401
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "pipeline"))
 from lib.core import fbm  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 W, H = 1920, 1080
 OUT = os.path.join(os.path.dirname(__file__), "..", "build", "locations")
@@ -361,34 +362,183 @@ def freeway_dawn():
     return dict(sky=sky, sun=sun, hills=hills, ground=ground, road=rd, rails=rails), dict(grain=0.04, halation=0.3, vignette=0.2)
 
 
-def neon_street():
-    bg = gradient([(0, "#051014"), (0.5, "#0c2a2c"), (1, "#061012")], seed=41)
-    signs = layer()
-    d = ImageDraw.Draw(signs)
-    rnd = np.random.default_rng(42)
-    spots = []
-    for i in range(26):
-        side = -1 if i % 2 else 1
-        t = rnd.uniform(0.05, 1)
-        x = W / 2 + side * (120 + 780 * t) + rnd.uniform(-40, 40)
-        y = 520 - 380 * t + rnd.uniform(-60, 60)
-        w, h = 60 + 260 * t, 30 + 110 * t
-        c = ["#ff3c48", "#ff9a3c", "#3cf0d8", "#ffd45a", "#ff5fb0"][int(rnd.integers(5))]
-        d.rectangle([x - w / 2, y - h / 2, x + w / 2, y + h / 2], fill=hx(c, 70))
-        neon_sign(d, x - w / 2, y - h / 2, w, h, c, seed=i)
-        spots.append((x, y, w * 0.6, c, 90))
-    signs = glow(signs, spots, blur=40)
-    walls = layer()
-    d = ImageDraw.Draw(walls)
-    d.polygon([(0, 0), (700, 380), (700, 700), (0, H)], fill=hx("#0a1416", 200))
-    d.polygon([(W, 0), (1220, 380), (1220, 700), (W, H)], fill=hx("#0a1416", 200))
-    ground = layer()
-    d = ImageDraw.Draw(ground)
-    d.polygon([(700, 700), (1220, 700), (W, H), (0, H)], fill=hx("#0d1a1c"))
-    wet = water(Image.alpha_composite(bg, signs), 700, tint="#081415", seed=43, ripple=3)
-    wet.putalpha(Image.fromarray((np.asarray(wet.split()[3]).astype(np.float32) * 0.65).astype(np.uint8)))
-    return dict(bg=bg, signs=signs, walls=walls, ground=ground, wet=wet), dict(grain=0.09, halation=0.6)
+def _mixc(a, b, t):
+    a, b = hx(a) if isinstance(a, str) else a, hx(b) if isinstance(b, str) else b
+    t = max(0.0, min(1.0, t))
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)) + (255,)
 
+
+def _glyphs(d, box, col, rnd, vertical=True):
+    """Abstract neon glyphs (no letters): rings, chevrons, bars, stars."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    n = int(rnd.integers(2, 5))
+    lw = max(1, int(min(w, h) * 0.08))
+    for k in range(n):
+        if vertical:
+            cx, cy, r = (x0 + x1) / 2, y0 + (k + 0.5) * h / n, min(w, h / n) * 0.32
+        else:
+            cx, cy, r = x0 + (k + 0.5) * w / n, (y0 + y1) / 2, min(h, w / n) * 0.32
+        kind = int(rnd.integers(4))
+        if kind == 0:
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=lw)
+        elif kind == 1:
+            d.line([(cx - r, cy + r * 0.5), (cx, cy - r * 0.6), (cx + r, cy + r * 0.5)], fill=col, width=lw)
+        elif kind == 2:
+            d.line([(cx - r, cy), (cx + r, cy)], fill=col, width=lw)
+            d.line([(cx, cy - r), (cx, cy + r)], fill=col, width=lw)
+        else:
+            d.rectangle([cx - r * 0.7, cy - r * 0.7, cx + r * 0.7, cy + r * 0.7], outline=col, width=lw)
+
+
+def neon_street():
+    """v2: a one-point-perspective neon street in the beach city, after rain.
+    Deep facades with lit windows and shopfronts, blade signs with abstract
+    glyphs, cables, a hanging signal, steam, and a wet road that smears every
+    light into long reflections."""
+    from lib2d import paint as Pn
+    S = Pn.Street(vp=(960, 470), cam_h=1.7, f=1050)
+    rnd = np.random.default_rng(41)
+    fog = "#3a1d4a"
+    sky = gradient([(0, "#040b12"), (0.3, "#0b2230"), (0.44, "#3a1a46"), (0.5, "#7a2a5a")], seed=41)
+    sky = glow(sky, [(960, 470, 260, "#ff4fa0", 90), (960, 470, 120, "#ffb36a", 80)], blur=90)
+    far = skyline(476, 0, 30, 150, 14, 40, "#24123a", seed=44, win=["#ff9ad0", "#7ff0ff", "#ffd08a"], win_p=0.3, x0=780, x1=1140)
+    far = glow(far, [(960, 450, 200, "#ff6fb0", 50)], blur=60)
+    bld, lit, refl = layer(), layer(), layer()
+    db, dl, dr = ImageDraw.Draw(bld), ImageDraw.Draw(lit), ImageDraw.Draw(refl)
+    signs_glow, refl_glow = [], []
+    wins = [hx("#ffd08a", 210), hx("#7ff0ff", 170), hx("#ff9ad0", 170), hx("#fff1c8", 220)]
+    neon = ["#ff3c6a", "#3cf0d8", "#ffd45a", "#ff5fd0", "#7a7aff", "#ff9a3c"]
+    segs = []
+    for side in (-1, 1):
+        segs.append((side, 1.2, 9.5, 60.0))  # the near corner building: dark, few lights
+        z = 10.0
+        while z < 240:
+            ln = float(rnd.uniform(9, 22))
+            segs.append((side, z, z + ln, float(rnd.uniform(12, 46)) * (1.0 if rnd.random() > 0.2 else 1.6)))
+            z += ln + float(rnd.uniform(0, 1.5))
+    for side, z0, z1, h in sorted(segs, key=lambda q: -q[1]):  # far to near
+        x = side * 7.5
+        t = min(1.0, z0 / 200)
+        base = ["#14202a", "#1d1530", "#162a2c", "#231a2a"][int(rnd.integers(4))]
+        near = z0 < 5
+        S.facade(db, x, z0, z1, h, _mixc(base if not near else "#080b10", fog, t * 0.85), side_fill=_mixc("#0c1218", fog, t * 0.8),
+                 win=[c[:3] + (int(c[3] * (1 - t * 0.5) * (0.5 if near else 1)),) for c in wins], rnd=rnd, win_p=0.38 if not near else 0.1,
+                 shop=None if near else _mixc(["#ffcf8a", "#9ff6ff", "#ff9ac8"][int(rnd.integers(3))], fog, t * 0.5)[:3] + (200,))
+        for zz in np.linspace(z0 + 0.3, z1 - 0.3, max(2, int((z1 - z0) / 1.6))):  # shopfront mullions
+            db.line([S.p(x, 0.3, zz), S.p(x, 3.0, zz)], fill=_mixc("#05070a", fog, t * 0.7), width=max(1, int(40 / zz)))
+        # cornice line
+        S.quad(db, [(x, h - 0.6, z0), (x, h, z0), (x, h, z1), (x, h - 0.6, z1)], _mixc("#2c3a44", fog, t * 0.8))
+        # awning over the shop
+        aw = _mixc(["#c23a5a", "#2a8a8a", "#d08a2a"][int(rnd.integers(3))], fog, t * 0.6)
+        S.quad(db, [(x, 3.3, z0 + 0.5), (x - side * 1.6, 2.8, z0 + 0.5), (x - side * 1.6, 2.8, z1 - 0.5), (x, 3.3, z1 - 0.5)], aw)
+        # lights reflected in the road (same geometry, mirrored below the ground)
+        for zz in np.linspace(z0 + 0.5, z1 - 0.5, 4):
+            a0, b0 = S.p(x, -0.3, zz), S.p(x, -3.0, zz)
+            dr.line([a0, b0], fill=hx("#ffcf8a", int(90 * (1 - t))), width=max(1, int(8 * (1 - t))))
+        # blade signs
+        if rnd.random() < 0.8 and 8 < z0 < 160:
+            zz = z0 + float(rnd.uniform(1, max(1.5, z1 - z0 - 1)))
+            y0 = float(rnd.uniform(4.5, 8))
+            y1 = y0 + float(rnd.uniform(4, 9))
+            c = neon[int(rnd.integers(len(neon)))]
+            S.blade(dl, x, y0, y1, zz, 1.4, hx("#0a0a12", 255))
+            pa, pb = S.p(x - side * 0.15, y1 - 0.2, zz), S.p(x - side * 1.25, y0 + 0.2, zz)
+            box = [min(pa[0], pb[0]), min(pa[1], pb[1]), max(pa[0], pb[0]), max(pa[1], pb[1])]
+            dl.rectangle(box, outline=hx(c), width=max(1, int((box[2] - box[0]) * 0.07)))
+            _glyphs(dl, box, hx(c), rnd)
+            cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+            signs_glow.append((cx, cy, (box[3] - box[1]) * 0.6, c, int(110 * (1 - t * 0.6))))
+            # mirrored in the wet road
+            ra, rb = S.p(x - side * 0.7, -y0, zz), S.p(x - side * 0.7, -y1, zz)
+            dr.line([ra, rb], fill=hx(c, int(150 * (1 - t * 0.5))), width=max(2, int(box[2] - box[0]) // 2))
+        # wide sign band over the shop
+        if rnd.random() < 0.5 and 8 < z0 < 120:
+            c = neon[int(rnd.integers(len(neon)))]
+            pa, pb = S.p(x, 4.4, z0 + 1.5), S.p(x, 3.5, min(z1, z0 + 7))
+            box = [min(pa[0], pb[0]), min(pa[1], pb[1]), max(pa[0], pb[0]), max(pa[1], pb[1])]
+            if box[2] - box[0] > 48 and box[3] - box[1] > 14:
+                neon_sign(dl, box[0], box[1], box[2] - box[0], box[3] - box[1], c, seed=int(z0))
+                signs_glow.append(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, (box[2] - box[0]) * 0.5, c, 70))
+    lit = glow(lit, signs_glow, blur=26)
+    # ground: road, sidewalks, curbs, lane marks, crosswalk, manholes
+    ground = layer()
+    dg = ImageDraw.Draw(ground)
+    S.quad(dg, [(-7.5, 0, 0.6), (7.5, 0, 0.6), (7.5, 0, 400), (-7.5, 0, 400)], hx("#0b1116"))
+    S.quad(dg, [(-5.0, 0, 0.6), (5.0, 0, 0.6), (5.0, 0, 400), (-5.0, 0, 400)], hx("#0d1a20"))
+    for sx in (-5.0, 5.0):
+        S.quad(dg, [(sx, 0, 0.6), (sx + 0.2 * np.sign(sx), 0, 0.6), (sx + 0.2 * np.sign(sx), 0, 400), (sx, 0, 400)], hx("#3a4650"))
+    for k in range(40):
+        za = 3 + k * 6
+        S.quad(dg, [(-0.08, 0, za), (0.08, 0, za), (0.08, 0, za + 3), (-0.08, 0, za + 3)], hx("#e8d08a", 200))
+    for k in range(9):
+        xa = -4.4 + k * 1.0
+        S.quad(dg, [(xa, 0, 2.2), (xa + 0.55, 0, 2.2), (xa + 0.55, 0, 4.0), (xa, 0, 4.0)], hx("#d8dde0", 170))
+    for zz in (14, 42):
+        c = S.p(1.5, 0, zz)
+        rx = 0.5 * S.f / zz
+        dg.ellipse([c[0] - rx, c[1] - rx * 0.12, c[0] + rx, c[1] + rx * 0.12], fill=hx("#1d2a30"))
+    # wet road: reflections smeared downward, a few bright puddles
+    sky_ref = sky.crop((0, 0, W, 470)).transpose(Image.FLIP_TOP_BOTTOM).resize((W, H - 470))
+    wet = layer()
+    wet.paste(sky_ref, (0, 470))
+    wet = Image.alpha_composite(wet, refl)
+    lit_ref = lit.crop((0, 0, W, 470)).transpose(Image.FLIP_TOP_BOTTOM)
+    wet.alpha_composite(lit_ref.resize((W, int((H - 470) * 1.0))), (0, 470))
+    wet = Pn.vsmear(wet.filter(ImageFilter.GaussianBlur(3)), 470, length=90, strength=0.85)
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).polygon([S.p(-7.5, 0, 0.6), S.p(7.5, 0, 0.6), S.p(7.5, 0, 400), S.p(-7.5, 0, 400)], fill=150)
+    pud = Image.new("L", (W, H), 0)
+    dp = ImageDraw.Draw(pud)
+    for _ in range(14):
+        zz, xx = float(rnd.uniform(3, 40)), float(rnd.uniform(-4.5, 4.5))
+        c = S.p(xx, 0, zz)
+        rx = float(rnd.uniform(0.6, 1.8)) * S.f / zz
+        dp.ellipse([c[0] - rx, c[1] - rx * 0.1, c[0] + rx, c[1] + rx * 0.1], fill=105)
+    m = ImageChops.add(m, pud.filter(ImageFilter.GaussianBlur(4)))
+    wet.putalpha(ImageChops.multiply(wet.split()[3], m))
+    # overhead: cables, string lights, a hanging signal
+    over = layer()
+    do = ImageDraw.Draw(over)
+    bulbs = []
+    for k, (zz, hh) in enumerate(((9, 9.5), (16, 11), (27, 12), (44, 12.5), (70, 13))):
+        a0, b0 = S.p(-7.5, hh, zz), S.p(7.5, hh, zz)
+        pts = [(a0[0] + (b0[0] - a0[0]) * t, a0[1] + (b0[1] - a0[1]) * t + math.sin(t * math.pi) * 900 / zz * 0.9) for t in np.linspace(0, 1, 24)]
+        do.line(pts, fill=hx("#05070a"), width=max(1, int(30 / zz)))
+        if k in (1, 2, 3):
+            for pnt in pts[2:-2:2]:
+                r = max(1.5, 30 / zz)
+                do.ellipse([pnt[0] - r, pnt[1] - r + 2, pnt[0] + r, pnt[1] + r + 2], fill=hx("#ffe2a0"))
+                bulbs.append((pnt[0], pnt[1] + 2, r * 3, "#ffc27a", 90))
+    sig = S.p(0, 10.5, 22)
+    sw = 0.45 * S.f / 22
+    do.rectangle([sig[0] - sw / 2, sig[1], sig[0] + sw / 2, sig[1] + sw * 2.6], fill=hx("#0a0c10"))
+    do.ellipse([sig[0] - sw * 0.3, sig[1] + sw * 0.2, sig[0] + sw * 0.3, sig[1] + sw * 0.8], fill=hx("#ff2a3a"))
+    bulbs.append((sig[0], sig[1] + sw * 0.5, sw * 1.6, "#ff2a3a", 160))
+    over = glow(over, bulbs, blur=14)
+    # steam from a manhole, mid street
+    steam = layer()
+    ds = ImageDraw.Draw(steam)
+    c = S.p(1.5, 0, 14)
+    for k in range(26):
+        t = k / 25
+        r = 18 + 140 * t
+        ds.ellipse([c[0] - r + 60 * t * math.sin(k), c[1] - 40 - 520 * t - r * 0.6, c[0] + r + 60 * t * math.sin(k), c[1] - 40 - 520 * t + r * 0.6],
+                   fill=(220, 210, 235, int(60 * (1 - t))))
+    steam = steam.filter(ImageFilter.GaussianBlur(22))
+    # foreground silhouettes: signal pole + lamp (left), palm (right)
+    fg = layer()
+    df = ImageDraw.Draw(fg)
+    df.rectangle([150, 120, 176, H], fill=hx("#030406"))
+    df.rectangle([176, 160, 520, 178], fill=hx("#030406"))
+    df.rectangle([470, 178, 520, 320], fill=hx("#06080c"))
+    for k, cc in enumerate(("#3a0a0a", "#3a2a0a", "#0aff9a")):
+        df.ellipse([480, 188 + k * 44, 510, 218 + k * 44], fill=hx(cc))
+    palm2d(df, 1830, 1100, 980, hx("#030406"), lean=-0.08, seed=9, fronds=10)
+    fg = glow(fg, [(495, 291, 40, "#2affb0", 150)], blur=18)
+    haze_l = Pn.radial((W, H), (960, 470), (900, 420), hx("#ff6fb0"), a0=70)
+    return dict(sky=sky, far=far, haze=haze_l, buildings=bld, signs=lit, ground=ground, wet=wet, steam=steam, overhead=over, fg=fg), \
+        dict(grain=0.08, halation=0.6)
 
 def petrol_station_3am():
     bg = gradient([(0, "#02040a"), (0.7, "#0a1020"), (1, "#0d1424")], seed=51)
@@ -504,34 +654,148 @@ def hospital_room():
     return dict(wall=wall, window=win, floor=floor, curtain=curtain), dict(grain=0.05, halation=0.15, vignette=0.25)
 
 
-def moth_lot():
-    """V5/V9: the empty lot, a giant flame pulsing with the beat, ash falling."""
-    bg = gradient([(0, "#050204"), (0.6, "#120406"), (1, "#060203")], seed=91)
-    flame = layer()
-    d = ImageDraw.Draw(flame)
-    cx, base = 1240, 860
-    rnd = np.random.default_rng(92)
-    for k in range(70):
-        t = k / 70
-        r = 260 * (1 - t) + 30
-        x = cx + rnd.uniform(-60, 60) * (1 - t) + math.sin(t * 9) * 40 * t
-        y = base - t * 640
-        c = ["#ffe39a", "#ffb43a", "#ff5a24", "#c81a3a"][min(3, int(t * 4 + rnd.uniform(0, 0.8)))]
-        d.ellipse([x - r * 0.5, y - r * 0.7, x + r * 0.5, y + r * 0.4], fill=hx(c, 90))
-    flame = flame.filter(ImageFilter.GaussianBlur(14))
-    flame = glow(flame, [(cx, base - 250, 500, "#ff6a2a", 110), (cx, base - 120, 260, "#ffd27a", 160)], blur=80)
-    ground = layer()
-    d = ImageDraw.Draw(ground)
-    d.polygon([(0, 840), (W, 820), (W, H), (0, H)], fill=hx("#0a0506"))
-    d.ellipse([cx - 700, 800, cx + 700, 980], fill=hx("#3a1208", 160))
-    ash = layer()
-    d = ImageDraw.Draw(ash)
-    for _ in range(500):
-        x, y = rnd.uniform(0, W), rnd.uniform(0, H)
-        r = rnd.uniform(0.8, 3.2)
-        d.ellipse([x - r, y - r, x + r, y + r], fill=(200, 180, 170, int(rnd.uniform(40, 160))))
-    return dict(bg=bg, flame=flame, ground=ground, ash=ash), dict(grain=0.09, halation=0.7)
+def _flame(d, cx, base, h, w, col, rnd, tongues=7):
+    """One flame layer: a teardrop body with licking tongues on top."""
+    pts = []
+    N = 90
+    for k in range(N + 1):
+        t = k / N  # 0..1 around: left base -> tip(s) -> right base
+        a = math.pi * t
+        r = math.sin(a)
+        x = cx - w * math.cos(a) * (0.55 + 0.45 * (1 - r))
+        lick = 0.0
+        for j in range(tongues):
+            u = (t * tongues - j)
+            lick += math.exp(-((u - 0.5) * 3.2) ** 2) * rnd.uniform(0.35, 1.0) * (0.4 + 0.6 * r)
+        y = base - h * (0.18 + 0.55 * r ** 1.6 + 0.45 * lick * r)
+        pts.append((x + rnd.uniform(-w, w) * 0.03, y))
+    pts += [(cx + w * 0.55, base), (cx + w * 0.3, base + w * 0.12), (cx - w * 0.3, base + w * 0.12), (cx - w * 0.55, base)]
+    d.polygon(pts, fill=col)
 
+
+def moth_lot():
+    """v2 (V5/V9): the empty lot under the freeway at 3am. One sodium lamp with
+    moths circling it, a torn chain-link fence, cracked asphalt and weeds, the
+    distant city, and the giant flame pulsing with the beat, raining embers."""
+    from lib2d import paint as Pn
+    rnd = np.random.default_rng(91)
+    R = __import__("random").Random(91)
+    sky = gradient([(0, "#040208"), (0.45, "#120612"), (0.6, "#2a0c16"), (0.64, "#3a1418")], seed=91)
+    sky = stars(sky, 120, seed=92, ymax=0.4, col="#ffd9c8")
+    city = skyline(650, 0, 40, 170, 30, 90, "#14070c", seed=93, win=["#ffb06a", "#ff6a5a"], win_p=0.12)
+    city = glow(city, [(600, 640, 500, "#ff5a2a", 40)], blur=80)
+    # the freeway overpass crossing the sky (upper left), pillars down to the lot
+    over = layer()
+    do = ImageDraw.Draw(over)
+    do.polygon([(0, 210), (1100, 330), (1100, 380), (0, 290)], fill=hx("#08040a"))
+    do.polygon([(0, 290), (1100, 380), (1100, 392), (0, 304)], fill=hx("#1a0c10"))
+    for x in (130, 520, 880):
+        yt = 290 + x * 0.082
+        do.polygon([(x - 34, yt), (x + 34, yt), (x + 26, 700), (x - 26, 700)], fill=hx("#0a0508"))
+    for x in range(40, 1100, 170):
+        y = 205 + x * 0.109
+        do.line([(x, y), (x, y - 40)], fill=hx("#08040a"), width=4)
+        do.ellipse([x - 6, y - 46, x + 6, y - 38], fill=hx("#ffb45a"))
+    over = glow(over, [(x, 165 + x * 0.109, 26, "#ff9a3a", 140) for x in range(40, 1100, 170)], blur=16)
+    # ground: cracked asphalt, faded bay lines, weeds, light pools
+    ground = gradient([(0, "#0a0507"), (0.62, "#0c0608"), (0.66, "#160a0b"), (1, "#0d0708")], seed=94)
+    ground = ground.crop((0, 0, W, H))
+    gm = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(gm).polygon([(0, 700), (W, 690), (W, H), (0, H)], fill=255)
+    ground.putalpha(gm)
+    dg = ImageDraw.Draw(ground)
+    for x in range(-200, W + 200, 260):  # faded bay lines in perspective
+        dg.line([(960 + (x - 960) * 0.35, 700), (x, H)], fill=hx("#5a4a3a", 70), width=4)
+    for _ in range(40):  # cracks: random walks
+        x, y = R.uniform(0, W), R.uniform(720, H)
+        pts = [(x, y)]
+        for _k in range(R.randint(4, 12)):
+            x += R.uniform(-40, 40)
+            y += R.uniform(-8, 12)
+            pts.append((x, y))
+        dg.line(pts, fill=hx("#030203", 200), width=R.choice([1, 2, 2, 3]))
+    cx, base = 1240, 900
+    ground = Image.alpha_composite(ground, Pn.radial((W, H), (cx, base), (900, 220), hx("#ff6a2a"), a0=150))
+    ground = Image.alpha_composite(ground, Pn.radial((W, H), (cx, base + 10), (380, 90), hx("#ffd27a"), a0=170))
+    ground = Image.alpha_composite(ground, Pn.radial((W, H), (380, 960), (300, 80), hx("#ff9a3a"), a0=110))
+    ground.putalpha(ImageChops.multiply(ground.split()[3], gm))
+    # the sodium lamp + its light cone + moths
+    lamp = layer()
+    dl = ImageDraw.Draw(lamp)
+    cone = layer()
+    ImageDraw.Draw(cone).polygon([(372, 260), (396, 260), (640, 960), (120, 960)], fill=(255, 170, 80, 46))
+    cone = cone.filter(ImageFilter.GaussianBlur(26))
+    lamp = Image.alpha_composite(lamp, cone)
+    dl = ImageDraw.Draw(lamp)
+    dl.rectangle([372, 250, 384, 980], fill=hx("#050304"))
+    dl.polygon([(384, 238), (470, 246), (470, 262), (384, 262)], fill=hx("#050304"))
+    dl.ellipse([432, 256, 466, 270], fill=hx("#ffd9a0"))
+    moths = []
+    for k in range(26):
+        a = R.uniform(0, 2 * math.pi)
+        rr = R.uniform(20, 120)
+        x, y = 449 + math.cos(a) * rr, 290 + math.sin(a) * rr * 0.7
+        s = R.uniform(3, 7)
+        dl.polygon([(x, y), (x - s, y - s * 0.6), (x - s * 0.3, y + s * 0.2)], fill=hx("#f4e6d0", 220))
+        dl.polygon([(x, y), (x + s, y - s * 0.6), (x + s * 0.3, y + s * 0.2)], fill=hx("#f4e6d0", 220))
+        moths.append((x, y, s * 2, "#ffd9a0", 60))
+    lamp = glow(lamp, [(449, 264, 70, "#ffb45a", 200), (449, 264, 22, "#fff0c8", 255)] + moths, blur=22)
+    # chain-link fence across the lot (torn open where the flame is)
+    fence = layer()
+    df = ImageDraw.Draw(fence)
+    ytop, ybot = 520, 760
+    for x in range(-20, W + 20, 14):
+        if 1080 < x < 1420:
+            continue
+        df.line([(x, ytop), (x + (ybot - ytop) * 0.6, ybot)], fill=hx("#6a5a5a", 70), width=1)
+        df.line([(x, ybot), (x + (ybot - ytop) * 0.6, ytop)], fill=hx("#6a5a5a", 70), width=1)
+    for x in range(0, W, 240):
+        df.rectangle([x - 4, ytop - 10, x + 4, ybot + 20], fill=hx("#0c0809"))
+    df.line([(0, ytop), (1080, ytop)], fill=hx("#1a1214"), width=5)
+    df.line([(1420, ytop), (W, ytop)], fill=hx("#1a1214"), width=5)
+    for k in range(6):  # curled torn wires
+        x = 1080 + R.uniform(-10, 10)
+        df.arc([x - 30, ytop + k * 38, x + 30, ytop + 40 + k * 38], 270, 90, fill=hx("#6a5a5a", 120), width=1)
+    # the flame: outer red -> orange -> yellow -> white core, then glow
+    flame = layer()
+    dfl = ImageDraw.Draw(flame)
+    for col, hh, ww, tg in (("#7a0a1e", 700, 330, 6), ("#c81a2a", 640, 290, 7), ("#ff4a1e", 560, 240, 7), ("#ff8a2a", 460, 190, 6),
+                            ("#ffc24a", 340, 140, 5), ("#fff0b0", 220, 90, 4)):
+        _flame(dfl, cx, base, hh, ww, hx(col, 235), R, tg)
+    flame = flame.filter(ImageFilter.GaussianBlur(2.5))
+    flame = Pn.strokes(flame, n=9000, size=(8, 28), seed=95, flow=-math.pi / 2, flow_var=0.35, jitter=0.05, alpha=170)
+    flame = glow(flame, [(cx, base - 280, 520, "#ff5a2a", 120), (cx, base - 140, 260, "#ffd27a", 150)], blur=90)
+    # embers + ash
+    ash = layer()
+    da = ImageDraw.Draw(ash)
+    sparks = []
+    for _ in range(260):
+        x = cx + R.gauss(0, 220)
+        y = base - R.uniform(100, 1000)
+        r = R.uniform(1.2, 3.2)
+        da.line([(x, y), (x + R.uniform(-6, 6), y + R.uniform(8, 22))], fill=hx("#ffb45a", R.randint(120, 255)), width=max(1, int(r)))
+        if R.random() < 0.2:
+            sparks.append((x, y, r * 4, "#ff8a3a", 90))
+    for _ in range(420):
+        x, y = R.uniform(0, W), R.uniform(0, H)
+        r = R.uniform(0.8, 2.6)
+        da.ellipse([x - r, y - r * 0.6, x + r, y + r * 0.6], fill=(190, 172, 168, R.randint(40, 150)))
+    ash = glow(ash, sparks, blur=8)
+    # weeds and kerb silhouettes in the foreground
+    fg = layer()
+    dw = ImageDraw.Draw(fg)
+    for _ in range(90):
+        x = R.uniform(0, W)
+        if 900 < x < 1600 and R.random() < 0.7:
+            continue
+        yb = R.uniform(1000, 1090)
+        for _b in range(R.randint(3, 7)):
+            hh = R.uniform(30, 110)
+            lean = R.uniform(-30, 30)
+            dw.polygon([(x - 3, yb), (x + 3, yb), (x + lean, yb - hh)], fill=hx("#050304"))
+    dw.polygon([(0, 1040), (520, 1030), (560, H), (0, H)], fill=hx("#050304"))
+    fg = glow(fg, [(cx, 1060, 500, "#ff5a2a", 25)], blur=60, add=True)
+    return dict(sky=sky, city=city, overpass=over, ground=ground, fence=fence, lamp=lamp, flame=flame, ash=ash, fg=fg), dict(grain=0.09, halation=0.7)
 
 def underwater():
     """V8: the hug, underwater, neon signs drifting like jellyfish."""
@@ -593,12 +857,316 @@ def sky_road():
     return dict(sky=sky, sea=sea, ribbon=ribbon), dict(grain=0.05, halation=0.6)
 
 
+def _tower(d, x, base, w, h, face, side, sw, rnd, band="#000000", lit=None, lit_p=0.2, crown=None):
+    """Beach-city high-rise: lit face + shaded side, balcony bands, lit windows."""
+    d.rectangle([x, base - h, x + w, base], fill=face)
+    d.polygon([(x + w, base - h), (x + w + sw, base - h + sw * 0.25), (x + w + sw, base), (x + w, base)], fill=side)
+    fl = max(4, int(h / 14))
+    for k in range(fl):
+        y = base - h + 10 + k * (h - 14) / fl
+        d.rectangle([x + 3, y, x + w - 3, y + max(1, (h / fl) * 0.22)], fill=band)
+        if lit and rnd.random() < 0.9:
+            for j in range(max(2, int(w / 12))):
+                if rnd.random() < lit_p:
+                    xx = x + 4 + j * (w - 8) / max(2, int(w / 12))
+                    d.rectangle([xx, y + (h / fl) * 0.3, xx + (w - 8) / max(2, int(w / 12)) * 0.7, y + (h / fl) * 0.75], fill=lit[int(rnd.integers(len(lit)))])
+    if crown:
+        d.polygon([(x + w * 0.2, base - h), (x + w * 0.5, base - h - h * 0.08), (x + w * 0.8, base - h)], fill=crown)
+
+
+def beach_dusk():
+    """The beach at dusk: hi-rises lining the shore, the lifeguard hut, palms on
+    the promenade, long surf lines, wet sand that mirrors the sky."""
+    rnd = np.random.default_rng(121)
+    R = __import__("random").Random(121)
+    hor = 560
+    sky = gradient([(0, "#1b2a6a"), (0.25, "#4a3a8a"), (0.42, "#b04a8a"), (0.5, "#ff7a7a"), (0.53, "#ffb27a")], seed=121)
+    clouds = layer()
+    dc = ImageDraw.Draw(clouds)
+    for k in range(9):  # long low cloud bands lit from below
+        y = R.uniform(120, 430)
+        x = R.uniform(-200, 1700)
+        ln = R.uniform(300, 800)
+        c = _mixc("#ff9ab0", "#6a4a9a", (430 - y) / 330)
+        for j in range(14):
+            xx = x + j * ln / 14
+            r = R.uniform(18, 42)
+            dc.ellipse([xx - r * 2, y - r * 0.6, xx + r * 2, y + r * 0.45], fill=c[:3] + (200,))
+    clouds = clouds.filter(ImageFilter.GaussianBlur(3))
+    city = layer()
+    d = ImageDraw.Draw(city)
+    lit = [hx("#ffd08a"), hx("#fff1c8"), hx("#ff9ad0")]
+    xs = 820
+    k = 0
+    while xs < W + 100:  # towers along the shore, growing toward camera (right)
+        t = (xs - 820) / (W - 820)
+        h = 120 + 520 * t ** 1.3 + R.uniform(-40, 60)
+        w = 40 + 150 * t + R.uniform(-10, 20)
+        base = hor + 10 + 160 * t
+        face = _mixc(["#f3c9d6", "#f6e3c4", "#cfe6e2", "#e9d4f0"][k % 4], "#7a4a8a", 0.55 - 0.3 * t)
+        side = _mixc(face, "#2a1d4a", 0.55)
+        _tower(d, xs, base, w, h, face, side, 10 + 40 * t, rnd, band=_mixc(face, "#3a2a5a", 0.35), lit=lit, lit_p=0.25,
+               crown=face if k % 3 == 0 else None)
+        xs += w + R.uniform(4, 30)
+        k += 1
+    for x in range(0, 820, 26):  # far shore skyline across the bay
+        h = R.uniform(8, 60)
+        d.rectangle([x, hor - h, x + R.uniform(12, 24), hor + 2], fill=hx("#5a3a7a"))
+    city = glow(city, [(1500, 300, 600, "#ff7aa0", 40)], blur=100)
+    sea = layer()
+    sea_src = Image.alpha_composite(Image.alpha_composite(sky, clouds), city)
+    ref = sea_src.crop((0, 0, W, hor)).transpose(Image.FLIP_TOP_BOTTOM).resize((W, 330))
+    sea.paste(ref, (0, hor))
+    a = np.asarray(sea).astype(np.float32)
+    a[hor:hor + 330, :, :3] = a[hor:hor + 330, :, :3] * 0.55 + np.array(hx("#2a2a6a")[:3]) * 0.45
+    sea = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).polygon([(0, hor), (W, hor), (W, 700), (1300, 760), (700, 860), (0, 930)], fill=255)
+    sea.putalpha(m)
+    ds = ImageDraw.Draw(sea)
+    for k in range(26):  # swell lines, denser toward the horizon
+        t = (k / 25) ** 1.8
+        y = hor + 6 + t * 330
+        ds.line([(0, y + 60 * t), (W, y - 40 * t)], fill=hx("#ffd0e0", int(40 + 60 * t)), width=1 + int(2 * t))
+    surf = layer()
+    du = ImageDraw.Draw(surf)
+    for k in range(4):  # foam where the waves break on the shore
+        pts = [(x, 930 - k * 28 - (x / W) * (230 - k * 10) + 8 * math.sin(x / 60 + k)) for x in range(0, W + 40, 40)]
+        du.line(pts, fill=hx("#fff4f0", 220 - k * 40), width=7 - k)
+    sand = layer()
+    dn = ImageDraw.Draw(sand)
+    dn.polygon([(0, 930), (700, 860), (1300, 760), (W, 700), (W, H), (0, H)], fill=hx("#c99a8a"))
+    wet = sky.crop((0, 0, W, 400)).transpose(Image.FLIP_TOP_BOTTOM).resize((W, 260))
+    wl = layer()
+    wl.paste(wet, (0, 760))
+    mm = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mm).polygon([(0, 930), (700, 860), (1300, 760), (W, 700), (W, 820), (1300, 880), (700, 970), (0, 1030)], fill=170)
+    wl.putalpha(mm.filter(ImageFilter.GaussianBlur(8)))
+    sand = Image.alpha_composite(sand, wl)
+    dn = ImageDraw.Draw(sand)
+    for _ in range(300):  # footprints and shell glints
+        x, y = R.uniform(0, W), R.uniform(900, H)
+        dn.ellipse([x - 3, y - 1.5, x + 3, y + 1.5], fill=hx("#9a6a6a", 120))
+    # lifeguard hut (pastel, on stilts) + promenade palms
+    mid = layer()
+    dm = ImageDraw.Draw(mid)
+    hx0, hy = 250, 985
+    for sx in (0, 120):
+        dm.rectangle([hx0 + sx, hy - 90, hx0 + sx + 8, hy], fill=hx("#6a4a5a"))
+    dm.rectangle([hx0 - 20, hy - 96, hx0 + 150, hy - 88], fill=hx("#7a5a6a"))
+    dm.rectangle([hx0 - 5, hy - 170, hx0 + 135, hy - 96], fill=hx("#f6b5c8"))
+    dm.rectangle([hx0 + 30, hy - 150, hx0 + 105, hy - 118], fill=hx("#2a2a5a"))
+    dm.polygon([(hx0 - 20, hy - 168), (hx0 + 150, hy - 168), (hx0 + 65, hy - 205)], fill=hx("#9fe3dc"))
+    dm.polygon([(hx0 + 150, hy - 92), (hx0 + 260, hy), (hx0 + 240, hy), (hx0 + 140, hy - 92)], fill=hx("#7a5a6a"))
+    dm.line([(hx0 + 140, hy - 205), (hx0 + 140, hy - 260)], fill=hx("#e6e2da"), width=3)
+    dm.polygon([(hx0 + 140, hy - 260), (hx0 + 180, hy - 252), (hx0 + 140, hy - 242)], fill=hx("#e8782a"))
+    for i, (px, ph) in enumerate([(1180, 380), (1320, 470), (1490, 560)]):
+        palm2d(dm, px, 760 - (i * 40), ph, hx("#2a1a3a"), lean=0.1 * (-1 if i % 2 else 1), seed=60 + i)
+    fg = layer()
+    df = ImageDraw.Draw(fg)
+    palm2d(df, 1860, 1150, 1050, hx("#0e0816"), lean=-0.12, seed=70, fronds=11)
+    for _ in range(60):  # dune grass
+        x = R.uniform(1300, W)
+        for _b in range(5):
+            hh = R.uniform(30, 90)
+            df.polygon([(x - 2, H), (x + 2, H), (x + R.uniform(-25, 25), H - hh)], fill=hx("#1a1024"))
+    sun = glow(layer(), [(330, hor - 10, 260, "#ffb27a", 110)], blur=110, add=False)
+    return dict(sky=sky, sun=sun, clouds=clouds, city=city, sea=sea, surf=surf, sand=sand, mid=mid, fg=fg), dict(grain=0.05, halation=0.4, vignette=0.3)
+
+
+def _overhead_lamps(d, S, xs, zs, h, col):
+    spots = []
+    for x in xs:
+        for z in zs:
+            a, b = S.p(x, 0, z), S.p(x, h, z)
+            w = max(1, int(140 / z))
+            d.line([a, b], fill=hx("#06060a"), width=w)
+            for sg in ([-np.sign(x)] if x else [-1, 1]):
+                arm = S.p(x + sg * 2.2, h + 0.2, z)
+                d.line([b, arm], fill=hx("#06060a"), width=max(1, w - 1))
+                r = max(2, 260 / z)
+                d.ellipse([arm[0] - r, arm[1] - r * 0.4, arm[0] + r, arm[1] + r * 0.4], fill=hx("#ffe0a8"))
+                spots.append((arm[0], arm[1], r * 4, col, 150))
+    return spots
+
+
+def crash_site():
+    """After the crash: the freeway at 3am, empty. Sodium lamps march to the
+    vanishing point, the guardrail is torn open, skid marks curve to the gap,
+    debris glitters, two road flares burn red. The bent lamp is the glimpse spot."""
+    from lib2d import paint as Pn
+    S = Pn.Street(vp=(900, 500), cam_h=1.5, f=1000)
+    rnd = np.random.default_rng(131)
+    R = __import__("random").Random(131)
+    sky = gradient([(0, "#03040a"), (0.38, "#0c0d20"), (0.46, "#2a1a30"), (0.48, "#4a2430")], seed=131)
+    sky = stars(sky, 90, seed=132, ymax=0.35)
+    city = skyline(505, 0, 20, 120, 14, 50, "#140c1c", seed=133, win=["#ffb06a", "#ffd9a0"], win_p=0.18, x0=1150, x1=W)
+    city = glow(city, [(1500, 480, 500, "#ff7a3a", 50)], blur=90)
+    road = layer()
+    d = ImageDraw.Draw(road)
+    S.quad(d, [(-9, 0, 0.6), (9, 0, 0.6), (9, 0, 500), (-9, 0, 500)], hx("#14141c"))
+    for x in (-3.0, 3.0):
+        for k in range(50):
+            za = 2 + k * 8
+            S.quad(d, [(x - 0.08, 0, za), (x + 0.08, 0, za), (x + 0.08, 0, za + 3), (x - 0.08, 0, za + 3)], hx("#d9d2c0", 190))
+    for x in (-8.6, 8.6):
+        S.quad(d, [(x - 0.1, 0, 0.6), (x + 0.1, 0, 0.6), (x + 0.1, 0, 500), (x - 0.1, 0, 500)], hx("#e8c060", 200))
+    pools = []
+    for z in (8, 22, 40, 70, 120, 200):
+        for x in (-8.0, 8.0):
+            c = S.p(x * 0.75, 0, z)
+            pools.append((c, (2600 / z, 700 / z)))
+    for c, rr in pools:
+        road = Image.alpha_composite(road, Pn.radial((W, H), c, (rr[0] * 1.3, rr[1] * 1.6), hx("#ff9a3a"), a0=130))
+    d = ImageDraw.Draw(road)
+    # skid marks: two curving dark streaks toward the torn rail on the right
+    for off in (-0.25, 0.25):
+        pts = [S.p(-1.5 + off + 9.5 * (t ** 2.2), 0, 5 + 28 * t) for t in np.linspace(0, 1, 30)]
+        d.line(pts, fill=hx("#050507", 210), width=7)
+    # gouge where the bike slid: pale scratches
+    for k in range(5):
+        pts = [S.p(2.0 + k * 0.15 + 6 * (t ** 1.6), 0, 12 + 16 * t) for t in np.linspace(0, 1, 14)]
+        d.line(pts, fill=hx("#9a96a0", 150), width=2)
+    rail = layer()
+    dr = ImageDraw.Draw(rail)
+    for side in (-1, 1):
+        x = side * 9.2
+        top, bot = [], []
+        zs = list(np.linspace(0.8, 500, 240))
+        for z in zs:
+            gap = side > 0 and 26 < z < 34
+            if gap:
+                top.append(None)
+                continue
+            dent = 0.0
+            if side > 0 and 20 < z < 40:
+                dent = 0.8 * math.exp(-((z - 30) / 6) ** 2)
+            top.append((S.p(x + dent * 2, 0.75 - dent * 0.3, z), S.p(x + dent * 2, 0.45 - dent * 0.3, z)))
+        run = []
+        for q in top + [None]:
+            if q is None:
+                if len(run) > 1:
+                    poly = [a for a, b in run] + [b for a, b in run[::-1]]
+                    dr.polygon(poly, fill=hx("#8a8e98"))
+                    dr.line([a for a, b in run], fill=hx("#c9ccd4"), width=2)
+                run = []
+            else:
+                run.append(q)
+        for z in np.arange(1.0, 300, 4.0):
+            if side > 0 and 26 < z < 34:
+                continue
+            a, b = S.p(x + 0.15 * side, 0, z), S.p(x + 0.15 * side, 0.7, z)
+            dr.line([a, b], fill=hx("#4a4e58"), width=max(1, int(120 / z)))
+    # torn rail end curling out into the dark
+    a = S.p(9.2, 0.6, 26)
+    dr.line([a, (a[0] + 60, a[1] - 40), (a[0] + 140, a[1] - 20)], fill=hx("#8a8e98"), width=10)
+    lamps = layer()
+    dl = ImageDraw.Draw(lamps)
+    spots = _overhead_lamps(dl, S, (-9.8, 9.8), (12, 30, 60, 110, 190, 320), 9.0, "#ffb45a")
+    # the bent lamp at the glimpse spot (right, near)
+    b0 = S.p(10.5, 0, 9)
+    dl.line([b0, (b0[0] + 30, b0[1] - 420), (b0[0] - 60, b0[1] - 560)], fill=hx("#06060a"), width=16)
+    dl.ellipse([b0[0] - 110, b0[1] - 585, b0[0] - 30, b0[1] - 555], fill=hx("#ffe0a8"))
+    spots.append((b0[0] - 70, b0[1] - 570, 120, "#ffb45a", 160))
+    lamps = glow(lamps, spots, blur=26)
+    debris = layer()
+    db = ImageDraw.Draw(debris)
+    glints = []
+    for _ in range(140):
+        z = R.uniform(8, 34)
+        x = R.uniform(-1, 8.5)
+        c = S.p(x, 0, z)
+        r = R.uniform(0.04, 0.16) * S.f / z
+        col = R.choice(["#c8202c", "#ece6da", "#16151a", "#bfd6e6"])
+        db.polygon([(c[0] - r, c[1]), (c[0] + r * 0.3, c[1] - r * 0.3), (c[0] + r, c[1] + r * 0.2), (c[0], c[1] + r * 0.3)], fill=hx(col))
+        if col == "#bfd6e6" and R.random() < 0.6:
+            glints.append((c[0], c[1], r * 2.5, "#e8f4ff", 120))
+    for x, z in ((-2.5, 7), (4.5, 16)):  # road flares
+        c = S.p(x, 0, z)
+        r = 0.12 * S.f / z
+        db.line([(c[0] - r, c[1]), (c[0] + r, c[1] - r * 0.2)], fill=hx("#c81a2a"), width=max(2, int(r * 0.3)))
+        db.ellipse([c[0] + r - 4, c[1] - r * 0.2 - 4, c[0] + r + 4, c[1] - r * 0.2 + 4], fill=hx("#fff0d0"))
+        glints.append((c[0] + r, c[1] - r * 0.2, 0.9 * S.f / z, "#ff2a3a", 200))
+        debris = Image.alpha_composite(debris, Pn.radial((W, H), c, (5.0 * S.f / z, 1.2 * S.f / z), hx("#ff2a3a"), a0=120))
+        db = ImageDraw.Draw(debris)
+    debris = glow(debris, glints, blur=12)
+    smoke = layer()
+    dsm = ImageDraw.Draw(smoke)
+    c = S.p(-2.5, 0, 7)
+    for k in range(18):
+        t = k / 17
+        r = 20 + 160 * t
+        dsm.ellipse([c[0] - r + 200 * t, c[1] - 60 - 400 * t - r * 0.5, c[0] + r + 200 * t, c[1] - 60 - 400 * t + r * 0.5], fill=(160, 90, 110, int(50 * (1 - t))))
+    smoke = smoke.filter(ImageFilter.GaussianBlur(24))
+    haze_l = Pn.radial((W, H), (900, 500), (1100, 300), hx("#6a2a3a"), a0=70)
+    return dict(sky=sky, city=city, haze=haze_l, road=road, rail=rail, debris=debris, lamps=lamps, smoke=smoke), dict(grain=0.08, halation=0.55)
+
+
+def freeway_night():
+    """Riding: the elevated freeway into the city at night. Lamps and sign
+    gantries rush past, traffic is long light trails, towers ahead."""
+    from lib2d import paint as Pn
+    S = Pn.Street(vp=(960, 520), cam_h=1.3, f=1000)
+    XO = 1.85  # the camera rides in the second lane
+    _p = S.p
+    S.p = lambda x, y, z: _p(x + XO, y, z)
+    R = __import__("random").Random(141)
+    sky = gradient([(0, "#05040e"), (0.35, "#140f34"), (0.46, "#3a1a5a"), (0.48, "#6a2a6a")], seed=141)
+    sky = stars(sky, 160, seed=142, ymax=0.4)
+    city = skyline(526, 0, 60, 330, 24, 80, "#1a1036", seed=143, win=["#ff9ad0", "#7ff0ff", "#ffd08a", "#fff1c8"], win_p=0.35, eq=True, x0=560, x1=1360)
+    city = glow(city, [(960, 480, 420, "#ff5fa8", 70)], blur=90)
+    road = layer()
+    d = ImageDraw.Draw(road)
+    S.quad(d, [(-11, 0, 0.6), (11, 0, 0.6), (11, 0, 500), (-11, 0, 500)], hx("#121222"))
+    for x in (-3.7, 0.0, 3.7):
+        for k in range(60):
+            za = 2 + k * 7
+            S.quad(d, [(x - 0.08, 0, za), (x + 0.08, 0, za), (x + 0.08, 0, za + 3), (x - 0.08, 0, za + 3)], hx("#d9d2c0", 180))
+    for x in (-10.6, 10.6):
+        S.quad(d, [(x - 0.4, 0, 0.6), (x + 0.4, 0, 0.6), (x + 0.4, 0, 500), (x - 0.4, 0, 500)], hx("#3a3a4e"))
+        S.quad(d, [(x - 0.4, 0.9, 0.6), (x - 0.4, 0, 0.6), (x - 0.4, 0, 500), (x - 0.4, 0.9, 500)], hx("#2a2a3e"))
+    trails = layer()
+    dt = ImageDraw.Draw(trails)
+    tg = []
+    for lane, col in ((-5.5, "#ff3a4a"), (-1.8, "#ff3a4a"), (5.5, "#fff4dc"), (1.8, "#ff3a4a")):
+        for k in range(3):
+            z0 = R.uniform(6, 60)
+            z1 = z0 + R.uniform(30, 120)
+            for dx in (-0.6, 0.6):
+                a, b = S.p(lane + dx, 0.6, z0), S.p(lane + dx, 0.6, z1)
+                dt.line([a, b], fill=hx(col, 230), width=max(3, int(90 / z0)))
+                tg.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, max(10, 320 / z0), col, 90))
+    trails = glow(trails, tg, blur=18)
+    lamps = layer()
+    dl = ImageDraw.Draw(lamps)
+    spots = _overhead_lamps(dl, S, (0.0,), (9, 24, 45, 80, 140, 240), 10.0, "#ffc27a")
+    for z in (30, 110):  # sign gantries (no text: arrows + bars)
+        a, b = S.p(-11, 7.5, z), S.p(11, 9.5, z)
+        dl.rectangle([a[0], b[1], b[0], a[1]], outline=hx("#07070c"), width=max(2, int(60 / z)))
+        for x0 in (-8.0, 1.0):
+            p, q = S.p(x0, 9.2, z), S.p(x0 + 6, 7.6, z)
+            dl.rectangle([p[0], p[1], q[0], q[1]], fill=hx("#1f6a4a"), outline=hx("#f2efe8"), width=max(1, int(30 / z)))
+            cx = (p[0] + q[0]) / 2
+            dl.line([(cx - (q[0] - p[0]) * 0.3, (p[1] + q[1]) / 2), (cx + (q[0] - p[0]) * 0.15, (p[1] + q[1]) / 2)], fill=hx("#f2efe8"), width=max(1, int(40 / z)))
+            dl.polygon([(cx + (q[0] - p[0]) * 0.3, (p[1] + q[1]) / 2), (cx + (q[0] - p[0]) * 0.18, p[1] + (q[1] - p[1]) * 0.25),
+                        (cx + (q[0] - p[0]) * 0.18, p[1] + (q[1] - p[1]) * 0.75)], fill=hx("#f2efe8"))
+        for x in (-11, 11):
+            dl.line([S.p(x, 0, z), S.p(x, 9.5, z)], fill=hx("#07070c"), width=max(2, int(80 / z)))
+    lamps = glow(lamps, spots, blur=22)
+    return dict(sky=sky, city=city, road=road, trails=trails, lamps=lamps), dict(grain=0.06, halation=0.55)
+
+
 LOCATIONS = {
     "city_dusk": city_dusk, "causeway_night": causeway_night, "ocean_road_night": ocean_road_night,
     "freeway_dawn": freeway_dawn, "neon_street": neon_street, "petrol_station_3am": petrol_station_3am,
     "room_red_blinds": room_red_blinds, "room_morning": lambda: room_red_blinds(True), "garage": garage,
     "hospital_room": hospital_room, "moth_lot": moth_lot, "underwater": underwater, "sky_road": sky_road,
+    "beach_dusk": beach_dusk, "crash_site": crash_site, "freeway_night": freeway_night,
 }
+
+
+NO_STROKES = {"fg", "ash", "bubbles", "steam", "haze", "fence", "overhead", "lamp", "rails", "light"}
+STROKES = {}
 
 
 def build(name):
@@ -606,11 +1174,14 @@ def build(name):
     out = os.path.join(OUT, name)
     os.makedirs(out, exist_ok=True)
     flat = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    from lib2d import paint as Pn
     for i, (k, L) in enumerate(layers.items()):
         L = brush(L, 0.06, seed=i + 7)
+        if k not in NO_STROKES:  # v2: painterly dab pass, clipped to each layer's alpha
+            L = Pn.strokes(L, n=STROKES.get(name, 16000), size=(5, 15), seed=i * 13 + 5, flow=0.0, flow_var=0.45, jitter=0.06, alpha=135)
         L.save(os.path.join(out, f"{i:02d}_{k}.png"))
         flat = Image.alpha_composite(flat, L)
-    flat = haze(flat, "#2a1840", 0.12, 0.5, 1.0) if name not in ("freeway_dawn", "hospital_room", "room_morning") else flat
+    flat = haze(flat, "#2a1840", 0.12, 0.5, 1.0) if name not in ("freeway_dawn", "hospital_room", "room_morning", "beach_dusk") else flat
     film(flat, **fin).save(os.path.join(out, "preview.jpg"), quality=88)
     return out
 

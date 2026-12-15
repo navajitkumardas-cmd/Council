@@ -127,7 +127,43 @@ def frame_freeway():
     comp(plate("freeway_dawn"), os.path.join(OUT, "_fg_freeway.png"), "frame_04_freeway_dawn", dict(grain=0.04, halation=0.3, vignette=0.2))
 
 
+def frame_neon():
+    """v2: him on the superbike (her sticker on the tank) in the neon street."""
+    T.new_scene((1920, 1080), samples=16)
+    Ch.reset_cache()
+    Bk.reset_cache()
+    T.lights("neon_night")
+    r, mo = Bk.superbike("superbike", sticker_level=0)
+    J = Ch.skeleton("him", mo["pose"])
+    root, _ = Ch.build("him", "him_race", mo["pose"], name="rider", ground=False, helmet="full", wind=0.6)
+    root.location = mo["seat"] + Vector((0, 0, 0.06)) - J["pelvis"]
+    root.parent = r
+    r.rotation_euler = (0, 0, D(62))
+    catcher()
+    T.outline_all(0.005)
+    T.camera((0.0, 0, 1.55), yaw=0, pitch=5, dist=40, lens=50, ortho=4.4)
+    T.render(os.path.join(OUT, "_fg_neon.png"))
+    comp(plate("neon_street"), os.path.join(OUT, "_fg_neon.png"), "frame_05_neon_street", dict(grain=0.08, halation=0.6))
+
+
+def frame_crash():
+    """v2: the wreck on the empty freeway."""
+    T.new_scene((1920, 1080), samples=16)
+    Bk.reset_cache()
+    T.lights("neon_night")
+    r, _ = Bk.wreck()
+    r.rotation_euler = (0, 0, D(115))
+    r.location = (0.5, 0, 0)
+    catcher()
+    T.outline_all(0.005)
+    T.camera((0.0, 0, 1.6), yaw=0, pitch=16, dist=40, lens=50, ortho=5.6)
+    T.render(os.path.join(OUT, "_fg_crash.png"))
+    comp(plate("crash_site"), os.path.join(OUT, "_fg_crash.png"), "frame_06_crash_site", dict(grain=0.08, halation=0.55))
+
+
 if __name__ == "__main__":
-    for f in (frame_causeway, frame_dusk, frame_moth, frame_freeway):
+    import sys as _s
+    which = _s.argv[1:] or ["causeway", "dusk", "moth", "freeway", "neon", "crash"]
+    for f in [globals()["frame_" + w] for w in which]:
         f()
         print(f.__name__)

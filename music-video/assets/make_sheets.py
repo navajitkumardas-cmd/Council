@@ -16,7 +16,12 @@ def f(s, b=False):
 
 
 def sheet(title, rows, out, width=2000, label_w=380, sub=None):
-    """rows: [(image_path_or_img, heading, notes)]"""
+    """rows: [(image_path_or_img, heading, notes)]. Skips (keeps the committed
+    sheet) when a source render is missing, e.g. characters not rebuilt here."""
+    miss = [src for src, _, _ in rows if isinstance(src, str) and not os.path.exists(src)]
+    if miss:
+        print("skip", os.path.basename(out), "(missing", os.path.basename(miss[0]) + ")")
+        return out
     ims = []
     for src, hd, nt in rows:
         im = Image.open(src).convert("RGBA") if isinstance(src, str) else src.convert("RGBA")
@@ -52,12 +57,13 @@ def main():
         (f"{s}/char_her_race.png", "HER · race jacket", "Cream + orange vintage\nrace leather, gloves.\nHalf-sun patch on sleeve\n(= the sticker)."),
         (f"{s}/char_moth_man.png", "THE MOTH MAN", "Limerence. Bandaged face,\ngold eye-glints, heavy\ndusty wings, torn jacket,\nbarefoot. Zombie walk,\na frame behind the beat."),
     ], os.path.join(OUT, "sheet_characters.jpg"), sub=sub_c)
-    sheet("LAST LIGHT · BIKES v1", [
-        (f"{s}/bike_superbike.png", "SUPERBIKE (his)", "Red full fairing = armour.\nGold USD fork, upswept\ntail, clip-ons. Rider\ntucked: 'ride_sport'."),
-        (f"{s}/bike_bobber.png", "BOBBER (hers)", "Black, low, bare, classic.\nWire wheels, sprung solo\nseat, round headlight.\nRider: 'ride_bobber'."),
-        (f"{s}/bike_cruiser.png", "CRUISER (rebuilt)", "Long, low, raked, upright.\nCarries the OLD red tank\n+ crash scratch + worn\nsticker. 'ride_cruiser'."),
-        (f"{s}/bike_wreck.png", "THE WRECK", "Superbike after the crash:\nfairing torn off, shards\non the ground, bent bar."),
-    ], os.path.join(OUT, "sheet_bikes.jpg"), sub="side · 3/4 front · 3/4 rear · with rider   |   built from side profiles (silhouette first, for a 2D world)")
+    sheet("LAST LIGHT · BIKES v2", [
+        (f"{s}/bike_superbike.png", "SUPERBIKE (his)", "Red/white/gold livery,\npanel seams, gills, gold\nUSD fork, drilled discs,\ngold calipers, 4-into-1,\nchain + sprockets, shock.\nRider: 'ride_sport'."),
+        (f"{s}/bike_bobber.png", "BOBBER (hers)", "Gloss black hardtail,\ncream tank panel with\norange pinstripe (her\njacket). Finned twin,\nlaced wheels, block tread,\nsprung seat. 'ride_bobber'."),
+        (f"{s}/bike_cruiser.png", "CRUISER (rebuilt)", "Olive tins, cream lines,\nchips + road grime. V-twin,\nbelt drive, bedroll on the\nrack. OLD red tank: gouge,\nchips, worn sticker.\n'ride_cruiser'."),
+        (f"{s}/bike_wreck.png", "THE WRECK", "Superbike on its side:\nnose torn, belly cracked,\nfront turned over, bent\nclip-on, snapped mirror,\ngouges, shards, glass,\nfluid stain."),
+        (f"{s}/bike_superbike_sticker.png", "STICKER ON (mid-film)", "Her half-sun sticker on\nhis tank (new). Same spot\nas on the cruiser later,\nwhere it is worn to\nthe edge."),
+    ], os.path.join(OUT, "sheet_bikes.jpg"), sub="side · 3/4 front · 3/4 rear · with rider   |   v2: mechanical layer + paint as material regions (livery masks)")
     # faces + hands close-ups
     cu = os.path.join(B, "closeups")
     sheet("LAST LIGHT · FACES + HANDS v1.1", [
@@ -71,19 +77,20 @@ def main():
         tex.paste(im, (40 + i * 470, 50), im)
     wing = Image.open(os.path.join(B, "tex", "moth_wing.png")).resize((480, 480))
     tex.paste(wing, (1900, 20), wing)
-    sheet("LAST LIGHT · PROPS + TEXTURES v1", [
-        (f"{s}/props_small.png", "SMALL PROPS", "Helmets (his full, her gold\nvisor, his open-face),\ntank + sticker new/worn,\ncigarette, phone, wrench,\nmirror, quiet exhaust."),
-        (f"{s}/props_big.png", "SET PROPS", "Petrol pump, lamp post,\nbent lamp post (glimpse\nspot), palm, hospital bed,\ndust sheet over the wreck\n(slipped corner)."),
+    sheet("LAST LIGHT · PROPS + TEXTURES v2", [
+        (f"{s}/props_small.png", "SMALL PROPS", "Helmets (his full, her gold\nvisor, his open-face),\ntank new / worn + gouge,\ncigarette, phone back +\nlock screen, spanner,\ncracked mirror, quiet can."),
+        (f"{s}/props_big.png", "SET PROPS", "Petrol pump (displays,\nnozzle, hose, posts), lamp\nposts (bent = glimpse\nspot), ringed palm, bed\n+ IV stand, dust sheet\n(tank peeks out)."),
+        (f"{s}/props_set2.png", "SET PROPS v2", "Bent guardrail, cone,\nroad flare, freeway sign\n(no text), lifeguard hut,\ntool chest, jerry can,\ndumpster, chain-link\nfence (torn)."),
         (tex, "THE STICKER + WING", "Half-sun sticker in 4 wear\nstages: new, scuffed,\ncracked, edge only (= the\nfinal sunrise curve).\nMoth wing texture."),
     ], os.path.join(OUT, "sheet_props.jpg"))
     # locations grid
-    names = ["city_dusk", "causeway_night", "ocean_road_night", "neon_street", "petrol_station_3am", "room_red_blinds",
-             "room_morning", "garage", "hospital_room", "moth_lot", "underwater", "sky_road", "freeway_dawn"]
+    names = ["city_dusk", "beach_dusk", "causeway_night", "ocean_road_night", "neon_street", "freeway_night", "crash_site",
+             "petrol_station_3am", "moth_lot", "room_red_blinds", "room_morning", "garage", "hospital_room", "underwater", "sky_road", "freeway_dawn"]
     tw, th, cols = 640, 360, 3
     rows = (len(names) + cols - 1) // cols
     G = Image.new("RGB", (cols * tw + (cols + 1) * 20, 110 + rows * (th + 56)), BG)
     d = ImageDraw.Draw(G)
-    d.text((24, 24), "LAST LIGHT · LOCATIONS v1 (2D painted plates, layered for parallax)", font=f(36, True), fill=GOLD)
+    d.text((24, 24), "LAST LIGHT · LOCATIONS v2 (2D painted plates, layered for parallax)", font=f(36, True), fill=GOLD)
     for i, n in enumerate(names):
         im = Image.open(os.path.join(B, "locations", n, "preview.jpg")).resize((tw, th))
         x, y = 20 + (i % cols) * (tw + 20), 100 + (i // cols) * (th + 56)
@@ -92,8 +99,8 @@ def main():
         d.text((x, y + th + 8), f"{n}  ·  {nl} layers", font=f(20, True), fill=TXT)
     G.save(os.path.join(OUT, "sheet_locations.jpg"), quality=88)
     # test frames
-    fr = ["frame_01_causeway_glimpse", "frame_02_her_at_dusk", "frame_03_moth_man", "frame_04_freeway_dawn"]
-    T = Image.new("RGB", (1920 + 60, 110 + 2 * (540 + 20)), BG)
+    fr = ["frame_01_causeway_glimpse", "frame_02_her_at_dusk", "frame_03_moth_man", "frame_04_freeway_dawn", "frame_05_neon_street", "frame_06_crash_site"]
+    T = Image.new("RGB", (1920 + 60, 110 + 3 * (540 + 20)), BG)
     d = ImageDraw.Draw(T)
     d.text((24, 24), "LAST LIGHT · LOOK TEST: 3D characters in the 2D world", font=f(36, True), fill=GOLD)
     for i, n in enumerate(fr):
@@ -104,5 +111,64 @@ def main():
         Image.open(os.path.join(B, "frames", n + ".jpg")).save(os.path.join(OUT, n + ".jpg"), quality=90)
 
 
+def compare(v1="c1407eb"):
+    """Before/after boards: v1 (from git history) next to the current v2 renders."""
+    import io
+    import subprocess
+
+    def old(path):
+        b = subprocess.run(["git", "show", f"{v1}:music-video/assets/sheets/{path}"], cwd=HERE, capture_output=True, check=True).stdout
+        return Image.open(io.BytesIO(b)).convert("RGB")
+    ob = old("sheet_bikes.jpg")
+    nb = Image.open(os.path.join(OUT, "sheet_bikes.jpg")).convert("RGB")
+
+    def row(im, i, n_rows_top=110, h=None):
+        h = h or int(560 * (2000 - 380) / 2000)
+        y = n_rows_top + i * (h + 24)
+        return im.crop((380, y, 2000, y + h))
+    rows = [(row(ob, i), row(nb, i), t) for i, t in enumerate(["SUPERBIKE", "BOBBER", "CRUISER", "WRECK"])]
+    tw = 1620
+    H = 110 + len(rows) * (rows[0][0].height + 30)
+    S = Image.new("RGB", (2 * tw + 60, H), BG)
+    d = ImageDraw.Draw(S)
+    d.text((24, 24), "LAST LIGHT · BIKES  v1 (left)  →  v2 (right)", font=f(40, True), fill=GOLD)
+    y = 100
+    for a, b, t in rows:
+        S.paste(a, (20, y))
+        S.paste(b, (tw + 40, y))
+        d.text((30, y + 8), t, font=f(24, True), fill=TXT)
+        y += a.height + 30
+    S.save(os.path.join(OUT, "compare_bikes_v1_v2.jpg"), quality=86)
+    # locations: crop the v1 tiles from the old grid, v2 from the new previews
+    ol = old("sheet_locations.jpg")
+    old_names = ["city_dusk", "causeway_night", "ocean_road_night", "neon_street", "petrol_station_3am", "room_red_blinds",
+                 "room_morning", "garage", "hospital_room", "moth_lot", "underwater", "sky_road", "freeway_dawn"]
+    pick = ["neon_street", "moth_lot", "city_dusk", "freeway_dawn"]
+    tw, th = 960, 540
+    S = Image.new("RGB", (2 * tw + 60, 110 + len(pick) * (th + 30)), BG)
+    d = ImageDraw.Draw(S)
+    d.text((24, 24), "LAST LIGHT · LOCATIONS  v1 (left)  →  v2 (right)", font=f(40, True), fill=GOLD)
+    for k, n in enumerate(pick):
+        i = old_names.index(n)
+        x, y = 20 + (i % 3) * (640 + 20), 100 + (i // 3) * (360 + 56)
+        a = ol.crop((x, y, x + 640, y + 360)).resize((tw, th))
+        b = Image.open(os.path.join(B, "locations", n, "preview.jpg")).resize((tw, th))
+        yy = 100 + k * (th + 30)
+        S.paste(a, (20, yy))
+        S.paste(b, (tw + 40, yy))
+        d.text((30, yy + 8), n, font=f(24, True), fill=TXT)
+    S.save(os.path.join(OUT, "compare_locations_v1_v2.jpg"), quality=86)
+    # props
+    op = old("sheet_props.jpg")
+    npr = Image.open(os.path.join(OUT, "sheet_props.jpg")).convert("RGB")
+    S = Image.new("RGB", (op.width + npr.width + 60, max(op.height, npr.height) + 110), BG)
+    d = ImageDraw.Draw(S)
+    d.text((24, 24), "LAST LIGHT · PROPS  v1 (left)  →  v2 (right)", font=f(40, True), fill=GOLD)
+    S.paste(op, (20, 100))
+    S.paste(npr, (op.width + 40, 100))
+    S.save(os.path.join(OUT, "compare_props_v1_v2.jpg"), quality=86)
+
+
 if __name__ == "__main__":
     main()
+    compare()

@@ -36,12 +36,12 @@ def char_row(cid, kind, outfit, helmet, sig, sig_helmet, light):
     return T.render(os.path.join(OUT, f"char_{cid}.png"))
 
 
-def bike_row(bid, rider):
+def bike_row(bid, rider, pitch=6, views=None):
     T.new_scene((2000, 560), samples=12)
     Ch.reset_cache()
     Bk.reset_cache()
     T.lights("studio")
-    views = [(90, False), (35, False), (-150, False), (90, True)]
+    views = views or [(90, False), (35, False), (-150, False), (90, True)]
     for i, (hd, ride) in enumerate(views):
         r, mo = Bk.BIKES[bid]()
         r.name = f"{bid}{i}"
@@ -55,12 +55,14 @@ def bike_row(bid, rider):
             root.location = mo["seat"] + Vector((0, 0, 0.06)) - J["pelvis"]
             root.parent = r
     T.outline_all(0.0045)
-    T.camera((0, 0, 0.62), yaw=0, pitch=6, dist=30, lens=50, ortho=8.4)
+    T.camera((0, 0, 0.62 if pitch < 15 else 0.2), yaw=0, pitch=pitch, dist=30, lens=50, ortho=8.4)
     return T.render(os.path.join(OUT, f"bike_{bid}.png"))
 
 
-BIKE_ROWS = [("superbike", ("him", "him_race", "full")), ("bobber", ("her", "her_race", "full")),
-             ("cruiser", ("him", "him_worn", "open")), ("wreck", None)]
+BIKE_ROWS = [("superbike", ("him", "him_race", "full"), {}), ("bobber", ("her", "her_race", "full"), {}),
+             ("cruiser", ("him", "him_worn", "open"), {}),
+             ("wreck", None, dict(pitch=28, views=[(90, False), (30, False), (-140, False), (160, False)])),
+             ("superbike_sticker", None, dict(pitch=10, views=[(70, False), (110, False), (-60, False), (-110, False)]))]
 
 if __name__ == "__main__":
     what = sys.argv[-1] if len(sys.argv) > 1 else "all"
@@ -68,8 +70,8 @@ if __name__ == "__main__":
         for row in CHAR_ROWS:
             print(char_row(*row))
     if what in ("bikes", "all"):
-        for bid, rider in BIKE_ROWS:
-            print(bike_row(bid, rider))
+        for bid, rider, kw in BIKE_ROWS:
+            print(bike_row(bid, rider, **kw))
 
 
 def props_sheet():
@@ -77,18 +79,19 @@ def props_sheet():
     import math
     Pr._M.clear()
     # small props close-up row, big props row
-    small = ["helmet_him_full", "helmet_her_full", "helmet_him_open", "tank_sticker0", "tank_sticker3", "cigarette", "phone", "wrench", "mirror", "exhaust"]
+    small = ["helmet_him_full", "helmet_her_full", "helmet_him_open", "tank_sticker0", "tank_sticker3", "cigarette", "phone", "phone_up", "wrench",
+             "mirror", "exhaust"]
     T.new_scene((2400, 420), samples=12)
     T.lights("studio")
-    scl = {"cigarette": 5.0, "phone": 3.0, "wrench": 2.2, "mirror": 2.6, "exhaust": 1.0}
+    scl = {"cigarette": 5.0, "phone": 3.0, "phone_up": 3.0, "wrench": 2.0, "mirror": 2.6, "exhaust": 1.2}
     for i, k in enumerate(small):
         r = Pr.PROPS[k]()
-        r.location = ((i - 4.5) * 0.62, 0, 0)
+        r.location = ((i - 5) * 0.57, 0, 0)
         s = scl.get(k, 1.0)
         r.scale = (s, s, s)
         r.rotation_euler = (0, 0, math.radians(30 if "tank" not in k else -60))
     T.outline_all(0.003)
-    T.camera((0, 0, 0.18), yaw=0, pitch=14, dist=30, lens=50, ortho=6.4)
+    T.camera((0, 0, 0.18), yaw=0, pitch=14, dist=30, lens=50, ortho=6.5)
     T.render(os.path.join(OUT, "props_small.png"))
     Pr._M.clear()
     T.new_scene((2400, 900), samples=12)
@@ -102,6 +105,21 @@ def props_sheet():
     T.outline_all(0.01)
     T.camera((0, 0, 3.9), yaw=0, pitch=3, dist=60, lens=50, ortho=22)
     T.render(os.path.join(OUT, "props_big.png"))
+    # v2: street, crash-site, beach, garage and lot props
+    Pr._M.clear()
+    T.new_scene((2400, 700), samples=12)
+    T.lights("studio")
+    row = [("guardrail_bent", -9.6, 0, 1.0), ("traffic_cone", -6.6, 25, 1.4), ("road_flare", -5.6, 25, 3.0), ("road_sign", -3.4, 20, 1.0),
+           ("lifeguard_tower", 0.4, 30, 1.0), ("toolbox", 3.4, 25, 1.4), ("jerry_can", 4.6, 25, 1.4), ("dumpster", 7.0, 25, 1.0),
+           ("chainlink_fence", 10.6, 35, 0.8)]
+    for k, x, rz, sc in row:
+        r = Pr.PROPS[k]()
+        r.location = (x, 0, 0)
+        r.scale = (sc, sc, sc)
+        r.rotation_euler = (0, 0, math.radians(rz))
+    T.outline_all(0.01)
+    T.camera((0.4, 0, 2.1), yaw=0, pitch=8, dist=60, lens=50, ortho=24)
+    T.render(os.path.join(OUT, "props_set2.png"))
 
 
 if __name__ == "__main__" and sys.argv[-1] in ("props", "all"):
