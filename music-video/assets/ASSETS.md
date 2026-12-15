@@ -80,3 +80,27 @@ Still open from that list: boulevard_night, intersection_night, race_strip_night
 - Headlight lenses are flat decals.
 - The guardrail dent is a sine crumple.
 - Plates are single frames. Animated signs, flame and traffic need per-frame variants.
+
+## World v4: real-scale 3D city, toon-shaded (`lib3d/world.py`, `render_world.py`)
+The user's note was that the code-drawn city "doesn't look natural". So the city is now a 3D world built at real scale and lit through the toon shader:
+- **Scale:** lanes 3.5 m, sodium cobra-head lamps 9 m, palms 11–14 m, sea wall 0.9 m with a rail.
+- **Skyline:** slim glass towers 60–190 m tall and low pastel art-deco blocks (eyebrow ledges, stepped parapets, neon edges) about 1.1–1.4 km across the bay.
+- **Light:** a CC0 Poly Haven night-city HDRI gives fill only; reflections and the camera see a flat night-sky colour, never the photo. A cool moon behind the scene acts as rim/key, and the sodium lamps are downward spot pools.
+- **Water:** a glossy bay broken by long ripples, so every light smears into a vertical streak.
+- **Skies stay painted 2D:** ukiyo-e cloud bands, stars and the moon.
+
+**S06 ocean road (concept E1):** `python3 -I render_world.py s06` writes to `build/world/s06/`:
+
+| File | Size | Contents |
+|---|---|---|
+| `sky.png` | 1920×1080 | Painted night sky |
+| `far.png` | 3840×1080 | Bay + skyline, one 1200 m period, rooftop bands off |
+| `far_bands.png` | 3840×1080 | Rooftop light bands + their reflections only. Add it over `far.png`, scaled by the audio level: the city as visualiser. |
+| `haze.png` | 1920×1080 | Painted haze over the water |
+| `mid.png` | 3840×1080 | Sea wall, promenade, palms, lamps (one 96 m period) |
+| `road.png` | 3840×1080 | Two-lane road, centre and edge lines, near sidewalk, lamp pools |
+| `preview.jpg` | 1920×1080 | All layers stacked |
+
+Every strip tiles seamlessly in X. For a tracking camera, scroll `mid`/`road` at speed v and `far` at v × 96/1200. The layout matches `tests/s06`: horizon y 540, sea-wall top about 700, road from about 740. The 3D builders (`world.ocean_road()`, `world.skyline()`, `world.night_light()`) can also be used directly in a 3D shot.
+
+Kept off on purpose: no outlines in the far distance; no readable signs, logos or plates.
