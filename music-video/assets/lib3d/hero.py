@@ -303,6 +303,7 @@ def _finger_curls(grip, sd):
     return out
 
 
+HEAD_SCALE = 0.9  # the stylised base heads read young; a smaller head reads adult
 CURL_SIGN = -1   # curl toward the palm = rotation about local X, this sign (checked by render)
 
 
@@ -347,6 +348,8 @@ def pose(arm, pose_name, offset=Vector()):
             if key in local:
                 c, spr = local[key]
                 M = base @ (Matrix.Rotation(D(spr), 4, "Z") @ Matrix.Rotation(D(c) * CURL_SIGN, 4, "X"))
+        if n == "head":
+            M = M @ Matrix.Scale(HEAD_SCALE, 4)
         Pm[n] = M
         arm.pose.bones[n].matrix_basis = base.inverted() @ M
     bpy.context.view_layer.update()
@@ -386,14 +389,13 @@ def rig(kind, name=None):
     for p in body.data.polygons:
         p.use_smooth = True
     arm.hide_render = True
-    return arm, body, eyes
+    return arm, body, eyes, J
 
 
 def posed_joints(arm, Pm):
     """Joint positions in world space, named like characters.skeleton()."""
-    W = arm.matrix_world
-    h = lambda b: W @ Pm[b].translation
-    t = lambda b: W @ (Pm[b] @ Vector((0, arm.data.bones[b].length, 0)))
+    h = lambda b: Pm[b].translation.copy()
+    t = lambda b: Pm[b] @ Vector((0, arm.data.bones[b].length, 0))
     J = dict(pelvis=h("hips"), spine=h("spine"), chest=h("chest"), neck=h("neck"), head=h("head"),
              head_top=t("head"))
     for sd in "lr":
@@ -404,22 +406,499 @@ def posed_joints(arm, Pm):
     return J
 
 
-def pose_character(arm, body, kind, pose_name, ground=True, loc=(0, 0, 0), heading=0):
+def pose_character(arm, body, kind, pose_name, ground=True, loc=(0, 0, 0), heading=0, meshes=()):
     """Pose and place. ground=True: lowest point of the body on z=0.
     ground=False (riders): pelvis lands where characters.skeleton() puts it, so the
-    bike seat offsets used for the old characters still apply. Returns posed joints."""
-    arm.location = (0, 0, 0)
-    arm.rotation_euler = (0, 0, 0)
+    bike seat offsets used for the old characters still apply.
+    The offset is baked into the root bone, so the rig object sits at `loc` and the
+    returned joints are relative to it (like characters.build)."""
+    arm.location, arm.rotation_euler = (0, 0, 0), (0, 0, 0)
     Pm = pose(arm, pose_name)
     if ground:
         dg = bpy.context.evaluated_depsgraph_get()
-        ev = body.evaluated_get(dg)
-        z0 = min((ev.matrix_world @ v.co).z for v in ev.data.vertices)
+        z0 = 1e9
+        for ob in (body, *meshes):
+            ev = ob.evaluated_get(dg)
+            z0 = min(z0, min((ev.matrix_world @ v.co).z for v in ev.data.vertices))
         off = Vector((0, 0, -z0))
     else:
         B = Ch.BODY[kind]
         off = Vector((0, 0, B["pelvis"] * B["h"])) - Pm["hips"].translation
-    arm.location = off + Vector(loc)
+    Pm = pose(arm, pose_name, offset=off)
+    arm.location = Vector(loc)
     arm.rotation_euler = (0, 0, D(heading))
     bpy.context.view_layer.update()
-    return posed_joints(arm, Pm)
+    J = posed_joints(arm, Pm)
+    P = Ch.POSES[pose_name] if isinstance(pose_name, str) else pose_name
+    R = _seg_rotations(P)
+    J["Rt"], J["Rhead"] = R["chest"], R["head"]
+    for sd in "lr":
+        J[f"Rfa_{sd}"], J[f"Rft_{sd}"] = R[f"forearm_{sd}"], R[f"foot_{sd}"]
+    J["_Pm"] = Pm
+    return J
+
+
+# ------------------------------------------------------------------ restyle: face
+def _attach(objs, arm, bone):
+    """Parent objects to a bone, keeping their current world placement (rig in rest)."""
+    bpy.context.view_layer.update()
+    for o in objs:
+        mw = o.matrix_world.copy()
+        o.parent, o.parent_type, o.parent_bone = arm, "BONE", bone
+        bpy.context.view_layer.update()
+        o.matrix_world = mw
+
+
+def eye_mat(kind):
+    """Flat painted eye on a sphere: sclera, iris, pupil and a catchlight, keyed on the
+    angle from the eye's forward axis (-Y in object space)."""
+    name = f"eye_paint_{kind}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    N = lambda t: nt.nodes.new(t)
+    tc = N("ShaderNodeTexCoord")
+    nrm = N("ShaderNodeVectorMath"); nrm.operation = "NORMALIZE"
+    nt.links.new(tc.outputs["Object"], nrm.inputs[0])
+    sep = N("ShaderNodeSeparateXYZ"); nt.links.new(nrm.outputs[0], sep.inputs[0])
+    neg = N("ShaderNodeMath"); neg.operation = "MULTIPLY"; neg.inputs[1].default_value = -1
+    nt.links.new(sep.outputs["Y"], neg.inputs[0])
+    ramp = N("ShaderNodeValToRGB"); ramp.color_ramp.interpolation = "CONSTANT"
+    el = ramp.color_ramp.elements
+    iris = Ch.PAL["iris_him" if kind == "him" else "iris_her"]
+    el[0].position, el[0].color = 0.0, (*T.lin(Ch.PAL["sclera"]), 1)
+    el[1].position, el[1].color = 0.80, (*T.lin(iris), 1)
+    e = el.new(0.865); e.color = (*T.lin(tuple(c * 1.35 for c in iris)), 1)   # lighter lower iris ring
+    e = el.new(0.955); e.color = (*T.lin(Ch.PAL["pupil"]), 1)
+    nt.links.new(neg.outputs[0], ramp.inputs[0])
+    # the upper lid shades the top of the eye
+    sh = N("ShaderNodeMath"); sh.operation = "GREATER_THAN"; sh.inputs[1].default_value = 0.42
+    nt.links.new(sep.outputs["Z"], sh.inputs[0])
+    shade = N("ShaderNodeMix"); shade.data_type = "RGBA"; shade.blend_type = "MULTIPLY"
+    nt.links.new(sh.outputs[0], shade.inputs["Factor"])
+    nt.links.new(ramp.outputs["Color"], shade.inputs[6])
+    shade.inputs[7].default_value = (0.55, 0.45, 0.45, 1)
+    # catchlight
+    dot = N("ShaderNodeVectorMath"); dot.operation = "DOT_PRODUCT"
+    dot.inputs[1].default_value = Vector((0.42, -0.82, 0.38)).normalized()
+    nt.links.new(nrm.outputs[0], dot.inputs[0])
+    gt = N("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = 0.988
+    nt.links.new(dot.outputs["Value"], gt.inputs[0])
+    mix = N("ShaderNodeMix"); mix.data_type = "RGBA"
+    nt.links.new(gt.outputs[0], mix.inputs["Factor"])
+    nt.links.new(shade.outputs[2], mix.inputs[6])
+    mix.inputs[7].default_value = (1, 1, 1, 1)
+    em = N("ShaderNodeEmission"); nt.links.new(mix.outputs[2], em.inputs[0])
+    out = N("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], out.inputs[0])
+    return m
+
+
+def _eye_center(e):
+    co = np.array([v.co[:] for v in e.data.vertices])
+    c = co.mean(0)
+    front = co[:, 1].min()
+    return Vector(c), float(c[1] - front)
+
+
+def make_eyes(kind, old_eyes):
+    """Replace the base mesh's eyeballs with painted spheres. Returns [(obj, centre, r)]."""
+    out = []
+    for e in old_eyes:
+        c, r = _eye_center(e)
+        sd = "l" if c.x > 0 else "r"
+        bpy.data.objects.remove(e, do_unlink=True)
+        o = T.prim("sphere", f"eye_{kind}_{sd}", eye_mat(kind), loc=tuple(c), scale=(r, r, r),
+                   segments=32, ring_count=16)
+        o["no_outline"] = True
+        out.append((o, c, r, sd))
+    return out
+
+
+def _vsets(body):
+    co, fs, polys = _arrays(body.data)
+    vsets = [set() for _ in range(len(co))]
+    for i, p in enumerate(polys):
+        for v in p:
+            vsets[v].add(fs[i])
+    return co, fs, polys, vsets
+
+
+def lash_lines(body, eyes, kind, m):
+    """Heavy upper lash line + thin lower line, traced along the inner edge of the lid
+    ring (face set 28). Her upper line flicks out at the corner."""
+    co, fs, polys, vsets = _vsets(body)
+    lid = np.array([i for i, s in enumerate(vsets) if 28 in s])
+    out = []
+    fem = kind == "her"
+    for o, c, r, sd in eyes:
+        sg = _sg(sd)
+        P = co[lid] - np.array(c[:])
+        P = P[(np.abs(P[:, 0]) < r * 1.9) & (P[:, 1] < 0.004) & (np.abs(P[:, 2]) < r * 1.6)]
+        ang = np.degrees(np.arctan2(P[:, 2], P[:, 0] * sg))     # 0 = outer corner, 90 = top
+        rad = np.hypot(P[:, 0], P[:, 2])
+        for upper in (True, False):
+            pts = []
+            rng = range(-4, 186, 9) if upper else range(200, 345, 12)
+            for a in rng:
+                d = ((ang - a + 180) % 360) - 180
+                sel = np.abs(d) < 6
+                if not sel.any():
+                    continue
+                k = np.argmin(np.where(sel, rad, 9))
+                q = Vector(P[k]) + c + Vector((0, -0.0016, 0))
+                pts.append(q)
+            if len(pts) < 3:
+                continue
+            if not upper:
+                pts = pts[1:-1]
+            n = len(pts)
+            if upper:
+                w = 0.0011 if not fem else 0.0019
+                radii = [w * (0.55 + 0.9 * math.sin(math.pi * min(1, (i + 0.6) / n))) for i in range(n)]
+                if fem:  # wing flick at the outer corner (first point is the outer corner)
+                    q0, q1 = pts[0], pts[1]
+                    pts.insert(0, q0 + (q0 - q1).normalized() * r * 0.5 + Vector((0, 0.002, r * 0.28)))
+                    radii.insert(0, w * 0.25)
+            else:
+                radii = [0.0007] * n
+            t = T.tube(f"lash_{kind}_{sd}{'u' if upper else 'l'}", [tuple(p) for p in pts], radii, m, res=4)
+            t = T.to_mesh(t)
+            t["no_outline"] = True
+            out.append(t)
+    return out
+
+
+def brows(body, eyes, kind, m):
+    """Tapered brows ray-cast onto the forehead above each eye."""
+    me = body.data
+    bvh = BVHTree.FromPolygons([v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    fem = kind == "her"
+    out = []
+    for o, c, r, sd in eyes:
+        sg = _sg(sd)
+        pts, radii = [], []
+        for i in range(7):
+            u = i / 6                                   # 0 inner .. 1 outer
+            x = c.x + sg * r * (-0.95 + 2.25 * u)
+            arch = math.sin(math.pi * min(1, u * (1.25 if fem else 1.1)))
+            z = c.z + r * (1.42 + (0.42 if fem else 0.22) * arch - (0.35 * u ** 2 if fem else 0.1 * u))
+            hit = bvh.ray_cast(Vector((x, c.y - 0.2, z)), Vector((0, 1, 0)))
+            if hit[0] is None:
+                continue
+            pts.append(hit[0] + hit[1] * 0.0012)
+            base = 0.0042 if not fem else 0.0029
+            radii.append(base * (1.0 - 0.75 * u ** 1.6))
+        t = T.to_mesh(T.tube(f"brow_{kind}_{sd}", [tuple(p) for p in pts], radii, m, res=5))
+        t.scale = (1, 1, 1)
+        # flatten onto the skin: squash along the surface normal (≈ -Y)
+        for v in t.data.vertices:
+            pass
+        t["no_outline"] = True
+        out.append(t)
+    return out
+
+
+def head_frame(body):
+    """Head centre + radius in the units characters._hair / helmet_parts expect
+    (their skull is a sphere scaled 0.84 x 0.95 x 1.08 around c)."""
+    co, fs, polys = _arrays(body.data)
+    vs = set()
+    for i, p in enumerate(polys):
+        if fs[i] == FS["scalp"]:
+            vs.update(p)
+    S = co[list(vs)]
+    hw = (S[:, 0].max() - S[:, 0].min()) / 2
+    hr = hw / 0.84
+    top = S[:, 2].max()
+    c = Vector((0, float((S[:, 1].max() + S[:, 1].min()) / 2), float(top - 1.08 * hr)))
+    return c, hr
+
+
+# ------------------------------------------------------------------ restyle: clothes
+def _face_info(body):
+    me = body.data
+    co, fs, polys = _arrays(me)
+    cen = np.array([p.center[:] for p in me.polygons])
+    return fs, cen
+
+
+def _t_along(cen, a, b):
+    a, b = np.array(a[:]), np.array(b[:])
+    d = b - a
+    return ((cen - a) @ d) / (d @ d)
+
+
+def regions(body, J):
+    """Boolean masks per garment region, from face sets + cuts relative to the joints."""
+    fs, cen = _face_info(body)
+    x, y, z = cen[:, 0], cen[:, 1], cen[:, 2]
+    R = {}
+    isin = lambda *ids: np.isin(fs, ids)
+    arm_up, arm_lo = isin(FS["upper_arm"]), isin(FS["forearm"])
+    t_up = np.where(x > 0, _t_along(cen, J["sho_l"], J["elb_l"]), _t_along(cen, J["sho_r"], J["elb_r"]))
+    t_lo = np.where(x > 0, _t_along(cen, J["elb_l"], J["wri_l"]), _t_along(cen, J["elb_r"], J["wri_r"]))
+    waist = J["pelvis"].z + 0.075
+    R["torso"] = isin(FS["torso"], FS["shoulder"])
+    R["shoulder"] = isin(FS["shoulder"])
+    R["pelvis_hi"] = isin(FS["pelvis"]) & (z >= waist - 0.035)
+    R["pelvis_lo"] = isin(FS["pelvis"]) & (z < waist)
+    R["upper_arm"], R["forearm"] = arm_up, arm_lo
+    R["t_up"], R["t_lo"] = t_up, t_lo
+    R["neck_lo"] = isin(FS["neck"]) & (z < J["neck"].z + 0.03) & (z > J["neck"].z - 0.06)
+    R["thigh"], R["shin"] = isin(FS["thigh"]), isin(FS["shin"])
+    ank = (J["ank_l"].z + J["ank_r"].z) / 2
+    R["boot"] = isin(FS["ankle"], FS["foot"], FS["toes_base"], *TOE_SETS) | (isin(FS["shin"]) & (z < ank + 0.17))
+    R["hand"] = isin(FS["palm"], *FINGER_SETS) | (arm_lo & (t_lo > 0.9))
+    lips = isin(FS["lip_up"], FS["lip_lo"])
+    mc = cen[lips].mean(0) if lips.any() else np.zeros(3)
+    R["lip"] = lips & (np.abs(x) < 0.024) & (np.abs(z - mc[2]) < 0.011) & (y < mc[1] + 0.006)
+    # hair cap: the head set above a hairline that drops from the forehead to the nape
+    hs = isin(FS["scalp"])
+    top, yf, yb = z[hs].max(), y[hs].min() + 0.05, y[hs].max() - 0.03
+    f = np.clip((y - yf) / (yb - yf), 0, 1)
+    hairline = (top - 0.075) * (1 - f) + (top - 0.215) * f
+    temple = (np.abs(x) > 0.075) & (z > top - 0.15) & (y > yf + 0.02)
+    R["haircap"] = hs & ((z > hairline) | temple)
+    R["x"], R["y"], R["z"] = x, y, z
+    R["waist"], R["spine_z"], R["chest_z"] = waist, J["spine"].z, J["chest"].z
+    return R
+
+
+def outfit_layers(outfit, R):
+    """[(layer, mask, push, {region material key: mask}, base key, hem z)] for an outfit."""
+    O = Ch.OUTFITS[outfit]
+    x, y, z = R["x"], R["y"], R["z"]
+    L = []
+    zip_band = (np.abs(x) < 0.0065) & (y < -0.02) & (z < R["chest_z"] + 0.12)
+    if O["torso"] == "crop":                      # her_street: cropped top, short sleeves
+        top = (R["torso"] & (z > R["spine_z"] + 0.07)) | (R["upper_arm"] & (R["t_up"] < 0.33))
+        L.append(("top", top, 0.0035, {}, "crop", R["spine_z"] + 0.07))
+    else:
+        jk = R["torso"] | R["pelvis_hi"] | R["upper_arm"] | R["forearm"] | R["neck_lo"]
+        jk &= ~(R["forearm"] & (R["t_lo"] > 0.93))
+        regions_ = {}
+        if O.get("collar"):
+            regions_[O["collar"]] = R["neck_lo"]
+        cuff = R["forearm"] & (R["t_lo"] > 0.82)
+        if O.get("stripe"):
+            band = (R["upper_arm"] & (np.abs(R["t_up"] - 0.62) < 0.05)) | (R["upper_arm"] & (np.abs(R["t_up"] - 0.76) < 0.03))
+            regions_[O["stripe"]] = R["shoulder"] | band | cuff | regions_.get(O["stripe"], False)
+        if O.get("trim"):
+            regions_[O["trim"]] = zip_band | regions_.get(O["trim"], False)
+        L.append(("jacket", jk, 0.011, regions_, O["torso"], R["waist"] - 0.035))
+    legs = R["pelvis_lo"] | R["thigh"] | R["shin"]
+    baggy = O["legs"] == "jeans_light"
+    L.append(("jeans", legs, 0.007 if not baggy else 0.0105, {}, O["legs"], R["waist"]))
+    if O.get("belt"):
+        L.append(("belt", R["pelvis_lo"] & (z > R["waist"] - 0.03), 0.013, {}, "belt", R["waist"]))
+    L.append(("boots", R["boot"], 0.0135, {}, O["boots"], None))
+    if O["hands"] == "black_leather":
+        L.append(("gloves", R["hand"], 0.0028, {}, "black_leather", None))
+    return L
+
+
+def make_garment(body, name, mask, push, base_key, regions_, hem=None):
+    """Copy of the skinned body: keep the masked faces, push them out along the normals
+    (so they keep the skin weights and bend with it), paint material regions."""
+    import bmesh
+    g = body.copy()
+    g.data = body.data.copy()
+    g.name = g.data.name = name
+    T.link(g)
+    for mod in list(g.modifiers):
+        if mod.type != "ARMATURE":
+            g.modifiers.remove(mod)
+    me = g.data
+    me.materials.clear()
+    keys = [base_key] + [k for k in regions_ if k != base_key]
+    for k in keys:
+        me.materials.append(Ch.mat(k))
+    for i, p in enumerate(me.polygons):
+        mi = 0
+        for j, k in enumerate(keys[1:], 1):
+            if np.asarray(regions_[k])[i] if not isinstance(regions_[k], bool) else False:
+                mi = j
+        p.material_index = mi
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not mask[f.index]], context="FACES")
+    bm.normal_update()
+    if hem is not None:   # straighten a horizontal hem: snap open-edge verts near the cut
+        for v in bm.verts:
+            if v.is_boundary and abs(v.co.z - hem) < 0.03:
+                v.co.z = hem
+    for v in bm.verts:
+        v.co += v.normal * push
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    sub = g.modifiers.new("sub", "SUBSURF")
+    sub.levels = sub.render_levels = 1
+    return g
+
+
+def hide_covered(body, masks):
+    """Delete body faces fully hidden under garments (keeps a one-face ring at each
+    garment edge), so skin cannot poke through at bends."""
+    import bmesh
+    cover = np.zeros(len(body.data.polygons), bool)
+    for m in masks:
+        cover |= m
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bm.faces.ensure_lookup_table()
+    edge_v = set()
+    for f in bm.faces:
+        if not cover[f.index]:
+            edge_v.update(v.index for v in f.verts)
+    kill = [f for f in bm.faces if cover[f.index] and not any(v.index in edge_v for v in f.verts)]
+    # grow the kept ring by one more face so nothing peeks at the hem
+    ring = set()
+    for f in bm.faces:
+        if cover[f.index] and f not in kill:
+            ring.update(v.index for v in f.verts)
+    kill = [f for f in kill if not any(v.index in ring for v in f.verts)]
+    bmesh.ops.delete(bm, geom=kill, context="FACES")
+    bm.to_mesh(body.data)
+    bm.free()
+
+
+# ------------------------------------------------------------------ public build
+def build(kind="him", outfit="him_race", pose="stand", name=None, helmet=None, ground=True, wind=0.0,
+          loc=(0, 0, 0), heading=0):
+    """Rigged, restyled, dressed and posed character. Same signature and return value
+    as characters.build: (root, J) with J relative to root."""
+    name = name or f"{kind}_{outfit}"
+    O = Ch.OUTFITS[outfit]
+    arm, body, old_eyes, J0 = rig(kind, name=name)
+    # skin + lips
+    me = body.data
+    me.materials.clear()
+    me.materials.append(Ch.mat(O["skin"]))
+    me.materials.append(Ch.mat("lip_him" if kind == "him" else "lip"))
+    R = regions(body, J0)
+    lip = R["lip"]
+    for i, p in enumerate(me.polygons):
+        p.material_index = 1 if lip[i] else 0
+    if O.get("patch"):
+        pth = os.path.join(Ch.TEX, "sticker_0.png")
+        if os.path.exists(pth):
+            d = (J0["elb_l"] - J0["sho_l"]).normalized()
+            a = J0["sho_l"].lerp(J0["elb_l"], 0.32)
+            out_dir = (Vector((1, 0, 0)) - d * d.x).normalized()
+            bvh = BVHTree.FromPolygons([v.co for v in body.data.vertices], [tuple(p.vertices) for p in body.data.polygons])
+            hit = bvh.ray_cast(a + out_dir * 0.2, -out_dir)
+            cc = (hit[0] if hit[0] is not None else a + out_dir * 0.05) + out_dir * 0.0135
+            pl = T.prim("plane", f"{name}_patch", T.image_mat("patch", pth), loc=tuple(cc), scale=(0.04, 0.04, 1))
+            pl.rotation_euler = out_dir.to_track_quat("Z", "Y").to_euler()
+            pl["no_outline"] = True
+            _attach([pl], arm, "upper_arm_l")
+    sub = body.modifiers.new("sub", "SUBSURF")
+    sub.levels = sub.render_levels = 1
+    # clothes
+    layers = outfit_layers(outfit, R)
+    garments = [make_garment(body, f"{name}_{ln}", mask, push, base, regs, hem) for ln, mask, push, regs, base, hem in layers]
+    if O.get("hair") and helmet != "full":   # hair cap = the scalp, pushed out (before faces are removed)
+        cap = R["haircap"]
+        garments.append(make_garment(body, f"{name}_haircap", cap, 0.007 if kind == "him" else 0.009, O["hair"], {}))
+    hide_covered(body, [L[1] & ~R["neck_lo"] for L in layers if L[0] != "gloves"])
+    # face
+    head_parts = []
+    face_visible = helmet != "full"
+    eyes = make_eyes(kind, old_eyes)
+    head_parts += [e[0] for e in eyes]
+    if face_visible:
+        head_parts += lash_lines(body, eyes, kind, Ch.mat("lid"))
+        head_parts += brows(body, eyes, kind, Ch.mat("brow"))
+    c, hr = head_frame(body)
+    if O.get("hair") and helmet != "full":
+        hm = Ch.mat(O["hair"])
+        if helmet != "open":
+            head_parts += hair_strands(body, kind, c, hr, hm, wind, name)
+    if helmet:
+        head_parts += Ch.helmet_parts(name, kind, c, Matrix.Identity(3), hr, helmet)
+    _attach(head_parts, arm, "head")
+    # pose
+    J = pose_character(arm, body, kind, pose, ground=ground, loc=loc, heading=heading, meshes=garments)
+    P = Ch.POSES[pose] if isinstance(pose, str) else pose
+    for sd in "lr":
+        if (P.get("grip") or {}).get(sd) == "cig":
+            from . import props as Pr
+            Pm = J["_Pm"]
+            a = (Pm[f"index2_{sd}"].translation + Pm[f"middle2_{sd}"].translation) / 2
+            cig = Pr.cigarette(lit=True)
+            cig.location = a
+            cig.rotation_euler = (Pm[f"index2_{sd}"].to_3x3() @ Matrix.Rotation(D(90), 3, "Z")).to_euler()
+            mw = arm.matrix_world @ Matrix.Translation(a) @ cig.rotation_euler.to_matrix().to_4x4()
+            cig.matrix_world = mw
+            _attach([cig], arm, f"index2_{sd}")
+    arm.name = name
+    arm["joints"] = {k: list(v) for k, v in J.items() if isinstance(v, Vector)}
+    return arm, J
+
+
+def hair_strands(body, kind, c, hr, m, wind, name):
+    """Him: short tousled tufts swept forward/up. Her: shoulder-length strands with a
+    side-part fringe, blown back by `wind`. Roots are ray-cast onto the head."""
+    import random
+    me = body.data
+    bvh = BVHTree.FromPolygons([v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    rnd = random.Random(7 if kind == "him" else 11)
+    out = []
+
+    def surf(theta, el, lift=0.0):
+        """Point on the head surface at azimuth theta (0 = front, + = character's left)
+        and elevation el (radians), pushed out by `lift`."""
+        d = Vector((math.sin(theta) * math.cos(el), -math.cos(theta) * math.cos(el), math.sin(el)))
+        hit = bvh.ray_cast(c + d * hr * 3, -d)
+        p = hit[0] if hit[0] is not None else c + d * hr
+        return p + d * lift, d
+
+    if kind == "him":
+        for i in range(44):
+            th = rnd.uniform(-1.9, 1.9)
+            el = rnd.uniform(0.45, 1.25) if abs(th) < 1.0 else rnd.uniform(0.25, 0.95)
+            p0, d = surf(th, el, 0.004)
+            fwd = Vector((0, -1, 0.0))
+            flow = (fwd * (1.2 if abs(th) < 0.9 else 0.3) + d * 0.9 + Vector((math.sin(th) * 0.6, 0, 0))).normalized()
+            L = rnd.uniform(0.045, 0.075)
+            p1 = p0 + flow * L * 0.5 + d * 0.012
+            p2 = p0 + flow * L + d * (0.004 if el > 0.9 else -0.006)
+            if el > 0.9 and abs(th) < 0.8:      # front tufts drop over the forehead
+                p2 += Vector((0, -0.01, -0.03))
+            t = T.tube(f"{name}_tuft{i}", [tuple(p0), tuple(p1), tuple(p2)],
+                       [0.012, 0.010, 0.0015], m, res=5)
+            out.append(T.to_mesh(t))
+    else:
+        n = 64
+        for i in range(n):
+            th = -2.6 + 5.2 * i / (n - 1)
+            if abs(th) < 0.62:        # keep the face open; the fringe covers the front
+                continue
+            el = rnd.uniform(0.35, 0.65)
+            p0, d = surf(th, el, -0.002)
+            side = Vector((math.sin(th), 0, 0)).normalized() if abs(math.sin(th)) > 0.05 else Vector()
+            back = abs(th) > 2.0
+            ln = rnd.uniform(0.25, 0.31) * (0.92 if back else 1.0)
+            w = wind * (0.8 + rnd.uniform(0, 0.5))
+            hor = Vector((math.sin(th), -math.cos(th) * 0.4, 0)).normalized()
+            p1 = p0 + hor * 0.016 + Vector((0, 0, 0.004))
+            p2 = p0 + hor * 0.03 + Vector((0, w * 0.06, -ln * 0.45))
+            p3 = p0 + hor * 0.03 + Vector((0, 0.02 + w * 0.16, -ln + w * 0.05))
+            t = T.tube(f"{name}_strand{i}", [tuple(p0), tuple(p1), tuple(p2), tuple(p3)],
+                       [0.024, 0.028, 0.022, 0.005], m, res=5)
+            out.append(T.to_mesh(t))
+        # side-part fringe sweeping across the forehead to the right
+        for i, (th, el, drop) in enumerate([(0.55, 1.15, 0.09), (0.3, 1.2, 0.1), (0.05, 1.2, 0.08), (-0.2, 1.1, 0.06)]):
+            p0, d = surf(th, el, 0.004)
+            p1, _ = surf(th - 0.35, el - 0.35, 0.013)
+            p2, _ = surf(th - 0.75, el - 0.75, 0.008)
+            p2 += Vector((0, 0, -drop * 0.3))
+            t = T.tube(f"{name}_fringe{i}", [tuple(p0), tuple(p1), tuple(p2)], [0.017, 0.014, 0.003], m, res=5)
+            out.append(T.to_mesh(t))
+    return out

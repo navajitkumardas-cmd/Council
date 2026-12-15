@@ -86,7 +86,7 @@ def rig_sheet():
     T.lights("studio")
     for row, kind in enumerate(("him", "her")):
         for i, pn in enumerate(poses):
-            arm, body, eyes = H.rig(kind, name=f"{kind}{i}")
+            arm, body, eyes, _ = H.rig(kind, name=f"{kind}{i}")
             body.data.materials.clear(); body.data.materials.append(Ch.mat(f"skin_{kind}"))
             for e in eyes:
                 e.data.materials.clear(); e.data.materials.append(Ch.mat("sclera"))
