@@ -1,4 +1,4 @@
-# LAST LIGHT — Shot List v3 (story v3.2)
+# LAST LIGHT — Shot List v3.2 (story v3.2)
 
 > Generated from `shotlist_data.py` by `gen_docs.py`. Edit the data file, not this page.
 
@@ -47,7 +47,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | S12 | 1 | 14 | MS · stick-cam front on HER · fish-eye (ref 15) | Another night. Front stick-cam on her bobber: mirror-gold visor, calm, both hands on the bars. He drifts into the edge of frame alongside. One small nod. Two waveforms on the road. | ocean_road_night | HIM · him_race · ride_sport<br>HER · her_race · ride_bobber | superbike, bobber | — |  |  |
 | S13 | 1 | 15 | WS · high · drone follow | They play between the palms: he shoots ahead and loops back; she keeps her own pace and he learns to match it. His ember tail-light and her gold one weave round each other. | ocean_road_night | HIM · him_race · ride_sport<br>HER · her_race · ride_bobber | superbike, bobber | palm |  |  |
-| S14 | 1 | 16 | MS · low front 3/4 · wide lens on the headlight · tracking (ref 11) | Daytime, warm film. He rides HER bobber; she sits behind with her chin on his shoulder, eyes hidden by her visor, arms round his waist (moodboard 02). The headlight flares into the lens. Trust. | beach_road_day | HIM · him_race · ride_bobber<br>HER · her_street · ride_pillion | bobber | helmet_full_him, helmet_gold_her |  | Only daylight in the first half. Her helmet ON (face still hidden). Night-tunnel version is an open question (refs 11, 12). |
+| S14 | 1 | 16 | MS · low front 3/4 · wide lens into the sun · tracking (ref 11) | Golden hour. He rides HER bobber toward camera; she sits behind with her chin on his shoulder, arms round his waist, visor down. The low sun sits behind the skyline over their shoulders and flares into the lens; both are rim-lit gold-orange. Trust. | beach_road_golden | HIM · him_race · ride_bobber<br>HER · her_street · ride_pillion | bobber | helmet_full_him, helmet_gold_her |  | RHYME H (open): sunset together → sunrise alone (S69). The sun stays partly hidden by the city here, so the clean half-sun on an open horizon is saved for S69. Her helmet ON (face still hidden). Sun flare replaces the headlight flare. |
 | S15 | 1 | 17 | WS · locked off | 3am petrol station. Both bikes under the canopy, side by side. She sits on her bobber; he leans on his. Plant this exact frame. | petrol_station_3am | HIM · him_race · stand<br>HER · her_race · sit_bike_waiting | superbike, bobber | petrol_pump |  | S24 repeats this frame with his space empty. |
 | S16 | 1 | 18 | MS · tracking · smeared motion | They leave the bikes and run hand in hand through a neon street, teal and red blur (moodboard 03). | neon_street | HIM · him_race · run_handhold<br>HER · her_street · run_handhold | — | — |  |  |
 | S17 | 1.5 | 19 | WS → EWS · slow rise · FULL FRAME | V3 ROAD TO THE SKY. Their road peels off the causeway and climbs like a ribbon; two bikes ride on stars over a sea of light. | sky_road | HIM · him_race · ride_sport<br>HER · her_race · ride_bobber | superbike, bobber | — | **V3** |  |
@@ -192,6 +192,7 @@ Vignettes total **18 bars (~45 s, 23% of the film).**
 | D · the sticker, new → edge only, same tank | S18 | S64, S68 |
 | E · visor reflection: cacophony → (open face, no visor) | S32 | S70 |
 | F · hug silence → silence of the rise | S42 | S54 |
+| H · the sun: sunset together (partly behind the city) → sunrise alone (clean half-sun) | S14 | S69 |
 | G · front stick-cam: one arm out, loud → both hands, calm, face seen | S02 | S70 |
 
 ## Cut first if time or budget runs out

@@ -26,7 +26,7 @@ See [moodboard/MOODBOARD.md](moodboard/MOODBOARD.md) for the user's references. 
 | Act | Colours | Feeling |
 |---|---|---|
 | Vibing | Electric cyan and magenta neon, chrome highlights | Fast, free, loud |
-| Her / together | **Gold** enters, and peach and warm violet over the sea | Wonder, warmth |
+| Her / together | **Gold** enters, and peach and warm violet over the sea. The pillion ride (S14) is the one **golden-hour** shot: low sun half-hidden behind the skyline, riders rim-lit, sun flare in the lens | Wonder, warmth |
 | Limerence / fall | **Crimson and toxic pink** neon, deep black, white strobes | Fever, obsession |
 | Hug | Warm gold, underwater teal | 3s of peace |
 | Lowest | Hospital white-grey, cold blue | Empty |

@@ -47,6 +47,7 @@ PALETTES = {
     "gold": [(60, 40, 30), (170, 120, 60), (240, 190, 110)],
     "blue": [(20, 30, 70), (50, 70, 120), (90, 110, 160)],
     "garage": [(30, 24, 20), (55, 44, 34), (40, 32, 26)],
+    "golden": [(120, 80, 110), (240, 150, 80), (255, 200, 120)],
 }
 
 
@@ -81,7 +82,7 @@ class Panel:
         self.d = ImageDraw.Draw(self.img, "RGBA")
 
     def dark(self):
-        return self.pal not in ("day", "dawn", "hospital", "gold")
+        return self.pal not in ("day", "dawn", "hospital", "gold", "golden")
 
     def sil(self):
         return INK if self.pal not in ("hospital",) else (40, 40, 48)
@@ -119,6 +120,8 @@ def build_ns(p):
             col = (20, 16, 40) if p.dark() else (200, 170, 170)
             if soft:
                 col = (225, 190, 175)
+            if p.pal == "golden":
+                col = (90, 50, 70)
             d.rectangle([x, base - h, x + w, base], fill=col)
             if eq:
                 cap = EMBER if soft else (MAG if r.random() < .5 else CYAN)
@@ -136,6 +139,8 @@ def build_ns(p):
         col = (20, 30, 60) if not day else (150, 180, 200)
         if light:
             col = (60, 40, 110)
+        if p.pal == "golden":
+            col = (200, 120, 80)
         d.rectangle([0, top, W, H], fill=col)
         for i in range(40):
             yy = r.randint(top, H)
@@ -781,6 +786,10 @@ def build_ns(p):
             d.rectangle([X(.4) + k * 18, Y(.86), X(.4) + k * 18 + 12, Y(.9)], fill=RED if k > 3 else CYAN)
         p.light(X(.49), Y(.86), 40, CYAN, .4)
         d.ellipse([X(.82), Y(.82), X(.98), Y(1.05)], fill=(120, 80, 64))
+
+    def sunset(x, y):
+        p.light(X(x), Y(y), 70, (255, 150, 60), .7)
+        d.ellipse([X(x) - 34, Y(y) - 34, X(x) + 34, Y(y) + 34], fill=(255, 220, 150))
 
     def flare(x, y):
         p.light(X(x), Y(y), 90, (255, 240, 200))

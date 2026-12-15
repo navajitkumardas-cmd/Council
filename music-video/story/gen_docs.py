@@ -47,7 +47,7 @@ TOTAL_BARS = t
 
 def shotlist():
     L = []
-    L.append("# LAST LIGHT — Shot List v3 (story v3.2)\n")
+    L.append("# LAST LIGHT — Shot List v3.2 (story v3.2)\n")
     L.append("> Generated from `shotlist_data.py` by `gen_docs.py`. Edit the data file, not this page.\n")
     L.append(f"**{len(D.S)} shots · {TOTAL_BARS:g} bars · {mmss(TOTAL_BARS * SPB)} at the temp grid "
              f"({D.BPM} BPM, 4/4, {SPB:g} s per bar).** The song is not chosen yet, so all timing is in **relative bars**; "
@@ -101,6 +101,7 @@ def shotlist():
     L.append("| D · the sticker, new → edge only, same tank | S18 | S64, S68 |")
     L.append("| E · visor reflection: cacophony → (open face, no visor) | S32 | S70 |")
     L.append("| F · hug silence → silence of the rise | S42 | S54 |")
+    L.append("| H · the sun: sunset together (partly behind the city) → sunrise alone (clean half-sun) | S14 | S69 |")
     L.append("| G · front stick-cam: one arm out, loud → both hands, calm, face seen | S02 | S70 |")
     L.append("\n## Cut first if time or budget runs out\n")
     L.append("S13, S20, S26, S36 (fold into S34), S53, S65. The must-gets are S06/S67, S18, S27, S42–S44, S55, S68–S69.\n")

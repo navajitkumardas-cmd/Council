@@ -80,7 +80,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `bike:cruiser_partial` | Bike | **needed** | S59, S60, S61, S62 | Build stages: bare frame on a stand, parts on the floor, NEVER the whole bike. |
 | `bike:traffic` | Bike | **needed** | S04, S30 | Generic background cars as light shapes and tail-lights. No brands. |
 | `bathroom_mirror` | Location | **needed** | S55 | Small bathroom, one mirror, one bare bulb. V11. |
-| `beach_road_day` | Location | **needed** | S14 | Daytime ocean road, warm 35mm film look (moodboard 02). Pillion ride. |
+| `beach_road_golden` | Location | **needed** | S14 | Ocean road at GOLDEN HOUR (user, round 5): sun low and partly behind the skyline, long warm light, sea glittering, palms as dark shapes, warm 35mm film (moodboard 02). Pillion ride. |
 | `beach_stop_bluehour` | Location | **needed** | S39, S40, S41, S42, S44, S45 | Beach road stop at blue hour: low sea wall, sand, the skyline far behind. Confrontation + hug. |
 | `boulevard_night` | Location | **needed** | S04, S28, S30, S33, S46 | Wide neon boulevard with traffic, art-deco blocks. Billboard layer (abstract, no text) for the limerence variant. |
 | `city_day_walk` | Location | **needed** | S56, S57 | Pastel art-deco sidewalk by day, cafecito window, lifeguard tower and sea at the end of the street, a plain wall for the shadow (V12). |
@@ -109,7 +109,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `garage_dawn` | Location | needed (variant) | S63, S64, S65 | garage interior with the door open to a dawn street; long light across the floor. |
 | `room_grey_rain` | Location | needed (variant) | S51, S53, S54 | Same room, lights off, grey-blue, rain on the window, a wall clock. Lowest point + first rise beat. |
 | `bike:bobber` | Bike | exists | S08, S11, S12, S13, S14, S15, S17, S24 … (+6) | Her black bobber. |
-| `bike:cruiser` | Bike | exists | S63, S64, S65, S66, S67, S68, S69, S70 | Rebuilt cruiser with the old red tank, crash scratch, sticker edge. Proportions from ref 17 (classic cruiser: ~2310 mm long, ~1595 mm wheelbase, ~1200 mm tall, ~920 mm across the bars; spoked wheels, twin rear shocks, V-twin, pull-back bars, round headlamp). Style pending user answer (classic vs power cruiser, ref 18). |
+| `bike:cruiser` | Bike | exists | S63, S64, S65, S66, S67, S68, S69, S70 | Rebuilt cruiser with the old red tank, crash scratch, sticker edge. Proportions from ref 17 (classic cruiser: ~2310 mm long, ~1595 mm wheelbase, ~1200 mm tall, ~920 mm across the bars; spoked wheels, twin rear shocks, V-twin, pull-back bars, round headlamp). CLASSIC cruiser confirmed by the user (round 5); ref 18 power cruiser is not used. |
 | `bike:superbike` | Bike | exists | S02, S04, S05, S06, S07, S12, S13, S15 … (+1) | Red full-fairing superbike. Livery: our own 90s race-replica style (ref 21), red/white/black, NO sponsor marks. |
 | `bike:wreck` | Bike | exists | S48 | Wrecked superbike. |
 | `bike:wreck_sheeted` | Bike | exists | S52, S58 | Wreck under the dust sheet (props.sheet_over_bike), slipped corner shows the tank. |
@@ -186,7 +186,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | S11 | causeway_night (exists) | HER: her_race (exists) / ride_bobber (exists) | bobber (exists) | helmet_gold_her (exists) | — |
 | S12 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists) | superbike (exists)<br>bobber (exists) | — | waveform_road (**needed**)<br>lens_fisheye (**needed**) |
 | S13 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists) | superbike (exists)<br>bobber (exists) | palm (exists) | waveform_road (**needed**) |
-| S14 | beach_road_day (**needed**) | HIM: him_race (exists) / ride_bobber (exists)<br>HER: her_street (exists) / ride_pillion (**needed**) | bobber (exists) | helmet_full_him (exists)<br>helmet_gold_her (exists) | lens_flare (**needed**) |
+| S14 | beach_road_golden (**needed**) | HIM: him_race (exists) / ride_bobber (exists)<br>HER: her_street (exists) / ride_pillion (**needed**) | bobber (exists) | helmet_full_him (exists)<br>helmet_gold_her (exists) | lens_flare (**needed**) |
 | S15 | petrol_station_3am (exists) | HIM: him_race (exists) / stand (exists)<br>HER: her_race (exists) / sit_bike_waiting (**needed**) | superbike (exists)<br>bobber (exists) | petrol_pump (exists) | — |
 | S16 | neon_street (exists) | HIM: him_race (exists) / run_handhold (**needed**)<br>HER: her_street (exists) / run_handhold (**needed**) | — | — | eq_city (**needed**) |
 | S17 **V3** | sky_road (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists) | superbike (exists)<br>bobber (exists) | — | — |

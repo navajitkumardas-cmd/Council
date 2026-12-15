@@ -218,3 +218,10 @@ New asset requests: `club_night`, `X:club_crowd`, `pose:ride_arm_out`, `headphon
 3. **His superbike livery:** OK to give it a 90s race-replica style (ref 21) in our own red/white/black colours with no sponsor marks?
 4. **Moodboard photos 01–09:** should I remove them from the repo, and do you want to make the repo private?
 5. Still open from round 4: the song, moth-man bandages, sticker text, does she look back, does she speak, the title card.
+
+### Round 5 — the user's answers (relayed from the character session) → shot list v3.2
+1. **Cruiser = CLASSIC** (ref 17). `bike:cruiser` spec updated; the power-cruiser sketch (ref 18) is not used.
+2. **Pillion ride = GOLDEN HOUR SUNSET.** S14 is rebuilt: low front 3/4, wide lens into the low sun, which sits partly behind the skyline over their shoulders; both riders rim-lit; the sun flare replaces the headlight flare. Location `beach_road_day` → **`beach_road_golden`** (needed). Bible beat 3 and the treatment palette updated.
+   - **New rhyme H:** sunset together (S14) → sunrise alone (S69). To keep law 2 clean, the S14 sun stays **partly hidden by the city**; the clean half-sun on an open horizon belongs to S69 only. Golden-hour warmth sits in the "together" act, which is hers, so it does not break the gold law.
+
+Still open: the song, moth-man bandages vs hood, sticker text, does she look back (S45), does she speak (S40), the title card, moodboard photos 01–09 in a public repo, and the superbike livery.
