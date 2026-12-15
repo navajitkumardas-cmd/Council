@@ -244,3 +244,14 @@ The user offered to make look-dev images with Nano Banana (free) and asked for *
 1. Did you mean **ukiyo-e** (woodblock prints) or **Nihonga** (painting with gold leaf and mineral colours)? The prompts use ukiyo-e; swapping is one line.
 2. Is this style a **test**, or the new style for the **whole film**? If the whole film, the build sessions' toon shader and painted plates need a new spec (flatter shading, ink outlines, washi texture, ukiyo-e skies and sea), and a Japanese look sits oddly with the Miami-like city. A fix: keep the city Miami, and let only the art style, skies, sea and motifs carry the Japanese print look.
 3. Is the tiger right for him?
+
+---
+
+## Round 7 — Bikes, blueprints and a natural world (Director)
+**User notes:**
+1. Her bike becomes an **edgy naked superbike** (in the spirit of a classic Italian naked roadster, original and unbranded). Done everywhere: bible, treatment, shot list (`bike:her_naked`, `pose:ride_naked`), prompts, storyboard. Story bonus: **no fairing = no armour.** His full fairing is his armour; hers has none; his final cruiser has none either. Her **trellis frame is gold**, the only gold on any bike.
+2. **Super-detailed bikes:** blueprint prompts B1–B3 (orthographic side, top, front and rear with real dimensions) plus detail and livery sheets B1d–B3d, as the 3D baseline.
+3. **The city looks unnatural:** `ENV_ART_DIRECTION.md` asks the environments session to build from well-known free CC0 libraries (sky maps, textures, low-poly kits), light from HDRI sky maps through the toon shader, paint the skies, and match concept frames **E1–E8** (new prompts, one per key location, each with fixed light direction and colours).
+4. **Rider cel R1** written for the S06 test (2D rider, side view, plain white background).
+
+**Status:** both build sessions are paused (user, round 6). The S06 test rig gets built when the R1 image arrives, so no work is wasted on a placeholder.

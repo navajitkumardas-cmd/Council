@@ -118,12 +118,12 @@ ASSETS = {
     "pose:touch_tank": ("Pose", "CHAR", "needed", "Fingertips resting on the tank sticker."),
 
     # ---------------- bikes / vehicles (ENV) ----------------
-    "bike:superbike": ("Bike", "ENV", "exists", "Red full-fairing superbike. Livery: our own 90s race-replica style (ref 21), red/white/black, NO sponsor marks."),
+    "bike:superbike": ("Bike", "ENV", "exists", "Red full-fairing superbike. Livery: our own 90s race-replica style (ref 21), red/white/black, NO sponsor marks. Model from blueprint B1/B1d: 2080 long, 1430 wheelbase, 1130 tall, 830 seat, 720 wide, 17\" wheels."),
     "bike:superbike_sticker": ("Bike", "ENV", "variant", "Superbike with the sticker decal on the tank (wear stage by shot)."),
     "bike:wreck": ("Bike", "ENV", "exists", "Wrecked superbike."),
     "bike:wreck_sheeted": ("Bike", "ENV", "exists", "Wreck under the dust sheet (props.sheet_over_bike), slipped corner shows the tank."),
     "bike:her_naked": ("Bike", "ENV", "needed", "HER bike (user, round 7): an edgy naked superbike in the spirit of a classic Italian naked roadster, but original and unbranded: NO fairing, exposed trellis frame painted GOLD (the only gold on a bike), muscular sculpted black tank, round single headlamp, short tail, upswept exhaust, wide bars. Matte black. Replaces the naked bike (old naked bike model can be retired)."),
-    "bike:cruiser": ("Bike", "ENV", "exists", "Rebuilt cruiser with the old red tank, crash scratch, sticker edge. Proportions from ref 17 (classic cruiser: ~2310 mm long, ~1595 mm wheelbase, ~1200 mm tall, ~920 mm across the bars; spoked wheels, twin rear shocks, V-twin, pull-back bars, round headlamp). CLASSIC cruiser confirmed by the user (round 5); ref 18 power cruiser is not used."),
+    "bike:cruiser": ("Bike", "ENV", "exists", "Rebuilt cruiser with the old red tank, crash scratch, sticker edge. Proportions from ref 17 (classic cruiser: ~2310 mm long, ~1595 mm wheelbase, ~1200 mm tall, ~920 mm across the bars; spoked wheels, twin rear shocks, V-twin, pull-back bars, round headlamp). CLASSIC cruiser confirmed by the user (round 5); ref 18 power cruiser is not used. Model from blueprint B3/B3d: 19\" front, 16\" rear, seat 680."),
     "bike:cruiser_partial": ("Bike", "ENV", "needed", "Build stages: bare frame on a stand, parts on the floor, NEVER the whole bike."),
     "bike:racer_bikes": ("Bike", "ENV", "variant", "2 stranger race bikes (superbike recolours, no logos)."),
     "bike:traffic": ("Bike", "ENV", "needed", "Generic background cars as light shapes and tail-lights. No brands."),

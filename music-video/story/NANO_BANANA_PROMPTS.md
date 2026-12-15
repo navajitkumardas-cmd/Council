@@ -105,3 +105,94 @@ M1 · Club — 16:9, retro 1990s Japanese cel anime style with ukiyo-e print acc
 ```
 M2 · POV over the dash — 16:9, retro 1990s Japanese cel anime style, bold ink outlines, flat cel shading, speed lines, film grain. Night POV from a rider's eyes over the handlebars of a red sport bike: a glowing graphic digital dash made only of shapes and bars (no numbers, no letters) at the bottom of the frame, a black-gloved hand on the throttle, a neon boulevard ahead with stylised ukiyo-e clouds above the towers, two red tail-lights to chase, everything smeared with speed. Avoid: gold; any text, numbers or logos; photorealism.
 ```
+
+---
+
+## R · Rider cel for the S06 test (2D character in a 3D world)
+
+### R1 · HIM riding, exact side view, cut-out ready (ATTACH: A1, A6 or B1)
+```
+Using the attached man and his red sport bike, keep his face, outfit, the tiger jacket and the bike design exactly the same. Retro 1990s Japanese hand-painted cel anime style with ukiyo-e print accents: bold clean ink outlines, flat two-tone cel shading, crisp highlights. Exact side profile, facing RIGHT, camera at bike height, perfectly orthographic-looking with no perspective tilt, the whole rider and bike in frame with a small margin. He rides hard, hunched low over the tank, chin down, elbows tucked, knees gripping the tank, black full-face helmet with dark visor, the embroidered tiger on his jacket back just visible, jacket hem lifting in the wind. Lighting: night, cyan rim light along his back and helmet from behind, magenta bounce from below, a small warm-orange glow at the tail-light. Background: ONE flat, solid, pure white colour, no floor, no shadow on the ground, no gradient, no scenery, so the figure can be cut out cleanly. Avoid: any text, numbers, logos or brand names on the bike, helmet or jacket; gold; motion blur on the figure; cropped wheels; photorealism.
+```
+
+---
+
+## D · Bike blueprints (baseline for the 3D models)
+
+Make each **B** sheet first, then its **detail** sheet with the B sheet attached. These are internal modelling references, so dimension lines with plain millimetre numbers are allowed here. No brand names or logos.
+
+### B1 · HIS superbike — orthographic blueprint
+```
+Technical orthographic blueprint sheet of one original 1990s-style race-replica superbike, drawn as precise clean black linework on a plain white background, like a motorcycle manufacturer's engineering drawing. Four views at the same scale, aligned to each other: left SIDE view (large, top half), TOP view (below it), FRONT view and REAR view (side by side at the bottom). Add thin dimension lines with arrows: overall length 2080 mm, wheelbase 1430 mm, overall height 1130 mm, seat height 830 mm, overall width at the bars 720 mm, wheel diameter 17 inch front and rear. The bike: a full fairing that wraps the whole engine, twin round headlights behind a clear screen in the nose, a tall smoked windscreen, clip-on handlebars, a long angular fuel tank, a short humped single seat with a tail cowl, an aluminium twin-spar frame, upside-down front forks, twin front brake discs with radial calipers, a single-sided swingarm, an under-seat exhaust, three-spoke cast wheels, an inline-four engine shown in dashed hidden lines inside the fairing. Lines only, with light grey hatching for depth, no colour. Avoid: any brand names, logos, sponsor marks or badge shapes; perspective; colour; photorealism; garbled text (only short numbers in mm).
+```
+
+### B1d · HIS superbike — detail and livery sheet (ATTACH: B1)
+```
+Using the attached blueprint, keep the bike's design exactly the same. Detail sheet on plain white with clean ink linework and flat colour, like an anime mechanical-design sheet: (1) the full left side view in colour: glossy red fairing with white and black 1990s race-replica style panels and stripes, a small stylised tiger-stripe graphic on the tail cowl, black frame and wheels, dark grey forks (no gold anywhere on his bike); (2) close-ups: the twin headlights and screen from the front; the cockpit from the rider's view with clip-ons and a graphic digital dash made only of bars and shapes; the fuel tank from above with a blank square area where a sticker will go; the front brake and fork; the rear wheel, swingarm and exhaust; the tail light glowing warm orange. Flat studio lighting. Avoid: any text, numbers, brand names, sponsor marks or logos anywhere on the livery or the dash; gold; photorealism.
+```
+
+### B2 · HER naked superbike — orthographic blueprint
+```
+Technical orthographic blueprint sheet of one original edgy naked superbike (a sporty roadster with no fairing), precise clean black linework on a plain white background, like a manufacturer's engineering drawing. Four views at the same scale, aligned: left SIDE view (large, top half), TOP view, FRONT view and REAR view. Thin dimension lines with arrows: overall length 2110 mm, wheelbase 1480 mm, overall height 1080 mm, seat height 810 mm, width at the bars 800 mm, 17 inch wheels. The bike: NO fairing at all, an exposed steel trellis frame made of thin straight tubes in a lattice pattern, a large muscular sculpted fuel tank that flows over the frame, one round headlamp with a small flyscreen, wide flat one-piece handlebars, a compact single round dash, a twin-cylinder V engine fully visible with its cylinder fins, a short steep tail with a slim LED tail-light, a single-sided swingarm, twin upswept exhaust cans under the tail, upside-down forks, twin front discs, five-spoke cast wheels. Lines only, light grey hatching, no colour. Avoid: brand names, logos, badges; perspective; colour; photorealism; garbled text (only short numbers in mm).
+```
+
+### B2d · HER naked superbike — detail and colour sheet (ATTACH: B2)
+```
+Using the attached blueprint, keep the design exactly the same. Detail sheet on plain white, clean ink linework with flat colour, anime mechanical-design style: (1) full left side view in colour: matte black tank, seat and bodywork, the trellis frame painted metallic GOLD (the only gold on the bike), black engine with brushed-metal fins, black wheels; (2) close-ups: the round headlamp and flyscreen from the front, glowing warm white; the cockpit from her view with the single round dash showing only shapes; the gold trellis frame where it meets the engine; the tank from above; the tail and twin upswept exhausts; the slim tail-light glowing gold. Flat studio lighting. Avoid: any text, numbers, brand names or logos; photorealism.
+```
+
+### B3 · THE REBUILT CRUISER — orthographic blueprint
+```
+Technical orthographic blueprint sheet of one original classic long, low cruiser motorcycle, precise clean black linework on a plain white background, like a manufacturer's engineering drawing. Four views at the same scale, aligned: left SIDE view (large, top half), TOP view, FRONT view and REAR view. Thin dimension lines with arrows: overall length 2310 mm, wheelbase 1595 mm, overall height 1200 mm, width at the levers 920 mm, seat height 680 mm, 19 inch front wheel, 16 inch rear wheel. The bike: a long low steel cradle frame, a big air-cooled V-twin engine with fins, twin rear shock absorbers, wire-spoked wheels, a deep solo seat, pull-back handlebars on tall risers, a round chrome headlamp, round mirrors, forward-set foot pegs, staggered twin exhaust pipes along the right side, a front fender and a short bobbed rear fender. IMPORTANT: the fuel tank is NOT a cruiser tank but an angular sport-bike tank taken from a superbike and fitted on top with custom brackets, so it looks slightly mismatched. Lines only, light grey hatching, no colour. Avoid: brand names, logos, badges; perspective; colour; photorealism; garbled text (only short numbers in mm).
+```
+
+### B3d · THE REBUILT CRUISER — detail sheet (ATTACH: B3, B1d)
+```
+Using the attached cruiser blueprint and the attached superbike's fuel tank, keep both designs exactly the same. Detail sheet on plain white, clean ink linework with flat colour, anime mechanical-design style: (1) full left side view in colour: matte black frame, engine and fenders, brushed metal fins and exhaust, black spoked wheels with silver spokes, and the OLD glossy red sport-bike tank with its white and black panels, a long scratch from the crash across its side, and on top a tiny worn gold half-sun sticker of which only the curved edge is left; (2) close-ups: the tank from above showing the worn sticker edge and the scratch; the custom brackets holding the sport tank on the cruiser frame; the quiet exhaust tips; the pull-back bars and round headlamp from the rider's view; the round mirror wiped clean. Soft warm dawn light. Avoid: any text, numbers, brand names or logos; photorealism.
+```
+
+---
+
+## E · Environment concept frames (lighting and layout targets for the 3D world)
+
+Anime background painting is detailed and natural, with stylised skies. Each frame fixes the **layout, the light direction and the colours** for one location, and the 3D build matches it. All are wide 16:9 with no characters unless stated.
+
+### E1 · Side-view city across the water, night (S06 background)
+```
+Wide 16:9 background painting in the style of late-1990s Japanese anime background art: detailed, natural and painterly, hand-painted gouache textures, soft atmospheric depth, a stylised sky with ukiyo-e cloud shapes, fine film grain. Scene: a fictional high-rise beach city at night seen exactly side-on across a calm bay, like a long panorama for a camera tracking sideways. Foreground: a clean two-lane ocean road running perfectly horizontally across the bottom third, a low concrete sea wall, a row of tall palm trees with dark trunks spaced evenly, sodium street lamps. Middle: a dark bay with long reflections. Background: a dense skyline of slim glass towers and pastel art-deco blocks of different heights, with lit windows in warm white and cyan, a few tops glowing magenta, a faint haze over the water. Camera: eye level, 50mm lens, no perspective tilt, horizon a third from the top. Lighting: deep blue-black night sky with stars near the top, warm sodium-orange pools from the street lamps, cool cyan and magenta from the city, moonlight edging the palm fronds. Avoid: any readable text, signs with letters, logos or brands; people; cars; photorealism.
+```
+
+### E2 · The causeway, night (S07, S09–S11)
+```
+Wide 16:9 background painting in the style of late-1990s Japanese anime background art, detailed and natural, painterly gouache textures, stylised ukiyo-e clouds, fine film grain. Scene: a long low causeway crossing black water at night, three-quarter view, the road curving away to the city skyline on the right horizon. Evenly spaced tall street lamps along the causeway; one lamp post in the middle distance is bent over, its light hanging low. Sea spray rising where waves hit the causeway wall. Camera: eye level from the water's edge, 35mm lens. Lighting: lamp light warm white in a rhythmic row, reflections broken by waves, the distant city glowing cyan and magenta, a thin crescent moon. Avoid: text, signs, logos, brands, people, vehicles, photorealism.
+```
+
+### E3 · Ocean road at golden hour (S14)
+```
+Wide 16:9 background painting in the style of late-1990s Japanese anime background art, detailed and natural, painterly, stylised ukiyo-e clouds, fine film grain. Scene: a palm-lined ocean road seen from a low angle near the road surface, the road running toward the camera; the sea on the left glittering; a high-rise skyline far ahead on the right horizon. The low sun sits half hidden behind the skyline, its rays breaking between the towers. Camera: low, 24mm lens, at front-wheel height. Lighting: strong warm backlight, long shadows of palm trunks across the road toward camera, gold-orange sky fading to violet at the top, soft lens flare. Avoid: text, signs, logos, brands, people, vehicles, photorealism.
+```
+
+### E4 · Petrol station at 3 a.m. (S15, S24)
+```
+Wide 16:9 background painting in the style of late-1990s Japanese anime background art, detailed and natural, painterly, fine film grain. Scene: a small, empty roadside petrol station at 3 a.m. on the edge of the beach city: a flat white canopy on two pillars, one fuel pump, a small closed kiosk with a dim lit window, oil stains on the concrete, moths circling the canopy lights, palms and a dark sky behind. Camera: wide, eye level, straight on, locked off, 35mm lens. Lighting: harsh cool white-green fluorescent light under the canopy, falling off to deep blue darkness all around, one warm light from the kiosk. Avoid: any brand names, logos, price boards with numbers, text, people, vehicles, photorealism.
+```
+
+### E5 · Beach road stop, blue hour (S39–S45)
+```
+Wide 16:9 background painting in the style of late-1990s Japanese anime background art, detailed and natural, painterly, stylised ukiyo-e waves on the sea, fine film grain. Scene: a quiet pull-off on the beach road at blue hour, a low sea wall, a strip of sand, calm sea, a lifeguard tower on stilts in the middle distance, the city skyline small and hazy far away on the horizon. Camera: eye level, side-on to the sea wall, 50mm lens. Lighting: deep blue-violet sky after sunset with one last warm band on the horizon, the first city lights coming on, soft and still. Avoid: text, signs, logos, people, vehicles, photorealism.
+```
+
+### E6 · Freeway at dawn (S67–S70)
+```
+Wide 16:9 background painting in the style of late-1990s Japanese anime background art, detailed and natural, painterly, layered stylised clouds, fine film grain. Scene: an empty multi-lane freeway leaving the city, running dead straight to a flat horizon, simple metal crash barriers and a few tall lamp posts, flat scrubland on both sides, the city faint behind. Exactly at the vanishing point the first tiny curved edge of the sun breaks the horizon in gold. Camera: low, centred on the road, symmetrical, 35mm lens. Lighting: pale blue sky melting into soft peach at the horizon, gentle haze, long soft light. Avoid: any other gold or yellow; text, road signs with letters, logos, vehicles, people, photorealism.
+```
+
+### E7 · His garage (S52, S58–S65)
+```
+Wide 16:9 background painting in the style of late-1990s Japanese anime background art, detailed and natural, painterly, fine film grain. Scene: a small single-car garage in a pastel art-deco back street, roll-up door half open to the street, a workbench with tools on a pegboard, a motorcycle-shaped lump under a dust sheet with one corner slipped, oil stains, a hanging bare bulb. Camera: inside, wide, eye level, looking toward the open door, 28mm lens. Lighting: early morning light coming in low through the door and spreading across the floor, the bulb warm, dust in the light beam, cool shadows. Avoid: brand names, logos, posters with text, people, photorealism.
+```
+
+### E8 · The moth lot (S27, S47)
+```
+Wide 16:9 background painting in the style of late-1990s Japanese anime background art mixed with ukiyo-e fire painting, painterly, fine film grain. Scene: a vast empty dirt lot at night at the edge of the city, broken fence posts, distant dark towers, and in the exact centre a giant towering flame drawn in curling ukiyo-e fire shapes, gold at the heart, crimson at the edges. Ash and moth dust drift through the air. Camera: low, dead centre, symmetrical, 35mm lens. Lighting: the flame is the only light, long black shadows radiating toward camera, a warm glow on the ground and the ash. Avoid: people, text, logos, photorealism.
+```
