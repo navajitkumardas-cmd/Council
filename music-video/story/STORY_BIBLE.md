@@ -3,6 +3,8 @@
 > v3 replaces the metaphorical v2, which is kept in `archive/v2_metaphor/`.
 > Status: **v3.2**, with Director round 3 changes applied. Earlier: **draft v3.1**, with the user's answers added (hug, beach city, sport bike → cruiser, gold glint ending). The Director reviews it next.
 
+> **Look and vignettes:** see [VISUAL_TREATMENT.md](VISUAL_TREATMENT.md) (neon-noir dream, letterbox, 13 short surreal vignettes including the Moth Man).
+
 ## Logline
 A rider who lives on speed and loud music meets a mysterious rider. He falls in love and runs from the feeling. He turns it into noise, and the noise crashes him. In the silence after the crash he learns to hear himself. Then he rides again: alone, but whole.
 
