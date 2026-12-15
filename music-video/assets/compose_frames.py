@@ -141,7 +141,7 @@ def frame_neon():
     r.rotation_euler = (0, 0, D(62))
     catcher()
     T.outline_all(0.005)
-    T.camera((0.0, 0, 1.55), yaw=0, pitch=5, dist=40, lens=50, ortho=4.4)
+    T.camera((0.0, 0, 1.45), yaw=0, pitch=5, dist=40, lens=50, ortho=5.2)
     T.render(os.path.join(OUT, "_fg_neon.png"))
     comp(plate("neon_street"), os.path.join(OUT, "_fg_neon.png"), "frame_05_neon_street", dict(grain=0.08, halation=0.6))
 
@@ -156,7 +156,7 @@ def frame_crash():
     r.location = (0.5, 0, 0)
     catcher()
     T.outline_all(0.005)
-    T.camera((0.0, 0, 1.6), yaw=0, pitch=16, dist=40, lens=50, ortho=5.6)
+    T.camera((0.0, 0, 1.0), yaw=0, pitch=16, dist=40, lens=50, ortho=5.6)
     T.render(os.path.join(OUT, "_fg_crash.png"))
     comp(plate("crash_site"), os.path.join(OUT, "_fg_crash.png"), "frame_06_crash_site", dict(grain=0.08, halation=0.55))
 

@@ -78,13 +78,13 @@ def main():
     wing = Image.open(os.path.join(B, "tex", "moth_wing.png")).resize((480, 480))
     tex.paste(wing, (1900, 20), wing)
     sheet("LAST LIGHT · PROPS + TEXTURES v2", [
-        (f"{s}/props_small.png", "SMALL PROPS", "Helmets (his full, her gold\nvisor, his open-face),\ntank new / worn + gouge,\ncigarette, phone back +\nlock screen, spanner,\ncracked mirror, quiet can."),
+        (f"{s}/props_small.png", "SMALL PROPS", "Helmets (his full, her gold\nvisor, his open-face),\ntank new / worn + gouge,\ncigarette, phone back +\nlock screen, spanner,\ncracked mirror, quiet can,\nloose sticker (backing\npeeling), small moth."),
         (f"{s}/props_big.png", "SET PROPS", "Petrol pump (displays,\nnozzle, hose, posts), lamp\nposts (bent = glimpse\nspot), ringed palm, bed\n+ IV stand, dust sheet\n(tank peeks out)."),
         (f"{s}/props_set2.png", "SET PROPS v2", "Bent guardrail, cone,\nroad flare, freeway sign\n(no text), lifeguard hut,\ntool chest, jerry can,\ndumpster, chain-link\nfence (torn)."),
         (tex, "THE STICKER + WING", "Half-sun sticker in 4 wear\nstages: new, scuffed,\ncracked, edge only (= the\nfinal sunrise curve).\nMoth wing texture."),
     ], os.path.join(OUT, "sheet_props.jpg"))
     # locations grid
-    names = ["city_dusk", "beach_dusk", "causeway_night", "ocean_road_night", "neon_street", "freeway_night", "crash_site",
+    names = ["city_dusk", "beach_dusk", "beach_stop_bluehour", "beach_pulloff_night", "causeway_night", "ocean_road_night", "neon_street", "freeway_night", "crash_site",
              "petrol_station_3am", "moth_lot", "room_red_blinds", "room_morning", "garage", "hospital_room", "underwater", "sky_road", "freeway_dawn"]
     tw, th, cols = 640, 360, 3
     rows = (len(names) + cols - 1) // cols

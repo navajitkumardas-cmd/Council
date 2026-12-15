@@ -874,20 +874,36 @@ def _tower(d, x, base, w, h, face, side, sw, rnd, band="#000000", lit=None, lit_
         d.polygon([(x + w * 0.2, base - h), (x + w * 0.5, base - h - h * 0.08), (x + w * 0.8, base - h)], fill=crown)
 
 
-def beach_dusk():
+BEACH_MODES = {
+    # sky stops, cloud lit/shadow, tower tint, sand, lit-window share, hut colour, silhouette colour, sun glow
+    "dusk": ([(0, "#1b2a6a"), (0.25, "#4a3a8a"), (0.42, "#b04a8a"), (0.5, "#ff7a7a"), (0.53, "#ffb27a")], ("#ff9ab0", "#6a4a9a"),
+             "#7a4a8a", "#c99a8a", 0.25, "#f6b5c8", "#2a1a3a", "#ffb27a"),
+    "bluehour": ([(0, "#0a1440"), (0.3, "#1d2f7a"), (0.45, "#3d4fa0"), (0.5, "#8a7ac0"), (0.53, "#d8a0b8")], ("#a8b0e8", "#2a2f6a"),
+                 "#2a3a7a", "#5a6488", 0.45, "#9aa0d0", "#0e1230", "#c8a0d8"),
+    "night": ([(0, "#03040e"), (0.35, "#0a1030"), (0.48, "#1d1a4a"), (0.53, "#3a2460")], ("#3a3a7a", "#12143a"),
+              "#14183a", "#2a2840", 0.5, "#3a3a6a", "#05060e", "#5a3a8a"),
+}
+
+
+def beach_dusk(mode="dusk"):
     """The beach at dusk: hi-rises lining the shore, the lifeguard hut, palms on
-    the promenade, long surf lines, wet sand that mirrors the sky."""
+    the promenade, long surf lines, wet sand that mirrors the sky.
+    mode 'bluehour' = beach_stop_bluehour (adds the low sea wall + road in front);
+    mode 'night' = beach_pulloff_night (road pull-off, hut as a silhouette)."""
+    SK, CL, TT, SAND, LITP, HUT, SIL, SUNC = BEACH_MODES[mode]
     rnd = np.random.default_rng(121)
     R = __import__("random").Random(121)
     hor = 560
-    sky = gradient([(0, "#1b2a6a"), (0.25, "#4a3a8a"), (0.42, "#b04a8a"), (0.5, "#ff7a7a"), (0.53, "#ffb27a")], seed=121)
+    sky = gradient(SK, seed=121)
+    if mode == "night":
+        sky = stars(sky, 260, seed=122, ymax=0.45)
     clouds = layer()
     dc = ImageDraw.Draw(clouds)
     for k in range(9):  # long low cloud bands lit from below
         y = R.uniform(120, 430)
         x = R.uniform(-200, 1700)
         ln = R.uniform(300, 800)
-        c = _mixc("#ff9ab0", "#6a4a9a", (430 - y) / 330)
+        c = _mixc(CL[0], CL[1], (430 - y) / 330)
         for j in range(14):
             xx = x + j * ln / 14
             r = R.uniform(18, 42)
@@ -903,9 +919,9 @@ def beach_dusk():
         h = 120 + 520 * t ** 1.3 + R.uniform(-40, 60)
         w = 40 + 150 * t + R.uniform(-10, 20)
         base = hor + 10 + 160 * t
-        face = _mixc(["#f3c9d6", "#f6e3c4", "#cfe6e2", "#e9d4f0"][k % 4], "#7a4a8a", 0.55 - 0.3 * t)
+        face = _mixc(["#f3c9d6", "#f6e3c4", "#cfe6e2", "#e9d4f0"][k % 4], TT, (0.55 - 0.3 * t) if mode == "dusk" else 0.8 - 0.15 * t)
         side = _mixc(face, "#2a1d4a", 0.55)
-        _tower(d, xs, base, w, h, face, side, 10 + 40 * t, rnd, band=_mixc(face, "#3a2a5a", 0.35), lit=lit, lit_p=0.25,
+        _tower(d, xs, base, w, h, face, side, 10 + 40 * t, rnd, band=_mixc(face, "#3a2a5a", 0.35), lit=lit, lit_p=LITP,
                crown=face if k % 3 == 0 else None)
         xs += w + R.uniform(4, 30)
         k += 1
@@ -935,7 +951,7 @@ def beach_dusk():
         du.line(pts, fill=hx("#fff4f0", 220 - k * 40), width=7 - k)
     sand = layer()
     dn = ImageDraw.Draw(sand)
-    dn.polygon([(0, 930), (700, 860), (1300, 760), (W, 700), (W, H), (0, H)], fill=hx("#c99a8a"))
+    dn.polygon([(0, 930), (700, 860), (1300, 760), (W, 700), (W, H), (0, H)], fill=hx(SAND))
     wet = sky.crop((0, 0, W, 400)).transpose(Image.FLIP_TOP_BOTTOM).resize((W, 260))
     wl = layer()
     wl.paste(wet, (0, 760))
@@ -954,14 +970,14 @@ def beach_dusk():
     for sx in (0, 120):
         dm.rectangle([hx0 + sx, hy - 90, hx0 + sx + 8, hy], fill=hx("#6a4a5a"))
     dm.rectangle([hx0 - 20, hy - 96, hx0 + 150, hy - 88], fill=hx("#7a5a6a"))
-    dm.rectangle([hx0 - 5, hy - 170, hx0 + 135, hy - 96], fill=hx("#f6b5c8"))
+    dm.rectangle([hx0 - 5, hy - 170, hx0 + 135, hy - 96], fill=hx(HUT))
     dm.rectangle([hx0 + 30, hy - 150, hx0 + 105, hy - 118], fill=hx("#2a2a5a"))
     dm.polygon([(hx0 - 20, hy - 168), (hx0 + 150, hy - 168), (hx0 + 65, hy - 205)], fill=hx("#9fe3dc"))
     dm.polygon([(hx0 + 150, hy - 92), (hx0 + 260, hy), (hx0 + 240, hy), (hx0 + 140, hy - 92)], fill=hx("#7a5a6a"))
     dm.line([(hx0 + 140, hy - 205), (hx0 + 140, hy - 260)], fill=hx("#e6e2da"), width=3)
     dm.polygon([(hx0 + 140, hy - 260), (hx0 + 180, hy - 252), (hx0 + 140, hy - 242)], fill=hx("#e8782a"))
     for i, (px, ph) in enumerate([(1180, 380), (1320, 470), (1490, 560)]):
-        palm2d(dm, px, 760 - (i * 40), ph, hx("#2a1a3a"), lean=0.1 * (-1 if i % 2 else 1), seed=60 + i)
+        palm2d(dm, px, 760 - (i * 40), ph, hx(SIL), lean=0.1 * (-1 if i % 2 else 1), seed=60 + i)
     fg = layer()
     df = ImageDraw.Draw(fg)
     palm2d(df, 1860, 1150, 1050, hx("#0e0816"), lean=-0.12, seed=70, fronds=11)
@@ -970,8 +986,35 @@ def beach_dusk():
         for _b in range(5):
             hh = R.uniform(30, 90)
             df.polygon([(x - 2, H), (x + 2, H), (x + R.uniform(-25, 25), H - hh)], fill=hx("#1a1024"))
-    sun = glow(layer(), [(330, hor - 10, 260, "#ffb27a", 110)], blur=110, add=False)
-    return dict(sky=sky, sun=sun, clouds=clouds, city=city, sea=sea, surf=surf, sand=sand, mid=mid, fg=fg), dict(grain=0.05, halation=0.4, vignette=0.3)
+    sun = glow(layer(), [(330, hor - 10, 260, SUNC, 110 if mode == "dusk" else 60)], blur=110, add=False)
+    out = dict(sky=sky, sun=sun, clouds=clouds, city=city, sea=sea, surf=surf, sand=sand, mid=mid)
+    if mode != "dusk":
+        # the beach road in front: asphalt band, kerb and a low sea wall (bluehour) /
+        # a sandy pull-off edge (night), lit by a couple of street lamps
+        road = layer()
+        dd = ImageDraw.Draw(road)
+        dd.polygon([(0, 985), (W, 930), (W, H), (0, H)], fill=hx("#15172a" if mode == "night" else "#2a2e4a"))
+        for x in range(-100, W, 220):
+            y = 985 - (x / W) * 55 + 45
+            dd.line([(x, y), (x + 110, y - 3)], fill=hx("#e8d8a0", 170), width=5)
+        if mode == "bluehour":
+            dd.polygon([(0, 950), (W, 895), (W, 935), (0, 990)], fill=hx("#8a8aa8"))
+            dd.polygon([(0, 942), (W, 887), (W, 897), (0, 952)], fill=hx("#b8b8d0"))
+            for x in range(0, W, 160):
+                dd.line([(x, 950 - x / W * 55), (x, 990 - x / W * 55)], fill=hx("#6a6a88"), width=2)
+        else:
+            for _ in range(160):  # sand blown over the kerb
+                x, y = R.uniform(0, W), R.uniform(930, 1000)
+                dd.ellipse([x - 6, y - 1.5, x + 6, y + 1.5], fill=hx("#3a3650", 160))
+        lamps = [(1500, 300), (420, 420)]
+        for lx, ly in lamps:
+            dd.line([(lx, ly), (lx, 960)], fill=hx("#06070e"), width=7)
+            dd.line([(lx, ly), (lx - 60, ly + 6)], fill=hx("#06070e"), width=5)
+            dd.ellipse([lx - 76, ly - 2, lx - 50, ly + 12], fill=hx("#ffe0a8"))
+        road = glow(road, [(lx - 63, ly + 5, 90, "#ffb45a", 150) for lx, ly in lamps], blur=30)
+        out["road"] = road
+    out["fg"] = fg
+    return out, dict(grain=0.05 if mode == "dusk" else 0.07, halation=0.4, vignette=0.3)
 
 
 def _overhead_lamps(d, S, xs, zs, h, col):
@@ -1162,6 +1205,7 @@ LOCATIONS = {
     "room_red_blinds": room_red_blinds, "room_morning": lambda: room_red_blinds(True), "garage": garage,
     "hospital_room": hospital_room, "moth_lot": moth_lot, "underwater": underwater, "sky_road": sky_road,
     "beach_dusk": beach_dusk, "crash_site": crash_site, "freeway_night": freeway_night,
+    "beach_stop_bluehour": lambda: beach_dusk("bluehour"), "beach_pulloff_night": lambda: beach_dusk("night"),
 }
 
 
@@ -1181,7 +1225,7 @@ def build(name):
             L = Pn.strokes(L, n=STROKES.get(name, 16000), size=(5, 15), seed=i * 13 + 5, flow=0.0, flow_var=0.45, jitter=0.06, alpha=135)
         L.save(os.path.join(out, f"{i:02d}_{k}.png"))
         flat = Image.alpha_composite(flat, L)
-    flat = haze(flat, "#2a1840", 0.12, 0.5, 1.0) if name not in ("freeway_dawn", "hospital_room", "room_morning", "beach_dusk") else flat
+    flat = haze(flat, "#2a1840", 0.12, 0.5, 1.0) if name not in ("freeway_dawn", "hospital_room", "room_morning", "beach_dusk", "beach_stop_bluehour") else flat
     film(flat, **fin).save(os.path.join(out, "preview.jpg"), quality=88)
     return out
 

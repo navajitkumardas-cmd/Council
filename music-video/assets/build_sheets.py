@@ -36,7 +36,7 @@ def char_row(cid, kind, outfit, helmet, sig, sig_helmet, light):
     return T.render(os.path.join(OUT, f"char_{cid}.png"))
 
 
-def bike_row(bid, rider, pitch=6, views=None):
+def bike_row(bid, rider, pitch=6, views=None, spacing=2.05):
     T.new_scene((2000, 560), samples=12)
     Ch.reset_cache()
     Bk.reset_cache()
@@ -45,7 +45,7 @@ def bike_row(bid, rider, pitch=6, views=None):
     for i, (hd, ride) in enumerate(views):
         r, mo = Bk.BIKES[bid]()
         r.name = f"{bid}{i}"
-        off = Vector(((i - 1.5) * 2.05, 0, 0))
+        off = Vector(((i - (len(views) - 1) / 2) * spacing, 0, 0))
         r.location = off
         r.rotation_euler = (0, 0, __import__("math").radians(hd))
         if ride and rider:
@@ -61,11 +61,13 @@ def bike_row(bid, rider, pitch=6, views=None):
 
 BIKE_ROWS = [("superbike", ("him", "him_race", "full"), {}), ("bobber", ("her", "her_race", "full"), {}),
              ("cruiser", ("him", "him_worn", "open"), {}),
-             ("wreck", None, dict(pitch=28, views=[(90, False), (30, False), (-140, False), (160, False)])),
+             ("wreck", None, dict(pitch=28, views=[(90, False), (20, False), (-130, False)], spacing=2.75)),
              ("superbike_sticker", None, dict(pitch=10, views=[(70, False), (110, False), (-60, False), (-110, False)]))]
 
 if __name__ == "__main__":
     what = sys.argv[-1] if len(sys.argv) > 1 else "all"
+    if what.startswith("bike:"):  # one bike row, e.g. bike:wreck
+        print(bike_row(*[r for r in BIKE_ROWS if r[0] == what[5:]][0][:2], **[r for r in BIKE_ROWS if r[0] == what[5:]][0][2]))
     if what in ("characters", "all"):
         for row in CHAR_ROWS:
             print(char_row(*row))
@@ -80,13 +82,13 @@ def props_sheet():
     Pr._M.clear()
     # small props close-up row, big props row
     small = ["helmet_him_full", "helmet_her_full", "helmet_him_open", "tank_sticker0", "tank_sticker3", "cigarette", "phone", "phone_up", "wrench",
-             "mirror", "exhaust"]
+             "mirror", "exhaust", "sticker_loose", "moth_small"]
     T.new_scene((2400, 420), samples=12)
     T.lights("studio")
-    scl = {"cigarette": 5.0, "phone": 3.0, "phone_up": 3.0, "wrench": 2.0, "mirror": 2.6, "exhaust": 1.2}
+    scl = {"cigarette": 5.0, "phone": 3.0, "phone_up": 3.0, "wrench": 2.0, "mirror": 2.6, "exhaust": 1.2, "sticker_loose": 3.0, "moth_small": 9.0}
     for i, k in enumerate(small):
         r = Pr.PROPS[k]()
-        r.location = ((i - 5) * 0.57, 0, 0)
+        r.location = ((i - 6) * 0.47, 0, 0)
         s = scl.get(k, 1.0)
         r.scale = (s, s, s)
         r.rotation_euler = (0, 0, math.radians(30 if "tank" not in k else -60))
@@ -109,7 +111,7 @@ def props_sheet():
     Pr._M.clear()
     T.new_scene((2400, 700), samples=12)
     T.lights("studio")
-    row = [("guardrail_bent", -9.6, 0, 1.0), ("traffic_cone", -6.6, 25, 1.4), ("road_flare", -5.6, 25, 3.0), ("road_sign", -3.4, 20, 1.0),
+    row = [("guardrail_bent", -9.0, 70, 0.7), ("traffic_cone", -6.6, 25, 1.4), ("road_flare", -5.6, 25, 3.0), ("road_sign", -3.4, 20, 1.0),
            ("lifeguard_tower", 0.4, 30, 1.0), ("toolbox", 3.4, 25, 1.4), ("jerry_can", 4.6, 25, 1.4), ("dumpster", 7.0, 25, 1.0),
            ("chainlink_fence", 10.6, 35, 0.8)]
     for k, x, rz, sc in row:

@@ -330,10 +330,10 @@ def superbike(name="superbike", wrecked=False, color="c8202c", sticker_level=Non
     if not wrecked:
         P.append(K.body(name + "_screen", [(-0.64, 1.0), (-0.48, 1.14), (-0.37, 1.12), (-0.47, 1.03)], 0.27, m("screen", "39405a", gloss=1.4, rim=1.4), rnd=0.02, smooth=2))
         for sx in (-1, 1):
-            hl = K.stick(nose_o, m("headlight", "f4f6ff", emit=1.0, rim=0), -0.78, 0.875, 0.04, side=sx, name=f"{name}_hl{sx}", tilt=D(-28))
-            if hl:
-                hl.scale = (2.4, 0.6, 1)
-                P.append(hl)
+            hl = K.body(f"{name}_hl{sx}", [(-0.84, 0.835), (-0.75, 0.895), (-0.725, 0.88), (-0.815, 0.818)], 0.03,
+                        m("headlight", "f4f6ff", emit=1.0, rim=0), rnd=0.005, smooth=1, x0=sx * 0.072)
+            hl["no_outline"] = True
+            P.append(hl)
             front_mirror = mirror(f"{name}_mir{sx}", (sx * 0.17, -0.56, 0.99), (sx * 0.1, 0.0, 0.04), black, m("mirror_glass", "9fb6c8", gloss=1.4, rim=1.2))
             P += front_mirror
     else:
@@ -389,14 +389,14 @@ def wreck(name="wreck"):
     pal = [_b.data.materials.get(name + "_bike_paint"), m("sb_black", "16151a", gloss=0.3), m("shard_white", "ece6da", gloss=0.6)]
     for i in range(14):
         a = rnd.uniform(0, 2 * math.pi)
-        rr = rnd.uniform(0.5, 1.4)
-        cx, cy = math.cos(a) * rr * 1.2 - 0.2, math.sin(a) * rr * 0.7 - 0.3
+        rr = rnd.uniform(0.45, 1.0)
+        cx, cy = math.cos(a) * rr * 1.0 - 0.1, math.sin(a) * rr * 0.6 - 0.2
         pts = [(cx + math.cos(t) * rnd.uniform(0.02, 0.08), cy + math.sin(t) * rnd.uniform(0.02, 0.08)) for t in [k * 2 * math.pi / 6 for k in range(6)]]
         sh = K.flat(f"{name}_shard{i}", pts, pal[i % 3] or pal[1], z=0.0, thick=0.008)
         sh["ow"] = 0.5
         P.append(sh)
     # glass crumbs
-    P.append(K.boxes(name + "_glass", [((rnd.uniform(-1.2, 0.6), rnd.uniform(-1.0, 0.2), 0.004), (0.008, 0.006, 0.003), (0, 0, rnd.uniform(0, 3))) for _ in range(40)],
+    P.append(K.boxes(name + "_glass", [((rnd.uniform(-0.9, 0.6), rnd.uniform(-0.8, 0.2), 0.004), (0.008, 0.006, 0.003), (0, 0, rnd.uniform(0, 3))) for _ in range(40)],
                      m("glass_bits", "bfd6e6", gloss=1.2, rim=1.5)))
     P[-1]["no_outline"] = True
     # fluid stain (flat, dark, glossy, no outline)

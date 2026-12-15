@@ -559,6 +559,83 @@ def dumpster():
     return _root("dumpster", ps)
 
 
+def sticker_loose(peel=0.55):
+    """S18: the sticker held before it goes on the tank. Face up, with the white
+    backing paper half peeled and curling away from one corner."""
+    import bmesh
+    import bpy
+    pth = os.path.join(TEX, "sticker_0.png")
+    ps = []
+    sz = 0.09
+    base = sz * 0.44  # lifted so the curl (below the sticker) clears the ground
+    bpy.ops.mesh.primitive_plane_add(size=sz, location=(0, 0, base + 0.0012))
+    face = bpy.context.active_object
+    face.name = "sticker_face"
+    face.data.materials.append(T.image_mat("sticker_loose_face", pth))
+    face["no_outline"] = True
+    ps.append(face)
+    # backing paper: a grid that curls up along -Y from the peel line
+    bm = bmesh.new()
+    nx, ny = 6, 14
+    rows = []
+    for j in range(ny + 1):
+        v = j / ny
+        y = (v - 0.5) * sz
+        z = base
+        yy = y
+        if v < peel:  # peeled part curls down and back under the sticker
+            t = (peel - v) / peel
+            ang = t * math.pi * 0.9
+            rad = sz * 0.22
+            y0 = (peel - 0.5) * sz
+            yy = y0 - math.sin(ang) * rad
+            z = base - (1 - math.cos(ang)) * rad
+        rows.append([bm.verts.new(((i / nx - 0.5) * sz, yy, z)) for i in range(nx + 1)])
+    for a, b in zip(rows[:-1], rows[1:]):
+        for i in range(nx):
+            bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
+    me = bpy.data.meshes.new("backing")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("backing", me)
+    T.link(o)
+    me.materials.append(m("backing_paper", "f4f1ea", rim=0.6))
+    sol = o.modifiers.new("thick", 'SOLIDIFY')
+    sol.thickness = 0.0008
+    for pg in me.polygons:
+        pg.use_smooth = True
+    o["ow"] = 0.4
+    ps.append(o)
+    return _root("sticker_loose", ps)
+
+
+def moth_small():
+    """V13 (S68-69): one small real moth, dusty grey-brown, wings half open.
+    About 4 cm across; scale up for close-ups."""
+    body = m("moth_body", "6a5a4a", rim=0.5)
+    wing = m("moth_wing", "9a8a76", rim=0.8)
+    vein = m("moth_vein", "5a4a3c", rim=0)
+    ps = [T.prim("sphere", "thorax", body, loc=(0, -0.004, 0.004), scale=(0.0035, 0.005, 0.0032), sub=1),
+          T.prim("sphere", "abdomen", body, loc=(0, 0.007, 0.003), scale=(0.0028, 0.009, 0.0026), sub=1),
+          T.prim("sphere", "head", body, loc=(0, -0.0105, 0.004), scale=(0.0025, 0.0022, 0.0024), sub=1)]
+    for sx in (-1, 1):
+        ps.append(K.tube(f"antenna{sx}", [(sx * 0.001, -0.012, 0.005), (sx * 0.005, -0.017, 0.007), (sx * 0.009, -0.02, 0.008)],
+                         [0.0004, 0.0004, 0.0009], body, res=3, ow=0.2))
+        fw = [(-0.007, 0.0), (-0.005, 0.019), (0.012, 0.023), (0.017, 0.008), (0.009, 0.0)]     # forewing (y, x-out), swept back
+        hw = [(0.0, 0.0), (0.004, 0.013), (0.013, 0.014), (0.015, 0.003)]                        # hindwing
+        for k, (pts, z) in enumerate(((fw, 0.0045), (hw, 0.0038))):
+            w = K.flat(f"wing{sx}{k}", [(sx * (0.002 + xo), y) for y, xo in pts], wing, z=z, thick=0.0004)
+            w.rotation_euler = (0, sx * D(-14), 0)
+            w["ow"] = 0.25
+            ps.append(w)
+        ps.append(K.tube(f"vein{sx}", [(sx * 0.003, -0.006, 0.0052), (sx * 0.011, 0.004, 0.0052), (sx * 0.017, 0.012, 0.0052)], 0.0003, vein, res=2, ow=0))
+        ps[-1]["no_outline"] = True
+        spot = T.prim("sphere", f"spot{sx}", vein, loc=(sx * 0.012, 0.002, 0.0052), scale=(0.0018, 0.0018, 0.0003))
+        spot["no_outline"] = True
+        ps.append(spot)
+    return _root("moth_small", ps)
+
+
 PROPS = {
     "helmet_him_full": lambda: helmet("him", "full"), "helmet_her_full": lambda: helmet("her", "full"),
     "helmet_him_open": lambda: helmet("him", "open"),
@@ -568,5 +645,5 @@ PROPS = {
     "hospital_bed": hospital_bed, "sheet_over_bike": sheet_over_bike,
     "guardrail": guardrail, "guardrail_bent": lambda: guardrail(bent=0.6), "traffic_cone": traffic_cone, "road_flare": road_flare,
     "lifeguard_tower": lifeguard_tower, "toolbox": toolbox, "jerry_can": jerry_can, "road_sign": road_sign,
-    "chainlink_fence": chainlink_fence, "dumpster": dumpster,
+    "chainlink_fence": chainlink_fence, "dumpster": dumpster, "sticker_loose": sticker_loose, "moth_small": moth_small,
 }
