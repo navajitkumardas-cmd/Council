@@ -1,69 +1,112 @@
-# LAST LIGHT — Story Bible
+# LAST LIGHT — Story Bible v3 (the rider)
 
-> The single source of truth for meaning. Every beat, shot, colour and effect must be checked against this file by the Director before it is rendered.
-> Supersedes the "five fighters" concept in `../DESIGN.md` (visual style rules there still apply).
+> v3 replaces the metaphorical v2, which is kept in `archive/v2_metaphor/`.
+> Status: **draft for the user's review.** The Director will review it next.
 
-## 1. Logline
-A man who has only ever seen himself in someone else's light falls in love, waits too long, isn't serious or clear enough when it matters, loses her, falls into himself — and slowly learns to carry a small light of his own. He still loves her. He lets her go anyway.
+## Logline
+A rider who lives on speed and loud music meets a mysterious rider. He falls in love and runs from the feeling. He turns it into noise, and the noise crashes him. In the silence after the crash he learns to hear himself. Then he rides again: alone, but whole.
 
-## 2. Theme
-**From limerence to self-understanding. From external validation to self-worth.**
-- Love that is not returned is still true. He does not need to suppress it, and he does not need to hate her.
-- Healing is slow and quiet. There is no happy ending — only an honest one: he may be alone, and life has not ended.
-- The point of the ending is not "he got over her". It is "he loves despite, and he is learning to love himself first."
+## Theme
+**Noise is how he avoids himself. Silence is where he meets himself.**
 
-## 3. Characters
-| | Who | Visual rules |
-|---|---|---|
-| **HIM** (protagonist, unnamed — universal) | An ordinary man. No powers, no armour. | Charcoal coat, plain clothes, a **scarf that starts grey** and only becomes **ember orange** at the end, when he finds his own light. Never heroic poses (no fist-ups, no victory stances). |
-| **HER** | A real person seen only through his eyes. Not a prize, not a villain. She gave **small signs** of warmth (a glance, a small smile) — enough to hope, never a clear yes. She wants a **committed** person; that need is fair. | Flowing light coat, loose hair moving in wind, **gold** light. She is never cruel, never mocks, never rejects him on screen. **She fades over the film** (see §5). |
-| **THE HUSH** | His self-doubt and isolation — faceless figures with his own silhouette, cracks of white light where a face should be. | They are **never fought or defeated**. Early they loom; in isolation they sit with him; at the end they remain, fewer and farther — he walks among them. |
+He never chose loud music, speed and smoke because they were fun. He chose them so he would not have to feel. Love was the first thing too loud to drown out.
 
-## 4. The world — fully metaphorical
-The city is his inner life. Nothing is literal.
-| Place | Means |
+It is not a happy ending. She does not come back. He keeps her sticker and his bike, and finds his own rhythm.
+
+## Characters
+- **HIM:** a rider in a dark jacket and an open-face helmet. His visor reflects the visualiser world, so we always see what he sees. His bike is his whole personality at the start.
+  - He is not a bad person. He is wild, does not take life seriously, and is not good with words. He speaks with the throttle.
+- **HER:** a mysterious rider. She has her own bike and her own road. She is calm and in control, and does not need him; she *chooses* to ride with him for a while.
+  - She wants someone committed and real. Her leaving is sad, not angry. She is never a villain.
+  - Her colour is **gold**.
+- **THE BIKE:** the third character. It is his freedom at the start, his weapon in the middle and wreckage at the low point. At the end it is freedom again, but a different kind.
+- **THE STICKER:** a small gold sun, half-set like a horizon (the "last light"). She sticks it on his fuel tank on a night stop. Without a word, this is her one *small sign*.
+  - It wears away a little in every act. At the end it is almost gone: only the curved edge is left. **He does not peel it off.**
+
+## The world: "the city is the visualiser"
+The whole world is a music visualiser built to the size of a city. It is not realistic. It is painterly and graphic, and everything moves to the track:
+- **Buildings** are EQ bars: they rise and fall with the bass.
+- **The road** is a waveform: lane lines are the audio signal, scrolling toward camera.
+- **Street lights, signs and tail-lights** strobe on the beat.
+- **The sky** shows the song's spectrum (bands of colour that pulse with the mids and highs).
+- **Speed lines, halftone dots, chromatic split, glitch tearing and smear frames** are the "cacophony" vocabulary.
+
+The visualiser shows **his inner state**, not just the song. This is the main law:
+
+| His state | What the visualiser does |
 |---|---|
-| Grey, unlit city | Life before: he does not know what he is missing. |
-| Rooftops | Where he first sees her; the giddy, naive heights of limerence. |
-| The uphill street (her at the top, him at the bottom) | Waiting. The distance he never closes in time. |
-| The city collapsing / falling through floors | The fall of self-worth after the mistake. |
-| The underpass in smoke | Isolation. |
-| The hill above the sea at early dawn | Peace — not triumph. A cool morning, a new day that is simply a day. |
+| Free, vibing (intro) | Busy but **in sync**: loud, colourful, on beat, joyful. |
+| Meeting her | One beat of **drop-out**: silence and a single gold line. The world holds its breath. |
+| Riding together | **Two waveforms** (his and hers) slowly **sync into harmony**. The palette warms. |
+| Running from love / limerence | **Overload**: clipping, red peaks, glitch tearing, too many layers, off-beat strobes. Her gold leaks into everything (billboards, every tail-light). |
+| Crash | **Hard cut to silence.** Flat line. Black. |
+| Lowest point | **Dead visualiser**: grey, still, one flat line. |
+| Slow rise | The visualiser comes back **one bar at a time**, driven by *his own* sounds, not the loud music. |
+| End | Full and colourful again, but **clean**: one tempo, one clear line, no clipping. It is *his* rhythm. |
 
-## 5. Laws (the Director enforces these)
-1. **Light law.** Gold = her / external validation. Ember orange = his own worth. Blue-black = isolation.
-   - Before her: he has **no rim light**.
-   - Limerence: his light is **gold and only on the side facing her** (borrowed).
-   - After the fall: **no light at all**.
-   - From "learning to live": a **small orange ember** in his chest — tiny, never a blaze.
-2. **Fading law (her visibility)** — drawn, not numbers:
-   | Beat | Her % | How it looks |
-   |---|---|---|
-   | Before | 0 | absent |
-   | Mesmerized, Realizing | 100 | solid, fully lit |
-   | Limerence | 90 | soft dissolve at the edges |
-   | Waiting | 70 | hair and coat hem transparent |
-   | Mistake | 70 → 40 on the crack | body half-dissolved, gold flickering |
-   | Isolation | 15 | outline only, dissolving into one petal |
-   | Living / Peace | 5 | only the petal's glint under his coat |
-   | Letting go | 0 | the petal alone, then nothing |
-3. **No villain.** The mistake is his: **waiting too long, not being serious about life, and not communicating clearly.** Metaphor: she offers a steady lantern that needs two hands (commitment); he reaches with one hand while the other juggles loose sparks (an unserious life), his words come out as tangled scribbles of light, and the lantern cracks on *his* side. She is never cruel: sad, she shields what is left and walks away unhurried. He is learning, not a bad person.
-4. **No happy ending.** No reunion, no kiss, no victory over the Hush, no fireworks. The last image is him alone and calm, with his own small light.
-5. **He still loves her.** The final beat must read as love without need, not bitterness or "moving on". He does not close his hand on the last gold petal; he lets the wind take it.
-6. **Tempo.** The fall is fast (short shots, speed-ramps). Healing is slow (longer shots, locked-off camera, more stillness).
-7. **The scarf.** Grey until the ember appears; then it warms **from one end only**. At the end it is **partly warmed** — "still learning", never fully orange.
-8. **The Hush never vanishes.** They thin out and drift farther; doubt is lived with, not destroyed.
-9. **Two hands.** Early he does things with one hand (half-commitment). At the end he holds things carefully with both hands, and his palm stays open.
+### Colour law
+- **Gold:** her, and the sticker. Gold is only ever hers.
+- **Ember orange:** his own life and worth. Seen in the engine glow, the tail-light and later his breath and heartbeat bars.
+- **Toxic red-pink:** counterfeit feeling: racing peaks, the cigarette tip, anger. Close to orange, but wrong: harsh, clipped, flickering.
+- **Grey-blue:** silence and isolation.
 
-## 6. Emotional arc (song-timed, temporary 3:15 track)
-| # | Section | Time | Beat | He feels | Her |
-|---|---|---|---|---|---|
-| 1 | Intro | 0:00–0:15 | **Before** | Flat, unaware | 0% |
-| 2 | Verse 1 | 0:15–0:45 | **Mesmerized** | Wonder | 100% |
-| 3 | Pre-chorus | 0:45–0:55 | **Realizing it's love** | Warmth, nerves | 100% |
-| 4 | Chorus 1 | 0:55–1:25 | **Limerence** | Euphoria built on her light | 90% |
-| 5 | Verse 2 | 1:25–1:48 | **Waiting too long** | Hesitation, then panic | 70% |
-| 6 | Bridge | 1:48–2:10 | **The mistake → the fall** | Half-hearted, tongue-tied, shame, collapse | 70→40% |
-| 7 | Breakdown | 2:10–2:30 | **Isolation** | Numb, alone | 15% |
-| 8 | Final chorus | 2:30–3:00 | **Learning to live → making peace → small joy** | Fragile steadiness | 5% |
-| 9 | Outro | 3:00–3:15 | **Letting go** | Love without need | 0% |
+## Beat sheet (about 3:15)
+
+| # | Time | Beat | What happens | Visualiser state |
+|---|---|---|---|---|
+| 1 | 0:00–0:20 | **Vibing** | Night city. He rides, music blasting, weaving through EQ-bar buildings. Pure joy and pure noise. | Busy, in sync |
+| 2 | 0:20–0:35 | **The glimpse** | He whips past a lone rider. A gold streak in his mirror. In his visor she turns her head: she noticed. | One-beat drop-out, gold line |
+| 3 | 0:35–0:55 | **Shared road** | Later they share a road: she pulls alongside. They ride and race for fun. Night stops at an overlook and a petrol station. **She sticks the sun sticker on his tank.** This happens again and again. | Two waves syncing, warm |
+| 4 | 0:55–1:08 | **It's love** | Alone, small things bring her back: the sticker catches a red light, a gold sign, an empty lane beside him. He realises it is love, and it scares him. | Gold creeping into his solo world |
+| 5 | 1:08–1:20 | **Running** | He stops meeting her. Phone face-down, another road, music louder. | Volume up, her wave muted |
+| 6 | 1:20–1:38 | **Limerence and fighting it** | Isolation turns love into obsession. He fights it with street racing, smoking and riding faster. She is everywhere: in billboards, in every tail-light. | **Full cacophony**, red peaks, glitch |
+| 7 | 1:38–1:48 | **Her vibe changes** | He comes back to the road. She is still there, but further ahead. Her gold is cooler and dimmer. She is pulling away. | Two waves drifting out of phase |
+| 8 | 1:48–1:58 | **Confrontation** | They stop face to face. She asks for something real. He can't find words, so **he revs the engine instead**, and the roar drowns his answer. She looks at him, sad, and rides off. | His noise drowns his voice |
+| 9 | 1:58–2:08 | **Anger and crash** | He rides angry at the world. The visualiser goes white-hot and clips everywhere, then he crashes. | Peak, then **hard silence** |
+| 10 | 2:08–2:25 | **Lowest point** | A grey room. Arm in a sling. The wrecked bike under a sheet. He cleans up his mess: crushes the cigarettes and clears the room. He leaves biking. | Dead, flat line |
+| 11 | 2:25–2:55 | **Slow rise** | See the next section. | Rebuilt one bar at a time |
+| 12 | 2:55–3:15 | **Letting go and riding** | He pulls the sheet off the repaired bike. The sticker is almost worn off. He touches it and leaves it. Engine on: the idle becomes the beat. He rides out at dawn, alone, past the spot where he first saw her. She is not there. He doesn't look for her. | Full, clean, his own tempo |
+
+## The slow rise (beat 11): how to show it
+
+The problem is that "getting better inside" is invisible. The answer is to make it **audible**, then **visible**: the visualiser that died in the crash comes back, but now it is driven by **his own sounds**, not the loud music.
+
+Four layers, about 30 seconds in total:
+
+1. **Silence first (2:25–2:32).** He sits in the quiet. For the first time we hear small real sounds: his breath, a clock, rain on the window. **Each sound draws one small bar** in the grey room, in ember orange, faint. He notices them. This is him listening to himself.
+2. **The city at walking speed (2:32–2:40).** He walks the roads he used to race. At walking speed the city **redraws itself one building at a time**. Things he flashed past now appear: a tea stall, a kid on a bicycle, a dog, the sky. The buildings return as soft, slow bars, not strobing ones. It is world-building, literally: he rebuilds his world by noticing it.
+3. **Repair as self-repair (2:40–2:50).** In the garage he fixes the bike slowly, by hand, part by part. Each part is also something he is fixing in himself. These appear as small match-cut inserts:
+   - **Brakes:** learning to stop.
+   - **Mirror:** he wipes it clean. He can look back now without staring.
+   - **Headlight:** a new bulb; he can see ahead.
+   - **Exhaust:** he fits a quieter one. He doesn't need to be loud.
+
+   With each fix, one more ember bar comes back.
+4. **His own rhythm (2:50–2:55).** He puts a hand on his chest. His heartbeat makes the visualiser's kick drum, and the whole orange spectrum comes back on *his* tempo. This is the bridge into the final chorus.
+
+Why it works:
+- It is the exact reverse of the cacophony: healing as subtraction, then rebuilding.
+- The ember colour grows bar by bar, so the audience can *see* self-worth coming back.
+- It suits our procedural pipeline very well: a visualiser built from his sounds is cheap to generate and looks rich.
+
+## Laws
+1. **Visualiser = his inner state** (see the table above).
+2. **Gold is only hers.** After she leaves, gold appears only in the sticker, which wears down each act: whole, then scuffed, then cracked, then the edge only.
+3. **Ember is only his.** It is never on her and never in the counterfeit red.
+4. **Speaking with the throttle.** He never says a clear sentence until the end, where he says nothing: he just *listens*.
+5. **No villain.** She leaves because she needs commitment, not out of cruelty. He crashes because of his own noise, not because of her.
+6. **No happy ending.** She does not return. He is alone at the end, and that is all right.
+7. **He still loves her.** He keeps the sticker. No hate and no hiding the feeling.
+8. **Tempo:** the fall is fast (2–4s cuts) and the rise is slow (6–10s holds).
+9. **Rhymes:**
+   - A. The opening ride and the final ride use the same road and the same framing, but the visualiser is clean the second time.
+   - B. The first glimpse spot and the empty spot at the end.
+   - C. The engine roar drowns his words; at the end the engine idle is calm, like breathing.
+   - D. The sticker: new, then almost gone.
+   - E. His visor reflection: it shows cacophony in the middle and a clear dawn at the end.
+
+## Open questions for the user
+1. **Did she look back** when she left (beat 8)?
+2. **Her bike and look:** what is she like? For example, a café racer in a pale jacket with gold hair, or a darker, sleeker look?
+3. **The setting:** your own city's feel (India: roads, chai stalls, highways), or a non-specific neon city?
+4. **The end:** does he pass the glimpse spot and simply ride on? Or is there one tiny moment, such as a gold glint on the horizon, that he sees and lets go?

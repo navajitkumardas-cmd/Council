@@ -95,3 +95,13 @@
 
 ### Question for the user
 1. When she left, did she look back? If not, cut the look from change 4 and let her walk out with her head down.
+
+---
+
+# STORY v3 — the rider (user's new story)
+
+The user replaced the metaphorical story with a biker story. In the new style the city itself is the music visualiser ("visual cacophony"). The old v2 bible, shot list, storyboard and log are archived in `archive/v2_metaphor/`. The round 2 storyboard notes above apply to v2 only.
+
+**Writer's draft:** STORY_BIBLE.md v3. Its core law is "noise = avoidance, silence = meeting himself". The slow rise is shown as the dead visualiser rebuilt one bar at a time from his own sounds: breath, the city at walking speed, repair as self-repair, then his heartbeat.
+
+**Next gate:** the user answers the open questions, then the Director reviews v3 (round 3), then the shot list, then the storyboard.
