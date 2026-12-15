@@ -135,3 +135,48 @@ The user replaced the metaphorical story with a biker story. In the new style th
 ### Questions for the user
 1. Where are the quiet parts of the song? I need them to place the crash silence and the rise; if there are none, we build silence in the edit.
 2. Is the sunrise as the gold glint (change 9) true to what you meant, or was the glint something specific in your real life?
+
+---
+
+## Round 4 — Shot list v3 + rough storyboard (Director)
+**Deliverables:** `SHOTLIST.md` (71 shots, 78 bars = 3:15 on a 96 BPM temp grid), `ASSET_REQUESTS.md` (per-shot table + master list per build session), `storyboard/` (71 panels + contact sheets). All three are generated from one file, `shotlist_data.py`, so they cannot drift apart. Edit the data, then run `gen_docs.py` and `storyboard/make_storyboard.py`.
+
+**Verdict:** the story holds up as pictures. Read the contact sheets without captions: the colour law alone tells it (cyan joy → gold enters → red-pink noise → black → grey → ember bars → peach dawn with one gold curve).
+
+### What works
+- **The colour law carries the plot.** Gold appears only on her, her side of frame and the sticker; ember only on him. After S45 the only gold is the sticker, until the sun in S69.
+- **The sticker wears on schedule** (stage 0 S18 → 1 S33 → 2 S58/S61 → 3 S64/S68) and the match cut sticker → sun (S68 → S69) is one curve in one screen position.
+- **All six rhymes have a shot pair** (table at the end of SHOTLIST.md). Rhyme A (S06/S67) is the clearest: copy the camera exactly.
+- **Tempo law holds:** A5–A8 cut every 0.5–1 bar; A9–A10 hold 1–2.5 bars, locked off.
+- **The moth chain reads as one arc:** born (V5) → burns (V9) → bandages become real (V10) → bandages off (V11) → no new wings (V12) → let go (V13).
+- **S24 is the best new shot:** the petrol-station frame from S15 repeated with his space empty. It gives her loss without a word.
+- **S54–S62:** ember bars drawn by his breath, a clock, rain, then each repair. Cheap to make, easy to read.
+
+### Decisions I made (tell me if you disagree)
+1. **Face rule.** His full face is first seen in V11 (S55). The treatment says so, but the bible's "catches himself smiling in the mirror" (beat 4) would break it, so S21 shows **eyes only** through a cracked visor. The smile reads in the eyes.
+2. **Her face** is first seen in S39, when she takes her helmet off for the talk. The day pillion ride (S14) keeps her helmet on.
+3. **Hug silence.** S42 is true silence (~2.5 s); V8 underwater (S43) is *muffled*, not silent. Together ~3 s of quiet, then noise slams back on S45. The fingertips (S44) come after the dream, as the real moment she lets go.
+4. **"Race for fun" vs "she never races".** The bible says both. S13 now shows him shooting ahead and looping back while she keeps her own pace, and he learns to match it. It keeps her character and still plays.
+5. **Her bike** was a "café racer" in bible beat 2 and treatment §5 but a bobber everywhere else (and on the sheets). I fixed both lines to **bobber**.
+6. **Lowest point has two places:** the hospital (V10, S50) and his grey room (S51, S53–S54). The bible names only "a grey room"; the treatment needs the hospital for V10.
+7. **Built silence** in S49 + S53 (2.5 bars of black / flat line). If the song has no quiet section, this is where the edit makes one.
+
+### Risks
+1. **The bandaged face is strongly associated with The Weeknd's 2020 era** (bandaged face in that campaign). The moth man is our own image (wings, gold eye-glints, barefoot, torn rider's jacket), but bandages alone may read as imitation. Mitigation already in the plan: no red suit, no likeness, loose dusty cloth wraps, always paired with the wings. **Option:** swap face bandages for a moth-dust hood / cocoon silk. Needs your call (Q2).
+2. **The sticker sheet shows the words "LAST LIGHT".** That is readable in-world text and it would read as branding. Recommend: the sticker is the half-sun graphic only; the title stays on the end card. (ENV session: `lib2d/textures.py`.)
+3. **Production load.** 71 shots, ~34 new or changed character items (mostly poses), ~32 environment items and 17 FX/visualiser elements. The FX/visualiser pass (**COMP**) has no owner yet: the EQ city, waveform road, ember bars and glitch are half the film's look. Someone must own it before animation.
+4. **Flash safety.** S04, S26, S29, S30, S32, S46, S48 must pass a photosensitive test (≤3 full-screen flashes/s, no saturated red flashing).
+5. **Daylight once in the first half** (S14). It is right for the story (trust, moodboard 02) but it is the only non-night location before the rise. The ENV session must match the 35mm warmth or it will look like another film.
+6. **Weak plates** flagged in ASSETS.md (neon_street, moth_lot flame) are used in must-get shots (S16, S27, S47).
+7. **Vignettes are 17 bars (~43 s, 22% of the film).** That is the upper limit. If the cut runs long, cut S13, S20, S26, S36, S53, S65 first; never a vignette in the moth chain.
+8. `DESIGN.md` still describes the old five-fighters concept and Higgsfield plan. It should be archived or rewritten so the build sessions don't read it as current (I did not touch it; it isn't mine to rewrite without your OK).
+
+### Open questions for the user
+1. **The song.** Which track and BPM? Where are its quiet sections? (Still open from round 3.) Everything is in bars, so retiming is one number.
+2. **Moth man bandages:** keep the face bandages (closer to your idea, some risk of reading as The Weeknd), or switch to a cocoon-silk / moth-dust hood?
+3. **Sticker text:** OK to remove "LAST LIGHT" from the sticker and keep only the half-sun?
+4. **Does she look back** as she rides away (S45)? Currently no: seen from behind, she keeps going.
+5. **Does she speak** in S40? Now she talks but we stay on his visor (no lip-sync). Or should she say nothing at all?
+6. **Title card:** only at the very end (S71), or also a small one at the start?
+
+**Next gate:** your answers → shot list v3.1 → the build sessions start on the test shots (S06, S18, S27, S42, S69) → animatic v2 from the storyboard panels.

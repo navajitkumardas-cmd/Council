@@ -87,7 +87,7 @@ Everything here is made from shapes, light, particles and noise. That is what ou
 - **Characters:** cel-shaded rigs. We need new rigs for:
   - **HIM**, in two outfits.
   - **HER.**
-  - **Two bikes**, sport and cruiser, plus her café racer.
+  - **Two bikes**, sport and cruiser, plus her bobber.
   - **The moth man.**
 - **The letterbox, grain and chromatic split:** a compositing pass.
 
