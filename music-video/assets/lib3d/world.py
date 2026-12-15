@@ -279,7 +279,7 @@ def night_light(hdri_strength=0.35, moon=0.9):
     sc.cycles.max_bounces = 3
 
 
-def sodium(loc, power=9000.0, name="sodium", cone=112):
+def sodium(loc, power=7000.0, name="sodium", cone=78):
     """Sodium lamp: a downward spot, so each lamp throws its own pool."""
     ld = bpy.data.lights.new(name, 'SPOT')
     ld.energy = power
@@ -366,7 +366,7 @@ def skyline(P, y0=1100.0, depth=260.0, seed=3, bands_on=True):
         if tower:
             slim = rnd.random() < 0.5
             w, d = (rnd.uniform(16, 26), rnd.uniform(16, 24)) if slim else (rnd.uniform(26, 40), rnd.uniform(22, 32))
-            h = rnd.choice([rnd.uniform(60, 110), rnd.uniform(110, 190), rnd.uniform(90, 140)])
+            h = rnd.choice([rnd.uniform(50, 90), rnd.uniform(90, 150), rnd.uniform(70, 115)])
         else:
             w, d, h = rnd.uniform(30, 60), rnd.uniform(22, 36), rnd.uniform(14, 34)
         y = y0 + rnd.uniform(0, depth) + (0 if tower else -rnd.uniform(60, 160))
