@@ -59,3 +59,39 @@
 - Optional ideas 1–4 and rhymes A–E are adopted.
 - Timing: verse 2 is now 1:25–1:48 and the bridge 1:48–2:10. The total is still 3:15, now 38 shots.
 - **Next gate:** rough storyboard, followed by a Director round 2 on the storyboard.
+
+---
+
+## Round 2 — Storyboard review (Director)
+**Verdict:** APPROVED WITH CHANGES. The spine reads without captions, the timing is right (38 panels, 3:15 checked), and the ending is honest. Fix the items below before the animatic.
+
+### What works
+- Fast fall, slow healing: 23–26 are 2–6s cuts; 27–35 are 6–10s and locked off.
+- Her side is frame-right almost everywhere (4, 6, 7, 8, 10, 14–17, 23, 23b). In 35 the petal leaves frame-right, toward where she always stood. Keep this.
+- 2, 19, 27 and 35 read at a glance.
+- The ending is not happy (alone, no sun, Hush stay, scarf partly warm) and not hopeless (ember, a small sway, an open hand).
+
+### Required changes
+1. **11, 12: her light comes from frame-left.** This breaks her side, and my round 1 note caused it. Fix: her light comes from frame-right in both panels. Light only his right palm and the right side of his chest.
+2. **6, 8, 10, 14, 19: the gold is a glow on his torso.** It reads as his own light. Fix: draw a thin gold edge on his frame-right side only and keep his body grey.
+3. **23 is overloaded.** Six actions happen in one 6s panel, the scribbles come from his hand, and she does not hold the lantern. Fix: split it into three 2s cuts with the same total.
+   - 23-i: MS. She holds the lantern out with both hands. It glows gold on her half only, and his half is dark and waiting.
+   - 23-ii: MS. He reaches with one hand while sparks loop around his other hand. Tangled scribbles come out of his **mouth** and wrap the lantern.
+   - 23-iii: ECU. The crack starts on the dark half, his side.
+4. **23b: "sad" and the lantern do not read.** Fix: she holds the cracked lantern against her chest with both hands, head down. She gives one short look at him, without anger, then walks out frame-right. The lantern goes with her; he is left with empty hands for 24.
+5. **The sparks' colour (3, 15, 20, 22, 23).** They are drawn gold, so they read as her light. Fix: make the sparks a pale, cool white (his scattered life, not hers), and add this to bible §5.1. Also draw the sparks in 3 (the panel shows only a face) and add them to his free hand in 22 for continuity into 23.
+6. **18: his "reflection" is invisible.** Fix: show him small, frame-left, with a thin gold edge facing her. Her light is a large bloom frame-right, and the gap between them is empty.
+7. **29: her outline is too faint to read.** Fix: draw a clear gold outline that walks past frame-right to frame-left and breaks into one petal. The petal lands on his coat, low and frame-right, not over his heart.
+8. **30 (rhyme B):** It is an MS, so it does not rhyme with 11. Fix: copy the ECU framing and hand angle of 11 exactly, with orange in place of gold. The petal glint stays in its own place, away from the ember.
+9. **31 (rhyme E):** The puddle reflection has no colour. Fix: add an orange point in the reflection. Frame the reflection as a cut-in MS to match 13. Only the free end of the scarf is warm.
+10. **32 (rhyme A):** It does not match 2. Fix: copy the skyline, horizon and his position from 2. Her roof (from 4) is dark at frame-right. Draw the bread in both hands.
+11. **34: one hand is drawn.** Fix: two cupped hands with the petal, and the ember glow is visible above.
+12. **35: the ember is not drawn.** Fix: add a small orange point on his chest. After the petal leaves, it is the only warm point in frame.
+13. **26: the Hush are generic blobs.** Fix: give them his shoulder line and a scarf shape, so the audience sees that they are him.
+
+### Optional
+- 9: draw her hand on the railing so that the POV reads.
+- 20: the sparks speed up as the time-lapse speeds up, so busyness stands in for avoidance.
+
+### Question for the user
+1. When she left, did she look back? If not, cut the look from change 4 and let her walk out with her head down.
