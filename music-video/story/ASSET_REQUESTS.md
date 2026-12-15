@@ -57,7 +57,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `pose:wings_burn_fall` | Pose | **needed** | S47 | Moth man falling backwards, wings burning. |
 | `HER:her_race_helmet_off` | Outfit | needed (variant) | S39, S40, S42, S43, S44 | her_race with helmet off: first full face reveal, hair loose in wind. |
 | `MOTH:moth_burning` | Outfit | needed (variant) | S47 | Moth man with wings on fire, then wing stubs. |
-| `pose:ride_naked` | Pose | needed (variant) | S08, S10, S11, S12, S13, S14, S17, S34 … (+5) | Her on the naked bike: wide bars, slight forward lean, elbows soft, calm. (Was ride_naked bike.) |
+| `pose:ride_naked` | Pose | needed (variant) | S08, S10, S11, S12, S13, S14, S17, S34 … (+5) | Her on the naked bike: wide bars, slight forward lean, elbows soft, calm. (Was ride_bobber.) |
 | `pose:ride_sport_angry` | Pose | needed (variant) | S46 | ride_sport, lower, elbows out, head down. |
 | `HER:her_race` | Outfit | exists | S08, S10, S11, S12, S13, S15, S17, S18 … (+7) | Cream/orange race jacket with half-sun patch, mirror-gold visor. |
 | `HER:her_street` | Outfit | exists | S14, S16 | Black crop top, baggy jeans (day pillion, neon run). |
@@ -78,7 +78,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 |---|---|---|---|---|
 | `bike:bicycle` | Bike | **needed** | S56 | Kid's bicycle. |
 | `bike:cruiser_partial` | Bike | **needed** | S59, S60, S61, S62 | Build stages: bare frame on a stand, parts on the floor, NEVER the whole bike. |
-| `bike:her_naked` | Bike | **needed** | S08, S11, S12, S13, S14, S15, S17, S24 … (+6) | HER bike (user, round 7): an edgy naked superbike in the spirit of a classic Italian naked roadster, but original and unbranded: NO fairing, exposed trellis frame painted GOLD (the only gold on a bike), muscular sculpted black tank, round single headlamp, short tail, upswept exhaust, wide bars. Matte black. Replaces the naked bike (old naked bike model can be retired). |
+| `bike:her_naked` | Bike | **needed** | S08, S11, S12, S13, S14, S15, S17, S24 … (+6) | HER bike (user, round 7): an edgy naked superbike in the spirit of a classic Italian naked roadster, but original and unbranded: NO fairing, exposed trellis frame painted GOLD (the only gold on a bike), muscular sculpted black tank, round single headlamp, short tail, upswept exhaust, wide bars. Matte black. Replaces the old bobber (that model can be retired). Model from blueprint B2/B2d: 2110 long, 1480 wheelbase, 1080 tall, 810 seat, 800 wide, 17" wheels. |
 | `bike:traffic` | Bike | **needed** | S04, S30 | Generic background cars as light shapes and tail-lights. No brands. |
 | `bathroom_mirror` | Location | **needed** | S55 | Small bathroom, one mirror, one bare bulb. V11. |
 | `beach_road_golden` | Location | **needed** | S14 | Ocean road at GOLDEN HOUR (user, round 5): sun low and partly behind the skyline, long warm light, sea glittering, palms as dark shapes, warm 35mm film (moodboard 02). Pillion ride. |
