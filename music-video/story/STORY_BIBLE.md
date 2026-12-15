@@ -114,11 +114,11 @@ Why it works:
 8. **Tempo:** the fall is fast (2–4s cuts) and the rise is slow (6–10s holds).
 9. **Rhymes:**
    - A. The opening ride and the final ride use the same framing: a sport bike hunched forward and noisy, then a cruiser sitting upright and clean.
-   - B. The causeway glimpse (her gold streak in his mirror) and the freeway glint (gold far ahead, which he doesn't chase).
+   - B. The causeway glimpse (her gold streak in his mirror) and the freeway sunrise (the sticker's curve as the sun's first edge, which he doesn't chase).
    - C. The engine roar drowns his words; at the end the engine idle is calm, like breathing.
    - D. The sticker: new, then almost gone, on the same tank on a new bike.
-   - F. The hug: the only silence in the middle of the film, which rhymes with the silence of the slow rise. She taught him what quiet feels like.
    - E. His visor reflection: it shows cacophony in the middle and a clear dawn at the end.
+   - F. The hug: the only silence in the middle of the film, which rhymes with the silence of the slow rise. She taught him what quiet feels like.
 10. **Readability:** he is always the darkest, simplest shape in frame, and gold is always the brightest point. The film breathes at the glimpse, beat 4, the hug and the rise.
 11. **Flash safety:** beats 1, 5 and 8 must pass a photosensitivity flash test before release.
 
