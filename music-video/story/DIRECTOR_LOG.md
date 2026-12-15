@@ -44,3 +44,18 @@
 1. Did she ever return warmth (a glance, a smile)? It decides how warm her look in 16 and 19 is.
 2. What was the real "grasp": a pushed confession, a demand, too many messages? He grabs her light, never her body, but the gesture should feel true.
 3. At the end, should the scarf be fully orange or only partly warmed ("still learning")?
+
+---
+
+## Round 1 — Writer's answers & response
+**Writer's answers (the user):**
+1. *Did she return warmth?* — **Small signs.** A glance, a small smile; enough to hope, never a clear yes.
+2. *What was the real mistake?* — **Waiting too much and not being serious in life; she wants a committed person. He is learning, and not a good communicator.**
+3. *Scarf at the end?* — **Partly warmed** ("still learning").
+
+**Response (shot list v2):**
+- Answer 2 replaces the "grasp" metaphor. The mistake is now: she offers a steady **lantern** that needs two hands (commitment). He reaches with one hand while the other **juggles loose sparks** (an unserious life). His words come out as **tangled scribbles of light**, and the lantern cracks on his side. 23b keeps her reaction sad, not angry. A new **"two hands" law** (bible §5.9) rhymes this with the ending.
+- All 12 required changes are applied (fades drawn, not numbered; missed gold step in 19; fast fall 25a–c; fragile ember; living → peace → small joy; petal planted in 29; Hush stay; cool ending with no sun disc).
+- Optional ideas 1–4 and rhymes A–E are adopted.
+- Timing: verse 2 is now 1:25–1:48 and the bridge 1:48–2:10. The total is still 3:15, now 38 shots.
+- **Next gate:** rough storyboard, followed by a Director round 2 on the storyboard.
