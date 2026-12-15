@@ -225,3 +225,22 @@ New asset requests: `club_night`, `X:club_crowd`, `pose:ride_arm_out`, `headphon
    - **New rhyme H:** sunset together (S14) → sunrise alone (S69). To keep law 2 clean, the S14 sun stays **partly hidden by the city**; the clean half-sun on an open horizon belongs to S69 only. Golden-hour warmth sits in the "together" act, which is hers, so it does not break the gold law.
 
 Still open: the song, moth-man bandages vs hood, sticker text, does she look back (S45), does she speak (S40), the title card, moodboard photos 01–09 in a public repo, and the superbike livery.
+
+---
+
+## Round 6 — Look-development style test (Director)
+The user offered to make look-dev images with Nano Banana (free) and asked for **one self-contained prompt per image**, in a new style: **old Japanese anime with newer decorative cues (flowers, tigers)**. `NANO_BANANA_PROMPTS.md` v2: 6 design sheets, 9 key frames and 2 mood images, each one block with style, scene, camera, lighting, colour rules and an avoid list.
+
+**My reading of the style:** late-80s/90s hand-painted cel anime fused with **ukiyo-e** woodblock-print design (bold outlines, flat colour, stylised waves and clouds, washi-paper grain), with souvenir-jacket-style embroidery motifs. It is a test; the film's style changes only when you approve the frames.
+
+**Motif plan (proposal):**
+- **HIM = a tiger** embroidered on his jacket back. Wild and loud; after the crash it is faded and frayed (the change, sewn into his clothes).
+- **HER = chrysanthemums + gold.**
+- **Moth man = the burnt, dusty version** of his tiger jacket.
+
+**Risk:** ukiyo-e and Japanese painting often use **gold leaf** backgrounds, which would break the gold law. Every prompt says where gold may appear (only her, her light and the sticker; only the sun in K69).
+
+**Questions:**
+1. Did you mean **ukiyo-e** (woodblock prints) or **Nihonga** (painting with gold leaf and mineral colours)? The prompts use ukiyo-e; swapping is one line.
+2. Is this style a **test**, or the new style for the **whole film**? If the whole film, the build sessions' toon shader and painted plates need a new spec (flatter shading, ink outlines, washi texture, ukiyo-e skies and sea), and a Japanese look sits oddly with the Miami-like city. A fix: keep the city Miami, and let only the art style, skies, sea and motifs carry the Japanese print look.
+3. Is the tiger right for him?
