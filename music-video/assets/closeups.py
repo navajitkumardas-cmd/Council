@@ -75,3 +75,28 @@ def hand_grips():
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "hero":
     print(hero()); print(hand_grips())
+
+
+def rig_sheet():
+    """HIM and HER base meshes, rigged, in every POSES entry (3/4 view)."""
+    from lib3d import hero as H
+    poses = list(Ch.POSES)
+    T.new_scene((2600, 1300), samples=16)
+    Ch.reset_cache()
+    T.lights("studio")
+    for row, kind in enumerate(("him", "her")):
+        for i, pn in enumerate(poses):
+            arm, body, eyes = H.rig(kind, name=f"{kind}{i}")
+            body.data.materials.clear(); body.data.materials.append(Ch.mat(f"skin_{kind}"))
+            for e in eyes:
+                e.data.materials.clear(); e.data.materials.append(Ch.mat("sclera"))
+            sub = body.modifiers.new("sub", "SUBSURF"); sub.levels = sub.render_levels = 1
+            H.pose_character(arm, body, kind, pn, ground=True,
+                             loc=((i - (len(poses) - 1) / 2) * 1.0, row * 2.6, -row * 2.05), heading=25)
+    T.outline_all(0.0035)
+    T.camera((0, 1.3, -0.1), yaw=0, pitch=0, dist=30, ortho=9.6)
+    return T.render(os.path.join(OUT, f"rig_poses_{TAG}.png"))
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "rig":
+    print(rig_sheet())

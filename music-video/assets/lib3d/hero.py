@@ -59,6 +59,7 @@ def load_base(kind):
         for m in list(o.modifiers):
             o.modifiers.remove(m)
     # bake world transforms, then centre the body on x=0
+    bpy.context.view_layer.update()
     for o in [body] + eyes:
         mw = o.matrix_world.copy()
         o.parent = None
@@ -178,3 +179,247 @@ def finger_chains(co, vsets, border, region):
         out[sd] = dict(zip(names, rest))
         out[sd]["thumb"] = thumb
     return out
+
+
+# ------------------------------------------------------------------ armature
+D = math.radians
+DOWN, UP = Vector((0, 0, -1)), Vector((0, 0, 1))
+FINGER_NAMES = ["thumb", "index", "middle", "ring", "pinky"]
+
+
+def _sg(sd):
+    return 1 if sd == "l" else -1
+
+
+def build_armature(kind, J, name=None):
+    """Deform armature from the detected joints. Bones are unconnected so the
+    pose code can set every bone's world matrix directly."""
+    name = name or f"RIG-{kind}"
+    arm_data = bpy.data.armatures.new(name)
+    arm = bpy.data.objects.new(name, arm_data)
+    T.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    for o in bpy.context.view_layer.objects:
+        o.select_set(o is arm)
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = arm_data.edit_bones
+
+    def bone(n, head, tail, parent=None, roll_to=None, deform=True):
+        b = eb.new(n)
+        b.head, b.tail = Vector(head), Vector(tail)
+        if roll_to is not None:
+            b.align_roll(Vector(roll_to))
+        if parent:
+            b.parent = eb[parent]
+        b.use_deform = deform
+        return b
+
+    fwd = Vector((0, -1, 0))
+    bone("hips", J["pelvis"], J["spine"], roll_to=fwd)
+    bone("spine", J["spine"], J["chest"], "hips", roll_to=fwd)
+    bone("chest", J["chest"], J["neck"], "spine", roll_to=fwd)
+    bone("neck", J["neck"], J["head"], "chest", roll_to=fwd)
+    bone("head", J["head"], J["head_top"], "neck", roll_to=fwd)
+    for sd in "lr":
+        sg = _sg(sd)
+        bone(f"clav_{sd}", J[f"clav_{sd}"], J[f"sho_{sd}"], "chest", roll_to=UP)
+        bone(f"upper_arm_{sd}", J[f"sho_{sd}"], J[f"elb_{sd}"], f"clav_{sd}", roll_to=-fwd)
+        bone(f"forearm_{sd}", J[f"elb_{sd}"], J[f"wri_{sd}"], f"upper_arm_{sd}", roll_to=-fwd)
+        F = J["fingers"][sd]
+        # dorsal = back of the hand: finger direction x (index -> pinky), mirrored per side
+        across = (F["pinky"][0] - F["index"][0]).normalized()
+        along = (F["middle"][0] - J[f"wri_{sd}"]).normalized()
+        dorsal = (along.cross(across) * sg).normalized()
+        bone(f"hand_{sd}", J[f"wri_{sd}"], F["middle"][0], f"forearm_{sd}", roll_to=dorsal)
+        # the thumb curls toward the palm's centre (just under the ring/middle knuckles)
+        palm_c = (F["middle"][0] + F["ring"][0]) / 2 - dorsal * 0.025
+        for fn in FINGER_NAMES:
+            pts = F[fn]
+            for k in range(3):
+                d = (pts[k + 1] - pts[k]).normalized()
+                if fn == "thumb":
+                    t = palm_c - pts[k]
+                    dz = -(t - d * t.dot(d)).normalized()
+                else:
+                    dz = (dorsal - d * dorsal.dot(d)).normalized()
+                bone(f"{fn}{k + 1}_{sd}", pts[k], pts[k + 1], f"hand_{sd}" if k == 0 else f"{fn}{k}_{sd}", roll_to=dz)
+        bone(f"thigh_{sd}", J[f"hip_{sd}"], J[f"knee_{sd}"], "hips", roll_to=fwd)
+        bone(f"shin_{sd}", J[f"knee_{sd}"], J[f"ank_{sd}"], f"thigh_{sd}", roll_to=fwd)
+        bone(f"foot_{sd}", J[f"ank_{sd}"], J[f"ball_{sd}"], f"shin_{sd}", roll_to=UP)
+        bone(f"toe_{sd}", J[f"ball_{sd}"], J[f"toe_{sd}"], f"foot_{sd}", roll_to=UP)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    arm.data.display_type = "STICK"
+    return arm
+
+
+def bind(body, arm):
+    """Skin the body with the vendored rigging skill (bone heat, proxy fallback)."""
+    p = os.path.join(SKILLS, "blender-character-rigging", "scripts")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import bind_mesh
+    return bind_mesh.run(armature=arm.name, meshes=[body.name])
+
+
+# ------------------------------------------------------------------ posing
+def _swing(a, b):
+    return a.normalized().rotation_difference(b.normalized()).to_matrix()
+
+
+def _seg_rotations(P):
+    """World rotation per body segment for a POSES entry (same maths as
+    characters.skeleton, where every segment hangs straight at zero)."""
+    Rx = lambda a: Matrix.Rotation(D(a), 3, "X")
+    Ry = lambda a: Matrix.Rotation(D(a), 3, "Y")
+    Rz = lambda a: Matrix.Rotation(D(a), 3, "Z")
+    tw, lean = P["twist"], P["lean"]
+    Rt = Rz(tw) @ Rx(lean)
+    Rh = Rz(tw * 0.25)
+    R = {"hips": Rz(tw * 0.25) @ Rx(lean * 0.3), "spine": Rz(tw * 0.6) @ Rx(lean * 0.7), "chest": Rt,
+         "neck": Rt @ Rz(P["hyaw"] * 0.4) @ Rx(P["hpitch"] * 0.4),
+         "head": Rt @ Rz(P["hyaw"]) @ Rx(P["hpitch"])}
+    for sd in "lr":
+        sg, p = _sg(sd), P[sd]
+        R[f"upper_arm_{sd}"] = Rt @ Ry(-sg * p["sb"]) @ Rx(-p["sp"])
+        R[f"forearm_{sd}"] = Rt @ Rz(-sg * p["ey"]) @ Ry(-sg * p["sb"]) @ Rx(-(p["sp"] + p["eb"]))
+        R[f"thigh_{sd}"] = Rh @ Ry(-sg * p["hb"]) @ Rx(-p["hp"])
+        R[f"shin_{sd}"] = Rh @ Ry(-sg * p["hb"] * 0.6) @ Rx(-p["hp"] + p["kb"])
+        R[f"foot_{sd}"] = Rh @ Rx(p["fp"])
+    return R
+
+
+def _finger_curls(grip, sd):
+    """Local (x-curl, z-spread) degrees per finger bone for a GRIPS entry."""
+    G = Ch.GRIPS.get(grip, Ch.GRIPS["relaxed"])
+    out = {}
+    spread = G.get("spread", 1.0)
+    for i, fn in enumerate(["index", "middle", "ring", "pinky"]):
+        for k, c in enumerate(G["f"][i]):
+            out[f"{fn}{k + 1}_{sd}"] = (c, (Ch.FINGERS[i][3] * spread * 0.6) if k == 0 else 0)
+    tb, tt, op = G["th"]
+    out[f"thumb1_{sd}"] = (op * 0.6, 0)
+    out[f"thumb2_{sd}"] = (tb, 0)
+    out[f"thumb3_{sd}"] = (tt, 0)
+    return out
+
+
+CURL_SIGN = -1   # curl toward the palm = rotation about local X, this sign (checked by render)
+
+
+def pose(arm, pose_name, offset=Vector()):
+    """Pose the armature from a POSES entry (name or dict). Returns posed joints."""
+    P = Ch.POSES[pose_name] if isinstance(pose_name, str) else pose_name
+    R = _seg_rotations(P)
+    grips = P.get("grip") or {}
+    local = {}
+    for sd in "lr":
+        local.update(_finger_curls(grips.get(sd, "relaxed"), sd))
+    zero = {}   # rest direction -> hanging direction, so the A-pose maps onto the zero pose
+    for b in arm.data.bones:
+        n = b.name.rsplit("_", 1)[0]
+        if n in ("upper_arm", "forearm", "thigh", "shin"):
+            zero[b.name] = _swing(b.tail_local - b.head_local, DOWN)
+    # hands: straighten the wrist (the base mesh rests with a slight droop)
+    zero_hand = {}
+    for sd in "lr":
+        hb = arm.data.bones[f"hand_{sd}"]
+        zero_hand[sd] = _swing(hb.tail_local - hb.head_local, DOWN)
+    Pm = {}
+    for b in _ordered(arm.data.bones):
+        rest = b.matrix_local
+        if b.parent:
+            base = Pm[b.parent.name] @ b.parent.matrix_local.inverted() @ rest
+        else:
+            base = Matrix.Translation(offset) @ rest
+        n = b.name
+        side = n[-1] if n[-2:] in ("_l", "_r") else None
+        key = n
+        if n in R:
+            Rw = R[n] @ zero.get(n, Matrix.Identity(3)) @ rest.to_3x3()
+        elif side and n.startswith("hand_"):
+            Rw = R[f"forearm_{side}"] @ zero_hand[side] @ rest.to_3x3()
+        else:
+            Rw = None
+        if Rw is not None:
+            M = Matrix.Translation(base.translation) @ Rw.to_4x4()
+        else:
+            M = base
+            if key in local:
+                c, spr = local[key]
+                M = base @ (Matrix.Rotation(D(spr), 4, "Z") @ Matrix.Rotation(D(c) * CURL_SIGN, 4, "X"))
+        Pm[n] = M
+        arm.pose.bones[n].matrix_basis = base.inverted() @ M
+    bpy.context.view_layer.update()
+    return Pm
+
+
+def _ordered(bones):
+    out = []
+    def walk(b):
+        out.append(b)
+        for c in b.children:
+            walk(c)
+    for b in bones:
+        if b.parent is None:
+            walk(b)
+    return out
+
+
+# ------------------------------------------------------------------ one-call rigged character
+def rig(kind, name=None):
+    """Load the base body, rig and skin it. Returns (armature, body, eyes)."""
+    name = name or kind
+    body, eyes = load_base(kind)
+    body.name = f"{name}_body"
+    J = find_joints(body)
+    arm = build_armature(kind, J, name=f"{name}_rig")
+    report = bind(body, arm)
+    bad = [m for m, r in report["meshes"].items() if r["unweighted_verts"]]
+    if bad:
+        raise RuntimeError(f"unweighted vertices after binding: {report}")
+    bpy.context.view_layer.update()
+    for e in eyes:
+        mw = e.matrix_world.copy()
+        e.parent, e.parent_type, e.parent_bone = arm, "BONE", "head"
+        bpy.context.view_layer.update()
+        e.matrix_world = mw
+    for p in body.data.polygons:
+        p.use_smooth = True
+    arm.hide_render = True
+    return arm, body, eyes
+
+
+def posed_joints(arm, Pm):
+    """Joint positions in world space, named like characters.skeleton()."""
+    W = arm.matrix_world
+    h = lambda b: W @ Pm[b].translation
+    t = lambda b: W @ (Pm[b] @ Vector((0, arm.data.bones[b].length, 0)))
+    J = dict(pelvis=h("hips"), spine=h("spine"), chest=h("chest"), neck=h("neck"), head=h("head"),
+             head_top=t("head"))
+    for sd in "lr":
+        J.update({f"sho_{sd}": h(f"upper_arm_{sd}"), f"elb_{sd}": h(f"forearm_{sd}"),
+                  f"wri_{sd}": h(f"hand_{sd}"), f"hand_{sd}": t(f"hand_{sd}"),
+                  f"hip_{sd}": h(f"thigh_{sd}"), f"knee_{sd}": h(f"shin_{sd}"),
+                  f"ank_{sd}": h(f"foot_{sd}"), f"toe_{sd}": t(f"toe_{sd}")})
+    return J
+
+
+def pose_character(arm, body, kind, pose_name, ground=True, loc=(0, 0, 0), heading=0):
+    """Pose and place. ground=True: lowest point of the body on z=0.
+    ground=False (riders): pelvis lands where characters.skeleton() puts it, so the
+    bike seat offsets used for the old characters still apply. Returns posed joints."""
+    arm.location = (0, 0, 0)
+    arm.rotation_euler = (0, 0, 0)
+    Pm = pose(arm, pose_name)
+    if ground:
+        dg = bpy.context.evaluated_depsgraph_get()
+        ev = body.evaluated_get(dg)
+        z0 = min((ev.matrix_world @ v.co).z for v in ev.data.vertices)
+        off = Vector((0, 0, -z0))
+    else:
+        B = Ch.BODY[kind]
+        off = Vector((0, 0, B["pelvis"] * B["h"])) - Pm["hips"].translation
+    arm.location = off + Vector(loc)
+    arm.rotation_euler = (0, 0, D(heading))
+    bpy.context.view_layer.update()
+    return posed_joints(arm, Pm)
