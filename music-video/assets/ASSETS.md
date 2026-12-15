@@ -7,6 +7,7 @@
 |---|---|
 | `sheet_characters.jpg` | HIM (race / worn), HER (street / race jacket), THE MOTH MAN. Each is shown in 4 turnaround views plus a signature pose. |
 | `sheet_bikes.jpg` | Superbike (his), bobber (hers), cruiser (rebuilt, carries the old red tank and sticker), the wreck |
+| `sheet_faces_hands.jpg` | Face and hand detail pass (v1.1): portraits and the 7 grip shapes |
 | `sheet_props.jpg` | Helmets, tank with sticker, cigarette, phone, wrench, mirror, quiet exhaust, pump, lamp posts, palm, hospital bed, dust sheet. Also the 4 wear stages of the sticker and the moth-wing texture. |
 | `sheet_locations.jpg` | 13 painted locations |
 | `look_test_frames.jpg` + `frame_0*.jpg` | 4 composited test frames that prove the 3D-in-2D look |
@@ -27,13 +28,13 @@ python3 lib2d/textures.py
 python3 lib2d/locations.py all
 python3 build_sheets.py all
 python3 compose_frames.py
+python3 closeups.py hero final   # face and hand close-ups
 python3 make_sheets.py
 ```
 Raw outputs go to `build/`, which git ignores. Only the curated sheets in `sheets/` are committed.
 
 ## Known v1 weaknesses (to address before animation)
-- The faces and bodies still look somewhat like mannequins, and the hands are simple.
+- Faces and hands were rebuilt in v1.1. Faces have a sculpted skull, full eyes, a nose fused into the head, and lips. Hands have jointed fingers and 7 grip shapes. Bodies are still simple tubes.
 - The jacket on HIM · worn is blobby. It needs a cleaner silhouette, with folds painted on rather than modelled.
-- The smoke pose has no cigarette in the hand yet.
 - The neon_street and moth_lot (flame) plates are weaker than the others.
 - The moth wings are static planes. Animation will need a flap rig.

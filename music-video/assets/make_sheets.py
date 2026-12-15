@@ -58,6 +58,12 @@ def main():
         (f"{s}/bike_cruiser.png", "CRUISER (rebuilt)", "Long, low, raked, upright.\nCarries the OLD red tank\n+ crash scratch + worn\nsticker. 'ride_cruiser'."),
         (f"{s}/bike_wreck.png", "THE WRECK", "Superbike after the crash:\nfairing torn off, shards\non the ground, bent bar."),
     ], os.path.join(OUT, "sheet_bikes.jpg"), sub="side · 3/4 front · 3/4 rear · with rider   |   built from side profiles (silhouette first, for a 2D world)")
+    # faces + hands close-ups
+    cu = os.path.join(B, "closeups")
+    sheet("LAST LIGHT · FACES + HANDS v1.1", [
+        (f"{cu}/portraits_final.png", "FACES", "Sculpted skull (sockets,\nbrow ridge, cheekbones),\nalmond eyes: white, iris,\npupil, catchlight, heavy\nupper lid. Fused nose +\nears: one clean profile.\nWarm skin shadows."),
+        (f"{cu}/grips_final.png", "HAND SHAPES", "Palm + 3-joint fingers,\none fused surface.\nrelaxed · fist · grip ·\ntuck · reach · cig · point\nEach pose picks a grip\n(riders grip the bars)."),
+    ], os.path.join(OUT, "sheet_faces_hands.jpg"), sub="close-up detail pass  |  shapes are code: every grip is 3 numbers per finger")
     # props + textures
     tex = Image.new("RGBA", (2400, 520), (0, 0, 0, 0))
     for i in range(4):

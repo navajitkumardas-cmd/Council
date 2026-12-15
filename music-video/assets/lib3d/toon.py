@@ -90,13 +90,14 @@ def _n(nt, kind, loc, **kw):
     return n
 
 
-def toon(name, color, shadow=None, rim=1.0, gloss=0.0, emit=0.0):
+def toon(name, color, shadow=None, rim=1.0, gloss=0.0, emit=0.0, lift=0.0):
     """Cel material.
     color:  lit colour (linear-ish RGB, 0-1)
     shadow: unlit colour (default = colour x scene shadow tint)
     rim:    rim light amount (0 = none)
     gloss:  adds a hard specular stripe (helmets, paint, chrome)
     emit:   self-lit (lamps, neon) 0-1
+    lift:   0-1, lifts the shadow toward a warm version of the base (skin: fakes light scattering under the skin)
     """
     m = bpy.data.materials.new(name)
     try:
@@ -110,6 +111,7 @@ def toon(name, color, shadow=None, rim=1.0, gloss=0.0, emit=0.0):
     m["shadow"] = list(shadow) if shadow else []
     m["rim"] = rim
     m["emit"] = emit
+    m["lift"] = lift
     # shadow fill (emission) + toon diffuse (lit - shadow)
     e_sh = _n(nt, "ShaderNodeEmission", (300, 200), name="SH")
     toon = _n(nt, "ShaderNodeBsdfToon", (300, 0), name="TOON")
@@ -174,6 +176,10 @@ def _update(m):
     nt = m.node_tree
     base = lin(m["base"])
     sh = lin(m["shadow"]) if m["shadow"] else [base[i] * lin(SCENE["shadow_tint"])[i] for i in range(3)]
+    lf = m.get("lift", 0.0)
+    if lf:
+        warm = (1.0, 0.62, 0.55)
+        sh = [sh[i] * (1 - lf) + base[i] * warm[i] * lf for i in range(3)]
     nt.nodes["SH"].inputs["Color"].default_value = (*sh, 1)
     nt.nodes["SH"].inputs["Strength"].default_value = 1.0
     lit = [max(0.0, base[i] - sh[i]) for i in range(3)]

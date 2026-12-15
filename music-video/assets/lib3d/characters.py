@@ -52,22 +52,22 @@ def side(**kw):
     return d
 
 
-POSES = {
+POSES = {  # optional grip=dict(l=..., r=...) picks hand shapes from GRIPS
     "a_pose": dict(lean=0, twist=0, hpitch=0, hyaw=0, l=side(sb=32, eb=6), r=side(sb=32, eb=6)),
     "stand": dict(lean=2, twist=0, hpitch=-2, hyaw=0, l=side(sp=-4, sb=9, eb=12), r=side(sp=4, sb=8, eb=18, hp=6, kb=8, hb=3)),
-    "arms_crossed": dict(lean=-2, twist=0, hpitch=4, hyaw=-8, l=side(sp=30, sb=6, ey=80, eb=78, hb=6),
+    "arms_crossed": dict(grip=dict(l="tuck", r="tuck"), lean=-2, twist=0, hpitch=4, hyaw=-8, l=side(sp=30, sb=6, ey=80, eb=78, hb=6),
                          r=side(sp=34, sb=6, ey=86, eb=74, hp=4, kb=6, hb=8)),
-    "ride_sport": dict(lean=52, twist=0, hpitch=-38, hyaw=0, l=side(sp=62, sb=16, eb=58, hp=78, hb=14, kb=128, fp=10),
+    "ride_sport": dict(grip=dict(l="grip", r="grip"), lean=52, twist=0, hpitch=-38, hyaw=0, l=side(sp=62, sb=16, eb=58, hp=78, hb=14, kb=128, fp=10),
                        r=side(sp=62, sb=16, eb=58, hp=78, hb=14, kb=128, fp=10)),
-    "ride_cruiser": dict(lean=-6, twist=0, hpitch=2, hyaw=0, l=side(sp=52, sb=26, eb=18, hp=72, hb=12, kb=58, fp=-12),
+    "ride_cruiser": dict(grip=dict(l="grip", r="grip"), lean=-6, twist=0, hpitch=2, hyaw=0, l=side(sp=52, sb=26, eb=18, hp=72, hb=12, kb=58, fp=-12),
                          r=side(sp=52, sb=26, eb=18, hp=72, hb=12, kb=58, fp=-12)),
-    "ride_bobber": dict(lean=10, twist=0, hpitch=-6, hyaw=0, l=side(sp=48, sb=18, eb=30, hp=80, hb=10, kb=88),
+    "ride_bobber": dict(grip=dict(l="grip", r="grip"), lean=10, twist=0, hpitch=-6, hyaw=0, l=side(sp=48, sb=18, eb=30, hp=80, hb=10, kb=88),
                         r=side(sp=48, sb=18, eb=30, hp=80, hb=10, kb=88)),
-    "zombie": dict(lean=14, twist=6, hpitch=-14, hyaw=6, l=side(sp=70, sb=6, eb=10, hp=18, kb=22, hb=4),
+    "zombie": dict(grip=dict(l="reach", r="reach"), lean=14, twist=6, hpitch=-14, hyaw=6, l=side(sp=70, sb=6, eb=10, hp=18, kb=22, hb=4),
                    r=side(sp=58, sb=10, eb=24, hp=-10, kb=8, hb=4)),
-    "sit_floor": dict(lean=22, twist=0, hpitch=18, hyaw=0, l=side(sp=40, sb=12, ey=30, eb=70, hp=88, hb=16, kb=120),
+    "sit_floor": dict(grip=dict(l="relaxed", r="relaxed"), lean=22, twist=0, hpitch=18, hyaw=0, l=side(sp=40, sb=12, ey=30, eb=70, hp=88, hb=16, kb=120),
                       r=side(sp=40, sb=12, ey=30, eb=70, hp=80, hb=12, kb=126)),
-    "smoke": dict(lean=4, twist=-10, hpitch=8, hyaw=24, l=side(sp=-2, sb=6, eb=10), r=side(sp=40, sb=-10, ey=40, eb=128, hp=5, kb=6)),
+    "smoke": dict(grip=dict(l="relaxed", r="cig"), lean=4, twist=-10, hpitch=8, hyaw=24, l=side(sp=-2, sb=6, eb=10), r=side(sp=40, sb=-10, ey=40, eb=128, hp=5, kb=6)),
 }
 
 
@@ -134,6 +134,9 @@ PAL = {
     "cream": C("efe1c4"), "orange": C("e8692a"), "gold": C("f2b33c"),
     "bandage": C("e7dfcc"), "torn": C("26232b"), "belt": C("2a2220"), "eye": C("1a1012"),
     "lip": C("b5655d"), "brow": C("2b1d18"),
+    "lip_him": C("b97a66"), "lip_line": C("5a2a26"), "sclera": C("f3ece4"), "iris_him": C("4a2c1c"),
+    "iris_her": C("8a5326"), "pupil": C("120b0c"), "catch": C("ffffff"), "lid": C("1c1214"),
+    "nostril": C("8c4a3e"),
 }
 
 OUTFITS = {
@@ -156,6 +159,9 @@ _MAT = {}
 def mat(key, **kw):
     k = (key, tuple(sorted(kw.items())))
     if k not in _MAT:
+        if key.startswith("skin"):
+            kw = dict(kw)
+            kw.setdefault("lift", 0.45)
         _MAT[k] = T.toon(key, PAL[key], **kw)
     return _MAT[k]
 
@@ -202,6 +208,7 @@ def build(kind="him", outfit="him_race", pose="stand", name=None, helmet=None, g
     s = B["h"]
     O = OUTFITS[outfit]
     J = skeleton(kind, pose)
+    P = POSES[pose] if isinstance(pose, str) else pose
     if ground:
         J = lift_to_ground(J)
     R = B["r"]
@@ -245,7 +252,17 @@ def build(kind="him", outfit="him_race", pose="stand", name=None, helmet=None, g
                 c = J[f"sho_{sd}"].lerp(J[f"elb_{sd}"], t) if t < 0.6 else J[f"elb_{sd}"].lerp(J[f"wri_{sd}"], 0.25)
                 d = (J[f"elb_{sd}"] - J[f"sho_{sd}"]).normalized() if t < 0.6 else (J[f"wri_{sd}"] - J[f"elb_{sd}"]).normalized()
                 parts.append(_band(f"{name}_stripe_{sd}{t}", c, d, 0.052 * s, 0.022, mat(O["stripe"])))
-        parts.append(_hand(f"{name}_hand_{sd}", J, sd, mat(O["hands"]), glove=O["hands"] == "black_leather", s=s))
+        grip = (P.get("grip") or {}).get(sd, "relaxed")
+        hnd = _hand(f"{name}_hand_{sd}", J, sd, mat(O["hands"]), glove=O["hands"] == "black_leather", s=s,
+                    grip=grip, fem=kind == "her")
+        parts.append(hnd)
+        if grip == "cig":
+            from . import props as Pr
+            cig = Pr.cigarette(lit=True)
+            cig.location = Vector(hnd["cig_anchor"])
+            sgn = 1 if sd == "l" else -1
+            cig.rotation_euler = (J[f"Rfa_{sd}"] @ Rz(90 - sgn * 90) @ Ry(-20)).to_euler()
+            parts.append(cig)
     # legs
     baggy = 1.12 if O["legs"] == "jeans_light" else 1.0
     for sd in "lr":
@@ -285,20 +302,83 @@ def _band(name, c, d, r, w, m):
     return o
 
 
-def _hand(name, J, sd, m, glove=False, s=1.0):
-    w, h, Rfa = J[f"wri_{sd}"], J[f"hand_{sd}"], J[f"Rfa_{sd}"]
-    c = w.lerp(h, 0.55)
-    o = T.prim("sphere", name, m, loc=tuple(c), scale=(0.03 * s, 0.042 * s, 0.06 * s), sub=1)
-    o.rotation_euler = Rfa.to_euler()
+# finger curl per grip, degrees per joint (base, mid, tip); thumb gets (base, tip, opposition)
+GRIPS = {
+    "relaxed": dict(f=[(12, 18, 10), (15, 22, 12), (18, 26, 14), (22, 30, 16)], th=(10, 12, 20)),
+    "fist":    dict(f=[(82, 95, 60)] * 4, th=(40, 50, 60)),
+    "grip":    dict(f=[(58, 62, 40), (60, 66, 44), (62, 68, 46), (64, 70, 48)], th=(30, 35, 55)),
+    "tuck":    dict(f=[(34, 40, 22), (36, 42, 24), (40, 46, 26), (44, 50, 28)], th=(15, 15, 35)),
+    "reach":   dict(f=[(4, 8, 4), (6, 10, 6), (8, 12, 6), (10, 14, 8)], th=(0, 5, 5), spread=1.8),
+    "cig":     dict(f=[(10, 12, 6), (12, 14, 8), (75, 85, 55), (80, 90, 60)], th=(25, 30, 45)),
+    "point":   dict(f=[(0, 4, 2), (80, 90, 60), (82, 92, 60), (84, 94, 60)], th=(35, 40, 55)),
+}
+FINGERS = [  # (y at knuckle, length, radius, spread deg)   index -> pinky
+    (-0.0265, 0.072, 0.0102, -5), (-0.0088, 0.079, 0.0104, -1.5), (0.0088, 0.074, 0.0098, 2), (0.025, 0.058, 0.0088, 6)]
+
+
+def _fdir(sg, curl, spread):
+    """Finger direction in hand space: -Z = along the hand, -sg*X = into the palm."""
+    a, sp = D(curl), D(spread)
+    return Vector((-sg * math.sin(a), math.sin(sp) * math.cos(a), -math.cos(a) * math.cos(sp))).normalized()
+
+
+def _hand(name, J, sd, m, glove=False, s=1.0, grip="relaxed", fem=False):
+    """Palm + four 3-joint fingers + 2-joint thumb, curled by `grip`."""
+    w, Rfa = J[f"wri_{sd}"], J[f"Rfa_{sd}"]
     sg = 1 if sd == "l" else -1
-    th = T.prim("sphere", name + "_thumb", m, loc=tuple(w.lerp(h, 0.45) + Rfa @ Vector((-sg * 0.02, -0.03, 0)) * s),
-                scale=(0.016 * s, 0.016 * s, 0.035 * s), sub=1)
-    th.rotation_euler = (Rfa @ Rx(-25)).to_euler()
-    th.parent = None
+    G = GRIPS.get(grip, GRIPS["relaxed"])
+    ls = s * (0.94 if fem else 1.0)          # length scale
+    rs = s * (0.84 if fem else 1.0) * (1.12 if glove else 1.0)  # thickness scale
+
+    def W(v):  # hand space -> world
+        return w + Rfa @ (Vector(v) * 1.0)
+
+    parts = []
+    palm = T.prim("sphere", name + "_palm", m, loc=tuple(W((sg * 0.002 * ls, -0.001, -0.05 * ls))),
+                  scale=(0.0145 * rs, 0.038 * rs * (1.05 if glove else 1), 0.048 * ls), sub=1)
+    palm.rotation_euler = Rfa.to_euler()
+    parts.append(palm)
+    tips = {}
+    for i, (y, L, r, spr) in enumerate(FINGERS):
+        cb, cm, ct = G["f"][i]
+        spr *= G.get("spread", 1.0)
+        p = Vector((sg * 0.002, y * rs, -0.084 * ls))
+        pts, rad = [p + Vector((0, 0, 0.012 * ls))], [r * rs]
+        segs = (0.46, 0.3, 0.24)
+        curl = 0
+        for k, c in enumerate((cb, cm, ct)):
+            curl += c
+            p = p + _fdir(sg, curl, spr) * (L * ls * segs[k])
+            pts.append(p)
+            rad.append(r * rs * (0.96, 0.9, 0.78)[k])
+        tips[i] = (pts, rad)
+        t = T.tube(f"{name}_f{i}", [W(q) for q in pts], rad, m, res=6)
+        t.data.bevel_resolution = 3
+        parts.append(T.to_mesh(t))
+    # thumb: from the heel of the palm, lying along the front edge; curls across the palm with grip
+    tb, tt, op = G["th"]
+    base = Vector((-sg * 0.007, -0.026 * rs, -0.03 * ls))
+    d_open = Vector((-sg * 0.32, -0.78, -0.54)).normalized()
+    d_shut = Vector((-sg * 0.7, 0.42, -0.58)).normalized()
+    pts, rad = [base], [0.0125 * rs]
+    p, acc = base, op * 0.6
+    for k, (Ls, c) in enumerate(((0.032, tb), (0.027, tt), (0.022, tt * 0.7))):
+        acc += c
+        t = min(1.0, acc / 140)
+        d = d_open.lerp(d_shut, t).normalized()
+        p = p + d * Ls * ls
+        pts.append(p)
+        rad.append(0.0105 * rs * (1.0, 0.92, 0.8)[k])
+    t = T.tube(f"{name}_th", [W(q) for q in pts], rad, m, res=6)
+    t.data.bevel_resolution = 3
+    parts.append(T.to_mesh(t))
     if glove:
-        cuff = _band(name + "_cuff", w + (h - w) * 0.05, (h - w).normalized(), 0.044 * s, 0.03, m)
-        return _join([o, th, cuff], name)
-    return _join([o, th], name)
+        h = w + Rfa @ Vector((0, 0, -0.01))
+        parts.append(_band(name + "_cuff", h, (Rfa @ DOWN).normalized(), 0.044 * s, 0.03, m))
+    o = _fuse(parts, name, voxel=0.0021 * s, smooth=3)
+    o["tips"] = [list(W(tips[1][0][2]))]  # middle finger mid joint (prop anchor)
+    o["cig_anchor"] = list(W((tips[0][0][2] + tips[1][0][2]) * 0.5))
+    return o
 
 
 def _foot(name, J, sd, m, bare=False, s=1.0):
@@ -312,6 +392,30 @@ def _foot(name, J, sd, m, bare=False, s=1.0):
                       scale=(0.054 * s, 0.15 * s, 0.012 * s), bevel=0.01)
         sole.rotation_euler = Rft.to_euler()
         return _join([o, shaft, sole], name)
+    return o
+
+
+def _fuse(objs, name, voxel=0.004, smooth=6):
+    """Join + voxel remesh + smooth: one closed surface with a clean silhouette."""
+    import bpy
+    o = _join(objs, name)
+    bpy.context.view_layer.objects.active = o
+    for ob in bpy.context.view_layer.objects:
+        ob.select_set(ob == o)
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    # never let a bad scale explode the voxel grid
+    span = max(o.dimensions) if max(o.dimensions) > 0 else 1.0
+    voxel = max(voxel, span / 220)
+    rm = o.modifiers.new("remesh", 'REMESH')
+    rm.mode = 'VOXEL'
+    rm.voxel_size = voxel
+    sm = o.modifiers.new("smooth", 'SMOOTH')
+    sm.factor, sm.iterations = 0.8, smooth
+    bpy.context.view_layer.objects.active = o
+    for mo in list(o.modifiers):
+        bpy.ops.object.modifier_apply(modifier=mo.name)
+    for p in o.data.polygons:
+        p.use_smooth = True
     return o
 
 
@@ -366,7 +470,16 @@ def _head(name, kind, J, O, s, helmet, wind):
                 sy *= 1 - 0.05 * t
         if y < -0.2 and abs(z + 0.25) < 0.4:  # cheek / face plane flatten
             sy *= 0.96
+        if y < 0:
+            fr = -y  # 0 back .. 1 front
+            g = lambda cx, cz, rx, rz: math.exp(-(((abs(x) - cx) / rx) ** 2 + ((z - cz) / rz) ** 2))
+            sy *= 1 - 0.07 * g(0.36, 0.06, 0.2, 0.13) * fr        # eye sockets
+            sy *= 1 + 0.03 * g(0.33, 0.27, 0.3, 0.07) * fr        # brow ridge
+            sx *= 1 + (0.03 if fem else 0.05) * g(0.62, -0.18, 0.2, 0.2)  # cheekbones
+            sy *= 1 + 0.04 * g(0.0, -0.86, 0.2, 0.12) * fr        # chin
         v.co = Vector((x * sx, y * sy, z * sz)) * hr
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromPolygons([v.co / hr for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
     o.location = c
     o.rotation_euler = Rh.to_euler()
     sub = o.modifiers.new("sub", 'SUBSURF')
@@ -378,32 +491,16 @@ def _head(name, kind, J, O, s, helmet, wind):
 
     # ears
     for sg in (1, -1):
-        e = T.prim("sphere", f"{name}_ear{sg}", skin, loc=at((sg * 0.76, 0.08, -0.08)), scale=(0.014 * s, 0.03 * s, 0.045 * s), sub=1)
+        e = T.prim("sphere", f"{name}_ear{sg}", skin, loc=at((sg * 0.82, 0.08, -0.06)), scale=(0.02 * s, 0.032 * s, 0.05 * s), sub=1)
         e.rotation_euler = (Rh @ Rz(sg * 15)).to_euler()
         parts.append(e)
     face_visible = not (helmet == "full" or O.get("bandage"))
     if face_visible:
-        # nose
-        n = T.prim("cone", f"{name}_nose", skin, loc=at((0, -0.93, -0.1)), scale=(0.022 * s, 0.03 * s, 0.05 * s), vertices=8, sub=1)
-        n.rotation_euler = (Rh @ Rx(-160)).to_euler()
-        parts.append(n)
-        eyem = mat("eye", rim=0.0)
-        for sg in (1, -1):
-            ey = T.prim("sphere", f"{name}_eye{sg}", eyem, loc=at((sg * 0.36, -0.86, 0.08)),
-                        scale=(0.019 * s, 0.008 * s, (0.012 if fem else 0.0095) * s), sub=1)
-            ey.rotation_euler = (Rh @ Rz(sg * 18) @ Ry(sg * (-8 if fem else 4))).to_euler()
-            ey["no_outline"] = True
-            parts.append(ey)
-            br = T.prim("cube", f"{name}_brow{sg}", mat("brow", rim=0.0), loc=at((sg * 0.36, -0.88, 0.3)),
-                        scale=(0.024 * s, 0.005 * s, 0.0045 * s), sub=1)
-            br.rotation_euler = (Rh @ Rz(sg * 16) @ Ry(sg * (6 if fem else -6))).to_euler()
-            br["no_outline"] = True
-            parts.append(br)
-        mo = T.prim("cube", f"{name}_mouth", mat("lip", rim=0.0), loc=at((0, -0.86, -0.42)),
-                    scale=(0.026 * s, 0.005 * s, 0.004 * s), sub=1)
-        mo.rotation_euler = Rh.to_euler()
-        mo["no_outline"] = True
-        parts.append(mo)
+        parts += _face(name, kind, at, Rh, s, skin, bvh)
+    # skull + ears + nose -> one remeshed surface, so the ink line wraps the whole profile
+    fuse = [p for p in parts if p.get("fuse") or p.name.startswith((f"{name}_head", f"{name}_ear"))]
+    rest = [p for p in parts if p not in fuse]
+    parts = [_fuse(fuse, f"{name}_head", voxel=0.0042 * s)] + rest
     # hair
     if O.get("hair") and helmet != "full":
         parts += _hair(name, kind, c, Rh, hr, mat(O["hair"]), wind, helmet)
@@ -412,6 +509,98 @@ def _head(name, kind, J, O, s, helmet, wind):
     if helmet:
         parts += helmet_parts(name, kind, c, Rh, hr, helmet)
     return parts
+
+
+def _face(name, kind, at, Rh, s, skin, bvh=None):
+    """Stylised face: almond eyes (white, iris, pupil, catchlight), heavy upper lid line,
+    tapered brows, a nose built from bridge + tip, lip line + lower lip. All in head units."""
+    fem = kind == "her"
+    out = []
+
+    def surf(x, z, off=0.0):  # point on the front of the head surface (head units), ray-cast on the sculpt
+        if bvh is not None:
+            hit = bvh.ray_cast(Vector((x, -3.0, z)), Vector((0, 1, 0)))
+            if hit[0] is not None:
+                return Vector((x, hit[0].y - off, z))
+        sx, sz = (0.80 if fem else 0.84), 1.08
+        q = 1 - (x / sx) ** 2 - (z / sz) ** 2
+        return Vector((x, -0.95 * math.sqrt(max(q, 0.02)) - off, z))
+
+    def flat(o):
+        o["no_outline"] = True
+        out.append(o)
+        return o
+
+    def tub(nm, pts, rad, m):
+        t = T.tube(f"{name}_{nm}", [at(p) for p in pts], [r * HR for r in rad], m, res=8)
+        t.data.bevel_resolution = 2
+        return flat(T.to_mesh(t))
+
+    HR = BODY[kind]["head"] * s
+    ew, eh = (0.165, 0.105) if fem else (0.16, 0.08)     # eye half width / height
+    ex, ez = 0.35, 0.05
+    for sg in (1, -1):
+        c = surf(sg * ex, ez, -0.035)                    # eye centre, sunk into the socket
+        E = Rh @ Rz(sg * 20)
+        def ep(dx, dz, dy=0.0):
+            return c + (Rz(sg * 20) @ Vector((sg * dx, dy, dz)))
+        o = T.prim("sphere", f"{name}_scl{sg}", mat("sclera", rim=0.0), loc=at(c), scale=(ew * HR, 0.045 * HR, eh * HR), sub=1)
+        o.rotation_euler = (E @ Ry(sg * (-6 if fem else 3))).to_euler()
+        flat(o)
+        irc = ep(-0.012, -0.004, -0.03)
+        ir = T.prim("sphere", f"{name}_iris{sg}", mat("iris_her" if fem else "iris_him", rim=0.0), loc=at(irc),
+                    scale=(0.072 * HR, 0.03 * HR, (0.088 if fem else 0.074) * HR), sub=1)
+        ir.rotation_euler = E.to_euler()
+        flat(ir)
+        pu = T.prim("sphere", f"{name}_pup{sg}", mat("pupil", rim=0.0), loc=at(ep(-0.012, -0.004, -0.045)),
+                    scale=(0.036 * HR, 0.02 * HR, 0.042 * HR), sub=1)
+        pu.rotation_euler = E.to_euler()
+        flat(pu)
+        ca = T.prim("sphere", f"{name}_cat{sg}", mat("catch", rim=0.0, emit=1.0), loc=at(ep(0.018, 0.03, -0.062)),
+                    scale=(0.018 * HR, 0.01 * HR, 0.018 * HR), sub=1)
+        flat(ca)
+        # upper lid: thick, dark, follows the top of the almond; women get a lifted outer flick
+        lid = [ep(-ew * 0.95, -0.005, -0.012), ep(-ew * 0.45, eh * 0.85, -0.03), ep(ew * 0.2, eh * 1.0, -0.03),
+               ep(ew * 0.95, eh * 0.35, -0.01)]
+        lr = [0.009, 0.02, 0.024, 0.016]
+        if fem:
+            lid.append(ep(ew * 1.28, eh * 0.75, 0.0))
+            lr.append(0.004)
+        tub(f"lid{sg}", lid, lr, mat("lid", rim=0.0))
+        # lower lid: short soft line on the outer half
+        tub(f"llid{sg}", [ep(-ew * 0.1, -eh * 0.92, -0.02), ep(ew * 0.55, -eh * 0.7, -0.015), ep(ew * 0.9, -eh * 0.2, -0.008)],
+            [0.004, 0.007, 0.004], mat("nostril", rim=0.0))
+        # brow
+        if fem:
+            bp, br = [(0.12, 0.2), (0.3, 0.3), (0.5, 0.25)], [0.018, 0.017, 0.006]
+        else:
+            bp, br = [(0.11, 0.19), (0.3, 0.25), (0.52, 0.21)], [0.03, 0.03, 0.014]
+        tub(f"brow{sg}", [surf(sg * x, z, 0.012) for x, z in bp], br, mat("brow", rim=0.0))
+    # nose: bridge wedge + rounded tip + nostril shadow line (no outline: shaped by light)
+    br = T.tube(f"{name}_nbr", [at(surf(0, 0.06, -0.03)), at(surf(0, -0.07, 0.0)), at(surf(0, -0.19, 0.035))],
+                [0.04 * HR, 0.05 * HR, 0.062 * HR], skin, res=8)
+    flat(T.to_mesh(br))["fuse"] = True
+    tip = T.prim("sphere", f"{name}_ntip", skin, loc=at(surf(0, -0.22, 0.03)),
+                 scale=((0.07 if fem else 0.085) * HR, 0.065 * HR, 0.06 * HR), sub=1)
+    tip.rotation_euler = Rh.to_euler()
+    flat(tip)["fuse"] = True
+    tub("nos", [surf(-0.1, -0.28, 0.004), surf(-0.03, -0.3, 0.03), surf(0.03, -0.3, 0.03), surf(0.1, -0.28, 0.004)],
+        [0.006, 0.011, 0.011, 0.006], mat("nostril", rim=0.0))
+    # mouth: dark parting line with a slight cupid curve, then lower lip
+    mw = 0.17 if fem else 0.19
+    tub("mline", [surf(-mw, -0.46, -0.004), surf(-mw * 0.35, -0.44, 0.003), surf(0, -0.45, 0.005),
+                  surf(mw * 0.35, -0.44, 0.003), surf(mw, -0.46, -0.004)],
+        [0.006, 0.011, 0.012, 0.011, 0.006], mat("lip_line", rim=0.0))
+    ll = T.prim("sphere", f"{name}_llip", mat("lip" if fem else "lip_him", rim=0.0, lift=0.5),
+                loc=at(surf(0, -0.52, -0.022)), scale=(mw * 0.62 * HR, 0.04 * HR, (0.05 if fem else 0.035) * HR), sub=1)
+    ll.rotation_euler = Rh.to_euler()
+    flat(ll)
+    if fem:
+        ul = T.prim("sphere", f"{name}_ulip", mat("lip", rim=0.0, lift=0.5), loc=at(surf(0, -0.415, -0.017)),
+                    scale=(mw * 0.7 * HR, 0.03 * HR, 0.028 * HR), sub=1)
+        ul.rotation_euler = Rh.to_euler()
+        flat(ul)
+    return out
 
 
 def _hair(name, kind, c, Rh, hr, m, wind, helmet):
