@@ -72,9 +72,9 @@ def main():
     T.lights("neon_night")
     bike, mo = Bk.superbike("superbike", sticker_level=None)
     bike.rotation_euler = (0, 0, D(90))  # nose to screen-right
-    bike_parts = set(o.name for o in bpy.context.scene.objects)
     T.outline_all(0.005)
     cam = T.camera((0.0, 0, 0.82), yaw=0, pitch=2, dist=40, lens=50, ortho=3.1)
+    keep = set(o.name for o in bpy.context.scene.objects)  # bike, lights, camera: everything but the rider
     sc = bpy.context.scene
     axles = {}
     for k in range(first, last + 1):
@@ -85,7 +85,7 @@ def main():
         root, _ = Ch.build("him", "him_race", P, name=f"rider{k}", ground=False, helmet="full", wind=a["wind"])
         root.location = mo["seat"] + Vector((0, 0, 0.06)) - J["pelvis"]
         root.parent = bike
-        new = [o for o in sc.objects if o.name not in bike_parts]
+        new = [o for o in sc.objects if o.name not in keep]
         for o in new:
             if o.type == 'MESH' and "outline" not in o.modifiers:
                 T.outline(o, 0.005 * o.get("ow", 1.0))
