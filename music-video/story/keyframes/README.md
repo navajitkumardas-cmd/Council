@@ -11,3 +11,15 @@ Style test: retro 90s Japanese cel anime × ukiyo-e print design (prompts: `../N
 | `A5_moth_man.webp` | **Approved with fixes** | The silhouette works. Fixes: (1) the wings read as a pretty butterfly; make them **heavier, darker, dustier moth wings** (thicker body, furrier edges, less colour). (2) The eye glints are too big, like goggles; make them **two tiny gold points**. (3) Show the **burnt tiger on the jacket back** in the side view. |
 
 All five carry a small generator mark (✦) in the bottom-right corner. Crop or paint it out before any of these goes into the film or a poster.
+
+## Round 7 — bikes and rider
+
+| File | Verdict | Notes |
+|---|---|---|
+| `B1_superbike_blueprint.webp` | **Approved as the 3D baseline** | Clean 4-view sheet with the dimensions we asked for. Label says "single-sided swingarm" but the drawing shows a normal twin-sided one with a chain: **model what is drawn** (twin-sided). |
+| `B1d_superbike_detail.webp` | **Approved** | Red/white/black race-replica livery, tiger stripes on the tail, blank square on the tank for the sticker. Fix in 3D: the dash shows tiny fake text; make it shapes only. |
+| `B2_naked_blueprint.webp` | **Approved with a design caution** | Very close to one real Italian naked bike (tank shape + trellis + headlamp together are that maker's signature look). In 3D, change at least the **tank cut-lines, the tail and the exhausts** so it is clearly our own design. |
+| `B2d_naked_detail.webp` | **Approved** | The gold trellis frame is perfect: the only gold on any bike. |
+| `B3_cruiser_blueprint.webp` | **Approved** | Classic cruiser with spoked wheels and a mounted sport tank, dimensions as asked. |
+| `B3d_cruiser_detail.webp` | **Approved with one fix** | The tank here is a rounded cruiser tank; it must be **B1's angular sport tank** (same tank, new bike). The scratch and the sticker read well; the sticker should be **edge only** by the end (S64, S68). |
+| `R1_rider_side.webp` | **Good for the test; redo for the film** | The rider, jacket and tiger work. But the bike is a **modern** sport bike, not B1's 90s race replica. The tiger is drawn **gold**; it must be red/orange/cream (gold is only hers). Redo R1 with B1d attached and "tiger in red, orange and cream thread". |

@@ -255,3 +255,13 @@ The user offered to make look-dev images with Nano Banana (free) and asked for *
 4. **Rider cel R1** written for the S06 test (2D rider, side view, plain white background).
 
 **Status:** both build sessions are paused (user, round 6). The S06 test rig gets built when the R1 image arrives, so no work is wasted on a placeholder.
+
+### Round 7 — S06 test result
+`tests/s06/s06_test.mp4` (3 s) and `s06_still.jpg`: the 2D rider cel (R1) cut out and composited into a moving side-view world with parallax layers (city with EQ caps on the beat, sea reflections, palms, sodium lamps, road), spin-blurred wheels, tail-light and headlight glow, speed lines, a foreground post whipping past, the film finish and the 2.39 letterbox. Script: `tests/s06/make_s06.py`.
+
+**Verdict:** the hybrid works. A drawn rider reads well in a moving world, and the film finish ties the two together. Weak points, all expected:
+- The world here is a quick placeholder (flat window grids). The real world comes from the 3D environment build matched to concept frame E1.
+- The rider cel is held still apart from a small vibration; anime would add 2–3 drawings for wind in the jacket.
+- R1's bike is not B1 (see keyframes/README).
+
+**Recommendation:** go with **2D characters + 3D world and bikes**. Stop the 3D human build (hero.py) and switch the character session to cutting and rigging 2D cels.
