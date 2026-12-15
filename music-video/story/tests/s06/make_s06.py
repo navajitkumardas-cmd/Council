@@ -31,6 +31,7 @@ HORIZON, WALL, ROAD = 540, 700, 742
 STRIP = W * 2
 WHEELS = [(315, 582, 144), (1030, 592, 144)]  # R1: (cx, cy, r) rear, front (measured on a grid)
 TAIL, HEAD = (185, 382), (1062, 318)  # R1 tail-light and headlamp
+HEM = [(410, 285, 70, 9), (330, 300, 55, 7)]  # R1 jacket hem lifting behind the waist: (x, y, radius, amplitude px)
 
 
 def hx(s, a=255):
@@ -78,6 +79,49 @@ def spin_blur(cel, cx, cy, r, steps=15, spread=22):
     out = cel.copy()
     out.paste(blurred, box[:2], mask)
     return out
+
+
+def flutter(cel, t, centers, nx=24, ny=12):
+    """Mesh-warp the cel: cloth near each centre ripples in the wind (centres: x, y, radius, amplitude)."""
+    w, h = cel.size
+
+    def disp(x, y):
+        dx = dy = 0.0
+        for (cx, cy, r, amp) in centers:
+            k = math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r))
+            ph = t * 19 + (cx - x) * 0.05  # waves travel backwards along the hem
+            dx += k * amp * 0.6 * math.cos(ph)
+            dy += k * amp * math.sin(ph)
+        return dx, dy
+
+    mesh = []
+    for j in range(ny):
+        for i in range(nx):
+            x0, x1 = w * i / nx, w * (i + 1) / nx
+            y0, y1 = h * j / ny, h * (j + 1) / ny
+            quad = []
+            for (x, y) in [(x0, y0), (x0, y1), (x1, y1), (x1, y0)]:
+                dx, dy = disp(x, y)
+                quad += [x - dx, y - dy]
+            mesh.append(((int(x0), int(y0), int(x1), int(y1)), quad))
+    return cel.transform(cel.size, Image.MESH, mesh, resample=Image.BICUBIC)
+
+
+def light_sweep(pose, rx0, lamp_off):
+    """Warm street-lamp light washes across the rider as each lamp passes overhead; dark in between."""
+    a = np.asarray(pose).astype(np.float32)
+    w, h = pose.size
+    xs = rx0 + np.arange(w)
+    inten = np.zeros(w, np.float32)
+    for x in range(400, STRIP, 520):
+        lx = (x - lamp_off) % STRIP
+        for xx in (lx, lx - STRIP):
+            inten = np.maximum(inten, np.exp(-((xs - (xx + 60)) / 260.0) ** 2))
+    vert = np.clip(1.15 - np.linspace(0, 1, h), 0.3, 1.0)  # light comes from above
+    lit = inten[None, :] * vert[:, None]
+    shade = 0.72 + 0.28 * lit  # between lamps the rider sinks into shadow
+    a[..., :3] = a[..., :3] * shade[..., None] + lit[..., None] * np.array([115, 52, 16], np.float32)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
 
 
 # ------------------------------------------------------------------ world layers (tileable strips)
@@ -158,6 +202,7 @@ def main():
     cel = cel.resize((int(cel.size[0] * scale), 560), Image.LANCZOS)
     rx0 = int(W * 0.47 - cel.size[0] / 2)
     ry0 = (H - BAR_TOP - 22) - cel.size[1]
+    hem = [((h_[0] - ox) * scale, (h_[1] - oy) * scale, h_[2] * scale, h_[3]) for h_ in HEM]
     tail = (rx0 + int((TAIL[0] - ox) * scale), ry0 + int((TAIL[1] - oy) * scale))
     head = (rx0 + int((HEAD[0] - ox) * scale), ry0 + int((HEAD[1] - oy) * scale))
 
@@ -206,12 +251,19 @@ def main():
         # palms + lamps
         frame = Image.alpha_composite(frame, wrap(palms, f * 40))
         glow = lamp_glows((f * 40) % STRIP)
-        # rider: ground shadow, cel, vibration
+        # rider: ground shadow, then the cel animated "on twos" (new drawing every 2 frames, like hand-drawn anime)
         sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(sh).ellipse([rx0 + 40, H - BAR_TOP - 40, rx0 + cel.size[0] - 30, H - BAR_TOP - 8], fill=(0, 0, 0, 150))
         frame = Image.alpha_composite(frame, sh.filter(ImageFilter.GaussianBlur(8)))
-        jy = int(round(1.5 * math.sin(f * 1.9) + random.Random(f).uniform(-1, 1)))
-        frame.alpha_composite(cel, (rx0, ry0 + jy))
+        fk = f // 2
+        tk = fk * 2 / FPS
+        bump = 1.6 * math.exp(-((tk % 1.3) * 9))  # road seam every 1.3 s
+        pitch = 0.5 * math.sin(tk * 5.1) + 0.35 * math.sin(tk * 11.3) - 0.6 * bump
+        jy = int(round(2.5 * math.sin(tk * 7.7) + 4 * bump + random.Random(fk).uniform(-1, 1)))
+        pose = flutter(cel, tk, hem)
+        pose = pose.rotate(pitch, resample=Image.BICUBIC, center=(pose.size[0] * 0.5, pose.size[1] * 0.95))
+        pose = light_sweep(pose, rx0, (f * 40) % STRIP)
+        frame.alpha_composite(pose, (rx0, ry0 + jy))
         # light: tail-light ember, headlight beam, lamp glows
         gd = ImageDraw.Draw(glow)
         gd.ellipse([tail[0] - 26, tail[1] - 18 + jy, tail[0] + 26, tail[1] + 18 + jy], fill=(255, 110, 30))
@@ -231,6 +283,14 @@ def main():
         px = W + 300 - ((f * 160 + 900) % (W + 900))
         ImageDraw.Draw(fp).rectangle([px, 0, px + 70, H], fill=(4, 3, 8, 245))
         frame = Image.alpha_composite(frame, fp.filter(ImageFilter.BoxBlur(14)))
+        # camera: slow push-in, handheld drift, a small kick on every beat
+        z = 1.0 + 0.07 * f / max(1, nframes - 1) + 0.008 * pulse
+        sx_ = 5 * math.sin(t * 2.3) + 3 * math.sin(t * 5.9 + 1)
+        sy_ = 4 * math.sin(t * 3.1 + 2) + 2 * math.sin(t * 7.3)
+        rot = 0.35 * math.sin(t * 1.7)
+        cx_, cy_ = W * 0.5, H * 0.58
+        frame = frame.rotate(rot, resample=Image.BICUBIC, center=(cx_, cy_))
+        frame = frame.transform((W, H), Image.AFFINE, (1 / z, 0, cx_ - cx_ / z + sx_, 0, 1 / z, cy_ - cy_ / z + sy_), resample=Image.BICUBIC)
         # film finish + letterbox
         out = L.film(frame, grain=0.06, halation=0.45, vignette=0.3, seed=f)
         od = ImageDraw.Draw(out)

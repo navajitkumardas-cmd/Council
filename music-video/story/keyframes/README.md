@@ -23,3 +23,17 @@ All five carry a small generator mark (✦) in the bottom-right corner. Crop or 
 | `B3_cruiser_blueprint.webp` | **Approved** | Classic cruiser with spoked wheels and a mounted sport tank, dimensions as asked. |
 | `B3d_cruiser_detail.webp` | **Approved with one fix** | The tank here is a rounded cruiser tank; it must be **B1's angular sport tank** (same tank, new bike). The scratch and the sticker read well; the sticker should be **edge only** by the end (S64, S68). |
 | `R1_rider_side.webp` | **Good for the test; redo for the film** | The rider, jacket and tiger work. But the bike is a **modern** sport bike, not B1's 90s race replica. The tiger is drawn **gold**; it must be red/orange/cream (gold is only hers). Redo R1 with B1d attached and "tiger in red, orange and cream thread". |
+
+## Round 8 — key frames
+
+| File | Verdict | Notes |
+|---|---|---|
+| `K02_arm_out.webp` | **Approved, great energy** | Fish-eye, arm out, waves, speed. Fixes: the tiger on his chest is **gold** again (must be red/orange/cream); the skyline and suspension bridge read as a **Japanese harbour city**, not Miami (see question in the log). |
+| `K21_eyes.webp` | **Approved** | Exactly the face rule: eyes only, warm stripe, red reflection. |
+| `K18_sticker.webp` | **Approved; adopt this sticker** | Half-sun over waves is a better sticker than ours (beach + ukiyo-e). Her sleeve patch matches it. Fix: remove the **scratch** on the tank; the scratch comes from the crash. |
+| `K55_unwrapping.webp` | **Approved, strongest emotional frame** | Tired, real face, ember bars on the mirror, bare bulb. |
+| `K69_freeway_sunrise.webp` | **Approved with fixes** | Gold half-sun at the vanishing point, calm, alone. Fixes: the moth reads as a **white butterfly** (make it a small dusty brown moth); his jacket should be the **worn tan** jacket with the **faded** tiger, not black with a gold tiger. |
+| `K70_cruiser_dawn.webp` | **Approved as mood, redo for the shot** | Calm face, open helmet, red tank with the sticker edge: the ending feeling is right. For S70: front fish-eye stick-cam, worn tan jacket (here black with gold dragons), sticker only a **half** curve (here a full ring). |
+| `K42_last_hug.webp` | **Mood approved, needs a redo** | Blue hour, petals, visor down: beautiful. Fixes: (1) her outfit must be the **cream/orange race jacket** (here a navy cardigan); (2) **his arms are still rising**, not holding her; (3) the bikes behind must be **his red superbike and her black naked bike** (here a generic classic bike); (4) tiger not gold, no dragon on the sleeve. |
+
+**Recurring fix for all prompts:** the model keeps drawing the tiger in gold. Add: "the tiger is embroidered in red, orange and cream thread, NOT gold".

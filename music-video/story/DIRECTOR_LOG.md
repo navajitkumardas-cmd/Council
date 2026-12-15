@@ -265,3 +265,21 @@ The user offered to make look-dev images with Nano Banana (free) and asked for *
 - R1's bike is not B1 (see keyframes/README).
 
 **Recommendation:** go with **2D characters + 3D world and bikes**. Stop the 3D human build (hero.py) and switch the character session to cutting and rigging 2D cels.
+
+---
+
+## Round 8 — Key frames in; "it feels like a still image sliding" (Director)
+Seven key frames saved with notes in `keyframes/README.md`: K21, K55 and K69 are approved; K18's half-sun-over-waves sticker should become the official sticker; K02, K42 and K70 need fixes. **Recurring:** the tiger keeps coming out gold, so every prompt now needs "red, orange and cream thread, NOT gold".
+
+**User note on the S06 test:** it looked like a static image moving across the screen. Correct: the character didn't move. **S06 v2** adds what makes anime feel alive, all free:
+1. **Light sweeps:** each passing street lamp washes warm sodium light over the rider, then he sinks back into shadow.
+2. **Body motion:** suspension pitch, bob and a bump on road seams; the jacket hem flutters (mesh warp).
+3. **"On twos":** the character updates 12 times a second over a 24 fps world, like hand-drawn anime.
+4. **Living camera:** a slow push-in, handheld drift and a small zoom kick on every beat.
+
+**Honest limit:** code can move a drawing, but it cannot redraw it. The rider never changes pose: no head turn, no shift of weight, no hand on the throttle. For real acting there are two routes:
+- **(a) More drawings:** 3–6 key poses per shot from Nano Banana with the design sheet attached; I in-between and composite them. Free, slower, some consistency risk.
+- **(b) Image-to-video AI:** it turns a key frame (like K02) into a few seconds of real motion. This is a **paid** tool, so a price quote and your OK come first.
+Likely best: (a) for most shots, (b) only for 4–6 hero shots.
+
+**Question:** the new frames (K02, K42) show a **Japanese harbour city** (suspension bridge, hills), not Miami. With the anime × ukiyo-e style it looks right. Do we move the setting to a fictional Japanese coastal city?
