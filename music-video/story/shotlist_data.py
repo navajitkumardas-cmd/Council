@@ -133,10 +133,9 @@ ASSETS = {
     "helmet_full_him": ("Prop", "ENV", "exists", ""),
     "helmet_gold_her": ("Prop", "ENV", "exists", ""),
     "helmet_open_him": ("Prop", "ENV", "exists", ""),
-    "tank_sticker_0": ("Prop", "ENV", "exists", "Sticker stage 0 (new)."),
-    "tank_sticker_1": ("Prop", "ENV", "exists", "Stage 1 (scuffed)."),
-    "tank_sticker_2": ("Prop", "ENV", "exists", "Stage 2 (cracked)."),
-    "tank_sticker_3": ("Prop", "ENV", "exists", "Stage 3 (edge only)."),
+    "tank_sticker_0": ("Prop", "ENV", "exists", "State 1 — PRISTINE: bright, perfect, from S18 until the crash."),
+        "tank_sticker_2": ("Prop", "ENV", "exists", "State 2 — BURNED BUT SAVED: scorched and blistered by the crash fire, edges blackened, the sun still readable."),
+    "tank_sticker_3": ("Prop", "ENV", "exists", "State 3 — HALF GONE: months later, the burnt half has flaked away, the top half of the sun remains, faded but there."),
     "sticker_loose": ("Prop", "ENV", "needed", "The sticker off the tank: backing paper peeling, in her fingers."),
     "cigarette": ("Prop", "ENV", "exists", ""),
     "cig_pack_ashtray": ("Prop", "ENV", "needed", "Unbranded crushed pack + full ashtray + bin."),
@@ -336,9 +335,9 @@ shot("S32", "A5", 1, "ECU · his visor",
      "visor_insert", ["HIM:him_race|ride_sport"], props=["helmet_full_him"], fx=["fx:glitch_clip"],
      note="Flash test.", sb="bg('black'); visor(.5,.52,.42,'noise'); glitch(6)")
 shot("S33", "A5", .5, "CU · handheld",
-     "Full throttle. Tacho needle into the red. The sticker is already scuffed.",
-     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike_sticker"], ["gauge_cluster", "tank_sticker_1"],
-     note="Sticker stage 1.", sb="bg('red'); gauge(.4,.5); tank(.72,.7,.7,1)")
+     "Full throttle. Tacho needle into the red. The sticker, still pristine, flashes past under his chest.",
+     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike_sticker"], ["gauge_cluster", "tank_sticker_0"],
+     note="Sticker still pristine: nothing changes it until the crash.", sb="bg('red'); gauge(.4,.5); tank(.72,.7,.7,1)")
 
 # ===== A6 SHE PULLS AWAY (5 bars) =====
 shot("S34", "A6", 1, "MS two-shot · tracking",
@@ -445,9 +444,9 @@ shot("S57", "A10", 1, "WS · locked off · FULL FRAME",
      "city_day_walk", ["HIM:him_home|walk"], fx=["fx:shadow_wings"], v="V12",
      sb="bg('day'); shadowwings(.5,.6); fig(.3,.85,.55,'walk')")
 shot("S58", "A10", 1, "MWS · static",
-     "He passes his garage. The door is half up, the sheet has slipped: a corner of the red tank and the cracked sticker. He stops. Then goes in.",
+     "He passes his garage. The door is half up, the sheet has slipped: a corner of the red tank and the scorched sticker. He stops. Then goes in.",
      "garage_exterior_day", ["HIM:him_home|stop_look"], ["bike:wreck_sheeted"], ["garage_door", "tank_sticker_2"],
-     note="The turn. Sticker stage 2.", sb="bg('day'); door(.55,half=1); sheet(.6,.85,peek=1); fig(.2,.85,.6,'stand')")
+     note="The turn. Sticker state 2: burned but saved.", sb="bg('day'); door(.55,half=1); sheet(.6,.85,peek=1); fig(.2,.85,.6,'stand')")
 shot("S59", "A10", 1, "INSERT · ECU · static",
      "Mirror: he wipes it clean. He can look back now without staring.",
      "garage", ["HIM:him_home|kneel_work"], ["bike:cruiser_partial"], ["mirror_part", "bike_parts"], ["fx:ember_bars"],
@@ -471,9 +470,9 @@ shot("S63", "A11", 1.5, "WS · low · static",
      "garage_dawn", ["HIM:him_worn|pull_sheet"], ["bike:cruiser"], ["dust_sheet"],
      sb="bg('garage'); dawnlight(); bike('cruiser',.5,.82,1.0); sheetfly()")
 shot("S64", "A11", 1, "ECU · tank",
-     "RHYME D. Old red paint, the crash scratch, the sticker almost gone: only the curved edge. He touches it. He leaves it.",
+     "RHYME D. Old red paint, the crash scratch, the sticker half gone: the burnt half has flaked away, the top half of the sun is still there, faded. He touches it. He leaves it.",
      "garage_dawn", ["HIM:him_worn|touch_tank"], ["bike:cruiser"], ["tank_sticker_3"],
-     note="Sticker stage 3. He does NOT peel it off.", sb="bg('garage'); tank(.5,.6,1.3,3); hand(.66,.5); tag('RHYME D')")
+     note="Sticker state 3: half gone, still part of him. He does NOT peel it off.", sb="bg('garage'); tank(.5,.6,1.3,3); hand(.66,.5); tag('RHYME D')")
 shot("S65", "A11", .5, "CU · exhaust · static",
      "RHYME C (close). Engine on. The idle is deep and calm, like breathing; it becomes the beat.",
      "garage_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["exhaust_quiet", "helmet_open_him"], ["fx:ember_bars"],
@@ -487,7 +486,7 @@ shot("S67", "A11", 1, "MWS · side profile · same framing as S06",
      "freeway_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["helmet_open_him"],
      sb="bg('dawn'); hz(.8); bike('cruiser',.5,.8,1.2); dot(.3,.72,EMBER); tag('RHYME A')")
 shot("S68", "A11", 1, "ECU · tank · FULL FRAME",
-     "V13 LET IT FLY. A small moth lands on the worn sticker edge. The curve fills the frame…",
+     "V13 LET IT FLY. A small moth lands on the half-gone sticker. The surviving curve of the sun fills the frame…",
      "freeway_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["tank_sticker_3", "moth_small"], ["fx:sun_matchcut"], v="V13",
      note="Match-cut: the sticker curve sits exactly where the sun will rise in S69.", sb="bg('dawn'); tank(.5,.75,2.2,3); moth(.5,.5)")
 shot("S69", "A11", 1, "EWS · straight down the freeway · static",

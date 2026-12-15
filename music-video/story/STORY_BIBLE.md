@@ -35,7 +35,7 @@ It is not a happy ending. She does not come back. He keeps her sticker and his b
 
   Beyond that, the bike is It is his freedom at the start, his weapon in the middle and wreckage at the low point. At the end it is freedom again, but a different kind.
 - **THE STICKER:** a small gold sun, half-set like a horizon (the "last light"). She sticks it on his fuel tank on a night stop. Without a word, this is her one *small sign*.
-  - It wears away a little in every act. At the end it is almost gone: only the curved edge is left. **He does not peel it off.**
+  - **Three states only (user, round 9):** **pristine** from the night she gives it until the crash → **burned but saved** in the crash (scorched, blistered, still readable) → **half gone** at the end (the burnt half has flaked away; the top half of the sun remains, faded). It is never destroyed: it has faded, but it stays part of him. **He does not peel it off.**
 
 ## Setting
 A **fictional high-rise beach city with a Miami-like feel**. It has a glass skyline right on the sand, palm-lined ocean roads, pastel art-deco blocks, long causeways over turquoise water, and freeways that run out of the city toward the horizon. Nights are neon pink, cyan and purple. Dawns are soft peach over the sea.
@@ -112,7 +112,7 @@ Why it works:
 
 ## Laws
 1. **Visualiser = his inner state** (see the table above).
-2. **Gold is only hers.** After she leaves, gold appears only in the sticker, which wears down each act: whole, then scuffed, then cracked, then the edge only. **The one exception is the final sunrise**, which is shaped exactly like the sticker's half-sun. What she gave him becomes the world's light, not a person to chase.
+2. **Gold is only hers.** After she leaves, gold appears only in the sticker, which stays pristine until the crash, is burned but saved in it, and is half gone at the end. **The one exception is the final sunrise**, which is shaped exactly like the sticker's half-sun. What she gave him becomes the world's light, not a person to chase.
 3. **Ember is only his.** It is never on her and never in the counterfeit red.
 4. **Speaking with the throttle.** He never says a clear sentence until the end, where he says nothing: he just *listens*.
 5. **No villain.** She leaves because she needs commitment, not out of cruelty. He crashes because of his own noise, not because of her.
@@ -123,7 +123,7 @@ Why it works:
    - A. The opening ride and the final ride use the same framing: a sport bike hunched forward and noisy, then a cruiser sitting upright and clean.
    - B. The causeway glimpse (her gold streak in his mirror) and the freeway sunrise (the sticker's curve as the sun's first edge, which he doesn't chase).
    - C. The engine roar drowns his words; at the end the engine idle is calm, like breathing.
-   - D. The sticker: new, then almost gone, on the same tank on a new bike.
+   - D. The sticker: pristine, then half gone, on the same tank on the rebuilt bike.
    - E. His visor reflection: it shows cacophony in the middle and a clear dawn at the end.
    - F. The hug: the only silence in the middle of the film, which rhymes with the silence of the slow rise. She taught him what quiet feels like.
 10. **Readability:** he is always the darkest, simplest shape in frame, and gold is always the brightest point. The film breathes at the glimpse, beat 4, the hug and the rise.

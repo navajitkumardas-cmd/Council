@@ -9,7 +9,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | Owner | exists | needed (variant) | needed |
 |---|---|---|---|
 | CHAR | 12 | 4 | 33 |
-| ENV | 33 | 10 | 23 |
+| ENV | 32 | 10 | 23 |
 | COMP | 1 | 0 | 20 |
 
 ## Build priority
@@ -137,10 +137,9 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `palm` | Prop | exists | S02, S13 |  |
 | `petrol_pump` | Prop | exists | S15, S24 |  |
 | `phone` | Prop | exists | S23 | Face-down. Needs a gold under-glow when it buzzes. |
-| `tank_sticker_0` | Prop | exists | S18, S19 | Sticker stage 0 (new). |
-| `tank_sticker_1` | Prop | exists | S33 | Stage 1 (scuffed). |
-| `tank_sticker_2` | Prop | exists | S58, S61 | Stage 2 (cracked). |
-| `tank_sticker_3` | Prop | exists | S64, S68 | Stage 3 (edge only). |
+| `tank_sticker_0` | Prop | exists | S18, S19, S33 | State 1 — PRISTINE: bright, perfect, from S18 until the crash. |
+| `tank_sticker_2` | Prop | exists | S58, S61 | State 2 — BURNED BUT SAVED: scorched and blistered by the crash fire, edges blackened, the sun still readable. |
+| `tank_sticker_3` | Prop | exists | S64, S68 | State 3 — HALF GONE: months later, the burnt half has flaked away, the top half of the sun remains, faded but there. |
 | `wrench` | Prop | exists | S60, S62 |  |
 
 ## Master list · FX and visualiser — COMP
@@ -205,7 +204,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | S30 | boulevard_night (**needed**) | HIM: him_race (exists) / ride_sport (exists) | superbike_sticker (needed (variant))<br>traffic (**needed**) | billboards (**needed**) | glitch_clip (**needed**) |
 | S31 | room_red_blinds (exists) | HIM: him_race (exists) / sit_floor (exists) | — | cigarette (exists) | — |
 | S32 | visor_insert (**needed**) | HIM: him_race (exists) / ride_sport (exists) | — | helmet_full_him (exists) | glitch_clip (**needed**) |
-| S33 | boulevard_night (**needed**) | HIM: him_race (exists) / ride_sport (exists) | superbike_sticker (needed (variant)) | gauge_cluster (**needed**)<br>tank_sticker_1 (exists) | — |
+| S33 | boulevard_night (**needed**) | HIM: him_race (exists) / ride_sport (exists) | superbike_sticker (needed (variant)) | gauge_cluster (**needed**)<br>tank_sticker_0 (exists) | — |
 | S34 | ocean_road_night (exists) | HIM: him_race (exists) / smoke (exists)<br>HER: her_race (exists) / ride_naked (needed (variant)) | superbike_sticker (needed (variant))<br>her_naked (**needed**) | cigarette (exists) | — |
 | S35 | ocean_road_night (exists) | HER: her_race (exists) / ride_naked (needed (variant)) | — | helmet_gold_her (exists) | — |
 | S36 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_naked (needed (variant))<br>X: racers (**needed**) / ride_sport (exists) | superbike_sticker (needed (variant))<br>her_naked (**needed**)<br>racer_bikes (needed (variant)) | gauge_cluster (**needed**) | — |

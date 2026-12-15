@@ -283,3 +283,21 @@ Seven key frames saved with notes in `keyframes/README.md`: K21, K55 and K69 are
 Likely best: (a) for most shots, (b) only for 4–6 hero shots.
 
 **Question:** the new frames (K02, K42) show a **Japanese harbour city** (suspension bridge, hills), not Miami. With the anime × ukiyo-e style it looks right. Do we move the setting to a fictional Japanese coastal city?
+
+---
+
+## Round 9 — The token: a small, ordinary thing that means everything (Director)
+**User's brief:** she gives it casually; it is ordinary, but special to him. It is damaged in the crash (almost burned, but saved). The last shots show it half gone, but still there: faded, but part of him. It must ride on a part that **survives the rebuild**.
+
+**Arc applied now (for the sticker, or whatever replaces it):** PRISTINE from the night she gives it until the crash (nothing wears it before) → BURNED BUT SAVED in the crash → HALF GONE at the end. This replaces the old "wears a little every act", which felt jumpy. Updated in the bible, shot list (S33, S58, S61, S64, S68) and asset specs.
+
+**Options for the object** (each keeps the half-sun shape so the sunrise match cut still works):
+| # | Object | How she gives it | Survives because | End frame | Notes |
+|---|---|---|---|---|---|
+| 1 | **Sticker on the tank** (current) | Presses it on at a night stop | The tank is kept and moved to the rebuilt bike | Half-gone sun on the old red tank | Works, but a sticker on a tank is a bit "designed". |
+| 2 | **Key charm** (small enamel half-sun on his bike key) | Clips it to his key without a word, almost as a joke | It hangs from the key, not the bike body | He turns the same key in the rebuilt bike: the chipped charm swings, the engine wakes (S65). The key literally starts his new life | **Director's pick.** Ordinary, intimate, logical survival, and it joins rhyme C (the engine). |
+| 3 | **Hair tie** she wraps round his handlebar (or wrist) | Pulls it off her own wrist and loops it on | It's on the bar end; he moves it to the new bars | Frayed, faded hair tie on the cruiser's bar end | The most ordinary and personal. Small on screen, and it can't carry the half-sun shape. |
+| 4 | **Road-safety charm** (small cloth amulet) hung from his mirror | Hangs it there: "ride safe" | Charred, but it held | Faded, singed amulet swinging from the new mirror | Very strong if we move the setting to Japan (traffic-safety charms are an everyday gift there). Must be handled with respect. |
+| 5 | **Her guitar pick / a mixtape** | Leaves it in his jacket pocket | Pocket, not bike | Melted pick in his palm | Ties to the music theme, but it isn't on the bike, so it can't be in the sunrise frame. |
+
+**Bike rebuild note:** the user framed it as "the bike remains the same, rebuilt". The most honest rebuild of a crashed superbike is a **café racer or naked bike** (same frame, engine and tank; fairing gone). A cruiser needs a new frame, which makes it less "the same bike". The user chose CLASSIC cruiser in round 5; it is open again if they want café racer.

@@ -37,3 +37,10 @@ All five carry a small generator mark (✦) in the bottom-right corner. Crop or 
 | `K42_last_hug.webp` | **Mood approved, needs a redo** | Blue hour, petals, visor down: beautiful. Fixes: (1) her outfit must be the **cream/orange race jacket** (here a navy cardigan); (2) **his arms are still rising**, not holding her; (3) the bikes behind must be **his red superbike and her black naked bike** (here a generic classic bike); (4) tiger not gold, no dragon on the sleeve. |
 
 **Recurring fix for all prompts:** the model keeps drawing the tiger in gold. Add: "the tiger is embroidered in red, orange and cream thread, NOT gold".
+
+## Round 9 — mood frames
+
+| File | Verdict | Notes |
+|---|---|---|
+| `M1_club_gold_face.webp` | **Approved, use as the S26 target** | The gold glow where her face should be is exactly "she is everywhere". Crowd, flares and haze are right. |
+| `M2_pov_dash.webp` | **Approved, use as the S04 / S36 target** | Dash made only of shapes, wet neon road, two red tail-lights to chase. The city here is Japanese too (see the setting question). |

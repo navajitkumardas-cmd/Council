@@ -9,7 +9,7 @@
 - **Face rule.** His full face is never seen until V11 (S55). Before that: visor down, or eyes only through a cracked visor (S21). Her face is hidden by the gold visor until she takes the helmet off in S39.
 - **Colour law.** Gold = her and the sticker only. Ember orange = him only. Red-pink = counterfeit (cigarette, racing, anger). Grey-blue = silence.
 - **Her side.** She enters and leaves frame-right whenever she can; he holds frame-left. S69's sun rises dead centre, where both meet.
-- **Sticker wear.** Stage 0 new (S18–S22) → 1 scuffed (S33–S45) → 2 cracked (S58–S61) → 3 edge only (S64, S68).
+- **Sticker: three states only.** PRISTINE from S18 until the crash (nothing wears it before) → BURNED BUT SAVED by the crash (S58, S61) → HALF GONE at the end (S64, S68). It is never destroyed.
 - **Tempo law.** The fall (A5–A8) cuts every 0.5–1 bar; the lowest point and the rise hold 1–2.5 bars, locked off.
 - **Flash safety.** S04, S26, S29, S30, S32, S46, S48: no more than 3 full-screen flashes per second, no saturated red flashing. Hard release rule.
 - **No brands, no readable text** in the world (billboards and signs are abstract shapes). The title card at the end is the only text.
@@ -80,7 +80,7 @@
 | S30 | 1 | 33.5 | WS · handheld · fast push | The boulevard, but every billboard shows a gold visor glint or a half-sun; every tail-light is gold. She is everywhere. | boulevard_night | HIM · him_race · ride_sport | superbike_sticker, traffic | billboards |  |  |
 | S31 | 1 | 34.5 | MS · static · silhouette | His sleepless room, red blind-bars across him. He sits on the floor smoking; the backlit smoke glows gold (moodboard 05). | room_red_blinds | HIM · him_race · sit_floor | — | cigarette |  |  |
 | S32 | 1 | 35.5 | ECU · his visor | Full cacophony in his visor: glitch tearing, red-pink peaks, gold leaking into every light. | visor_insert | HIM · him_race · ride_sport | — | helmet_full_him |  | Flash test. |
-| S33 | 0.5 | 36.5 | CU · handheld | Full throttle. Tacho needle into the red. The sticker is already scuffed. | boulevard_night | HIM · him_race · ride_sport | superbike_sticker | gauge_cluster, tank_sticker_1 |  | Sticker stage 1. |
+| S33 | 0.5 | 36.5 | CU · handheld | Full throttle. Tacho needle into the red. The sticker, still pristine, flashes past under his chest. | boulevard_night | HIM · him_race · ride_sport | superbike_sticker | gauge_cluster, tank_sticker_0 |  | Sticker still pristine: nothing changes it until the crash. |
 
 ## 6 · She pulls away  — bars 37–42 (5 bars, ~1:32–1:45)
 
@@ -140,7 +140,7 @@
 | S55 | 1.5 | 59.5 | MCU · mirror · locked off · FULL FRAME | V11 UNWRAPPING. At the mirror he unwinds the bandage from his face, layer after layer. Each layer that falls lights one ember bar. Underneath: his own tired, real face, seen for the first time in the film. | bathroom_mirror | HIM · him_home · unwrap_bandage | — | — | **V11** | FIRST full view of his face. |
 | S56 | 2.5 | 61 | WS · locked off · he walks through frame | Daylight, a new season. Sling off, stubble. He walks the road he used to race. At walking speed the city redraws one building at a time: a cafecito window, a lifeguard tower, a kid on a bicycle, a dog, the sky. | city_day_walk | HIM · him_home · walk<br>X · kid_bicycle · stand<br>X · cafe_worker · stand | bicycle | — |  | Buildings return as soft, slow bars. |
 | S57 | 1 | 63.5 | WS · locked off · FULL FRAME | V12 NO NEW WINGS. His shadow on a sunlit wall grows moth wings; they crumble to dust. He keeps walking, on his own feet. | city_day_walk | HIM · him_home · walk | — | — | **V12** |  |
-| S58 | 1 | 64.5 | MWS · static | He passes his garage. The door is half up, the sheet has slipped: a corner of the red tank and the cracked sticker. He stops. Then goes in. | garage_exterior_day | HIM · him_home · stop_look | wreck_sheeted | garage_door, tank_sticker_2 |  | The turn. Sticker stage 2. |
+| S58 | 1 | 64.5 | MWS · static | He passes his garage. The door is half up, the sheet has slipped: a corner of the red tank and the scorched sticker. He stops. Then goes in. | garage_exterior_day | HIM · him_home · stop_look | wreck_sheeted | garage_door, tank_sticker_2 |  | The turn. Sticker state 2: burned but saved. |
 | S59 | 1 | 65.5 | INSERT · ECU · static | Mirror: he wipes it clean. He can look back now without staring. | garage | HIM · him_home · kneel_work | cruiser_partial | mirror_part, bike_parts |  |  |
 | S60 | 1 | 66.5 | INSERT · ECU · static | Exhaust: he fits a quieter one. He doesn't need to be loud. | garage | HIM · him_home · kneel_work | cruiser_partial | exhaust_quiet, wrench |  |  |
 | S61 | 1 | 67.5 | INSERT · CU · static | Tank: he lifts the old red tank with her sticker onto the new frame. He keeps her, but carries her differently. | garage | HIM · him_home · kneel_work | cruiser_partial | tank_sticker_2 |  | Parts and hands only — never the whole cruiser. |
@@ -153,11 +153,11 @@
 | # | Bars | @bar | Camera (size · angle · move) | Action | Location | Characters (outfit · pose) | Bike | Props | V | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | S63 | 1.5 | 70 | WS · low · static | Dawn light through the open door. He pulls the sheet off: the cruiser, whole, for the first time. | garage_dawn | HIM · him_worn · pull_sheet | cruiser | dust_sheet |  |  |
-| S64 | 1 | 71.5 | ECU · tank | RHYME D. Old red paint, the crash scratch, the sticker almost gone: only the curved edge. He touches it. He leaves it. | garage_dawn | HIM · him_worn · touch_tank | cruiser | tank_sticker_3 |  | Sticker stage 3. He does NOT peel it off. |
+| S64 | 1 | 71.5 | ECU · tank | RHYME D. Old red paint, the crash scratch, the sticker half gone: the burnt half has flaked away, the top half of the sun is still there, faded. He touches it. He leaves it. | garage_dawn | HIM · him_worn · touch_tank | cruiser | tank_sticker_3 |  | Sticker state 3: half gone, still part of him. He does NOT peel it off. |
 | S65 | 0.5 | 72.5 | CU · exhaust · static | RHYME C (close). Engine on. The idle is deep and calm, like breathing; it becomes the beat. | garage_dawn | HIM · him_worn · ride_cruiser | cruiser | exhaust_quiet, helmet_open_him |  |  |
 | S66 | 1 | 73 | WS · eye level · static, he passes | RHYME B. Dawn on the causeway. He rides past the bent lamp post, the spot where he first saw her. A glance at his mirror: clean, empty. | causeway_dawn | HIM · him_worn · ride_cruiser | cruiser | lamp_post_bent, helmet_open_him |  |  |
 | S67 | 1 | 74 | MWS · side profile · same framing as S06 | RHYME A (close). Upright on the cruiser, calm, clean. The same frame as S06, now quiet. | freeway_dawn | HIM · him_worn · ride_cruiser | cruiser | helmet_open_him |  |  |
-| S68 | 1 | 75 | ECU · tank · FULL FRAME | V13 LET IT FLY. A small moth lands on the worn sticker edge. The curve fills the frame… | freeway_dawn | HIM · him_worn · ride_cruiser | cruiser | tank_sticker_3, moth_small | **V13** | Match-cut: the sticker curve sits exactly where the sun will rise in S69. |
+| S68 | 1 | 75 | ECU · tank · FULL FRAME | V13 LET IT FLY. A small moth lands on the half-gone sticker. The surviving curve of the sun fills the frame… | freeway_dawn | HIM · him_worn · ride_cruiser | cruiser | tank_sticker_3, moth_small | **V13** | Match-cut: the sticker curve sits exactly where the sun will rise in S69. |
 | S69 | 1 | 76 | EWS · straight down the freeway · static | …and becomes the first edge of the rising sun, same curve, same place. The moth lifts off and flies toward it. He sees it, and does not speed up. | freeway_dawn | HIM · him_worn · ride_cruiser | cruiser | moth_small |  | The gold glint: never a vehicle, never her. |
 | S70 | 0.5 | 77 | MCU · stick-cam front · fish-eye, slow push (ref 16, closed) | RHYME G (close). The same front stick-cam as S02, now on the cruiser at dawn: open-face helmet, his calm face, both hands on the bars. A small smile. | freeway_dawn | HIM · him_worn · ride_cruiser | cruiser | helmet_open_him |  |  |
 | S71 | 0.5 | 77.5 | Full frame · one clean line | One clean ember line on his tempo. Title. | void_black | — | — | — |  | Only on-screen text: the title card. |
@@ -189,7 +189,7 @@ Vignettes total **18 bars (~45 s, 23% of the film).**
 | A · same framing, sport bike → cruiser | S06 | S67 |
 | B · the glimpse spot (bent lamp post) → sun he doesn't chase | S07–S08 | S66, S69 |
 | C · the rev drowns his words → the idle breathes | S41 | S65 |
-| D · the sticker, new → edge only, same tank | S18 | S64, S68 |
+| D · the sticker, pristine → half gone, same tank | S18 | S64, S68 |
 | E · visor reflection: cacophony → (open face, no visor) | S32 | S70 |
 | F · hug silence → silence of the rise | S42 | S54 |
 | H · the sun: sunset together (partly behind the city) → sunrise alone (clean half-sun) | S14 | S69 |
