@@ -21,9 +21,14 @@ It is not a happy ending. She does not come back. He keeps her sticker and his b
 - **HER:** a mysterious rider. She has her own bike and her own road. She is calm and in control, and does not need him; she *chooses* to ride with him for a while.
   - She wants someone committed and real. Her leaving is sad, not angry. She is never a villain.
   - Her colour is **gold**.
-- **HER BIKE:** a café racer (proposed). It is classic, steady and well cared for. She rides at her own pace and never races.
+- **HER LOOK (moodboard 07, 08, 09):**
+  - A **mirror-gold visor** that hides her face, so we don't see her face until she takes the helmet off.
+  - A black crop top and baggy jeans.
+  - Vintage race-leather jacket in cream and orange, with our own **half-sun patch** on the sleeve. The sticker she gives him matches it.
+  - She often stands with her arms crossed. We often see her from behind, hair in the wind.
+- **HER BIKE:** a **black bobber** (moodboard 07): low, bare and classic, kept clean. It is steady. She rides at her own pace and never races.
 - **THE BIKE:** the third character. **It changes as he changes:**
-  - **Start:** a **sport bike**. It is loud, fast, built for short bursts, aggressive and leaning forward. He lives in the moment.
+  - **Start:** a **red full-fairing superbike** (moodboard 01). The fairing is his armour. It is loud, fast, built for short bursts, aggressive and leaning forward. He lives in the moment.
   - **Crash:** the sport bike is wrecked.
   - **Rise:** he rebuilds it by hand into a **cruiser**: upright, low, calm, built for long distances. The salvaged **fuel tank with her sticker** goes onto the new bike, so it is the same heart in a new body.
   - **End:** a cruiser on a long freeway. He is a man who can go the distance now. It is too late for her, but not too late for him.
@@ -73,7 +78,7 @@ The visualiser shows **his inner state**, not just the song. This is the main la
 |---|---|---|---|---|
 | 1 | 0:00–0:20 | **Vibing** | Night city. He rides, music blasting, weaving through EQ-bar buildings. Pure joy and pure noise. | Busy, in sync |
 | 2 | 0:20–0:35 | **The glimpse** | On the causeway at night, he whips past a lone rider on a café racer. A gold streak in his mirror. In his visor she turns her head: she noticed. | One-beat drop-out, gold line |
-| 3 | 0:35–0:55 | **Shared road** | Later they share a road: she pulls alongside. They ride and race for fun. Ocean road, beach-side stops, a petrol station at 3am. **She sticks the sun sticker on his tank.** This happens again and again. | Two waves syncing, warm |
+| 3 | 0:35–0:55 | **Shared road** | Later they share a road: she pulls alongside. They ride and race for fun. Ocean road, beach-side stops, a petrol station at 3am. One day she lets **him ride her bobber, with her on the back** (moodboard 02): trust. One night they leave the bikes and **run hand in hand through a neon street** (moodboard 03). **She sticks the sun sticker on his tank.** This happens again and again. | Two waves syncing, warm |
 | 4 | 0:55–1:08 | **It's love** | Alone, small things bring her back: the sticker catches a red light, a gold sign, an empty lane beside him. He realises it is love, and it scares him. | Gold creeping into his solo world |
 | 5 | 1:08–1:32 | **Running → limerence** | He stops meeting her: phone face-down, another road, music louder. **2s cut: her bike alone at the 3am petrol station, an empty space beside it.** Isolation turns love into obsession. He fights it with street racing, smoking and riding faster. She is everywhere: in billboards, in every tail-light. | Volume up, her wave muted, then **full cacophony**: red-pink peaks, glitch |
 | 6 | 1:32–1:44 | **She pulls away** | He comes back to their road, changed: a lit cigarette under his open visor. He cuts in front of her to race a stranger. The red-pink cigarette tip shows in her visor. She eases off the throttle and lets him go. **Her gold cools in this shot**, not before. | Two waves drifting out of phase |

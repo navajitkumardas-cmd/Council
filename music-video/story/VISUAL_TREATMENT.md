@@ -4,6 +4,9 @@
 > Mood reference: big-budget synth-pop music videos in the style of The Weeknd: neon noir, ephemeral, otherworldly, cinematic.
 > We borrow the **feeling**, not the look. That means no red suit, no copied shots and no imitation of that artist. Our signature images (the moth man, the half-sun, the city visualiser) are our own.
 
+## 0. Moodboard
+See [moodboard/MOODBOARD.md](moodboard/MOODBOARD.md) for the user's references. Key change: **"painted 35mm film"**. Painted animated frames get a film finish: grain, halation, step-printed motion smear, night flash frames, and teal-orange colour.
+
 ## 1. Style pillars
 1. **Neon noir dream.** Night is deep blue-black. Light comes from neon, headlights, the sea and the sky spectrum. There is haze in the air, so every light has a beam.
 2. **Ephemeral.** Nothing is quite solid. Edges bloom, colours bleed, light leaves trails, and things dissolve into particles: glitter, ash, spray or moth dust.
