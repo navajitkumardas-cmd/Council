@@ -196,3 +196,26 @@ Wide 16:9 background painting in the style of late-1990s Japanese anime backgrou
 ```
 Wide 16:9 background painting in the style of late-1990s Japanese anime background art mixed with ukiyo-e fire painting, painterly, fine film grain. Scene: a vast empty dirt lot at night at the edge of the city, broken fence posts, distant dark towers, and in the exact centre a giant towering flame drawn in curling ukiyo-e fire shapes, gold at the heart, crimson at the edges. Ash and moth dust drift through the air. Camera: low, dead centre, symmetrical, 35mm lens. Lighting: the flame is the only light, long black shadows radiating toward camera, a warm glow on the ground and the ash. Avoid: people, text, logos, photorealism.
 ```
+
+---
+
+## Round 10 updates (use these when your quota resets)
+
+**Superseded:** the token is now a **key charm**, not a sticker, and the rebuilt bike is **B1's superbike stripped naked**, not a cruiser. So B3, B3d, K18 and the sticker parts of K69/K70 are out of date. Use B4, C1 and K18b below.
+
+### B4 · THE REBUILT BIKE (same bike, no fairing) — blueprint + colour (ATTACH: B1, B1d)
+```
+Using the attached superbike blueprint and livery sheet, keep the SAME frame, engine, wheels, swingarm, forks and fuel tank exactly as drawn. Show this same motorcycle after a crash and a hand rebuild into an upright naked street bike: the whole fairing and nose are removed, exposing the aluminium twin-spar frame and the inline-four engine; one round headlamp on simple brackets; a wide flat handlebar on short risers instead of clip-ons; a short flat solo seat; a slimmer, quieter exhaust; the old glossy red tank with its white and black race-replica panels and a long crash scratch along its side. Top half: technical orthographic blueprint in clean black linework on white with four aligned views (side, top, front, rear) and thin dimension lines (wheelbase 1430 mm, length 2030 mm, height 1080 mm, width at the bars 780 mm). Bottom half: the full left side view in flat colour, anime mechanical-design style with ink outlines. It must read instantly as the same bike as the attached one, reborn without its armour. Avoid: brand names, logos, sponsor marks, garbled text (only short numbers in mm), cruiser parts, spoked wheels, photorealism.
+```
+
+### C1 · THE KEY CHARM — three states (prop sheet)
+```
+Prop design sheet on plain white, retro Japanese anime prop-design style with clean ink outlines and flat colour, three views in a row at the same scale, each hanging from the same plain steel motorcycle key on a small split ring: (1) PRISTINE: a small cheap enamel charm about 3 cm wide, a gold half-sun with short rays rising over three wavy lines, glossy, bright, like something from a seaside gift shop; (2) BURNED BUT SAVED: the same charm after a motorcycle crash and fire, the enamel blistered and blackened on the left side, the shape still readable; (3) HALF GONE, months later: the burnt half has chipped away completely, only the top half of the gold sun and its rays remain, faded and scratched, still on the same key. Soft even light. Avoid: any text, letters, numbers or logos; photorealism.
+```
+
+### K18b · She clips the charm on (ATTACH: A3, B1d, C1)
+```
+Cinematic close-up, 16:9, retro 1990s Japanese hand-painted cel anime style with ukiyo-e print accents, bold ink outlines, flat cel shading, film grain, shallow depth of field. Night by the beach, engine just switched off. The woman's black-gloved fingers clip the small pristine gold half-sun charm onto the key ring of the red sport bike's key, which is still in the ignition between the clip-on handlebars; she flicks it so it swings. Her cream-and-orange sleeve with the matching half-sun patch is in the foreground. In soft focus behind, the dark sea and city lights. Camera: 85mm, close, slightly above the ignition. Lighting: cool blue night light, one warm streetlight from the left that makes the charm glow. Avoid: any text, numbers or logos; a sticker; photorealism.
+```
+
+**Reminder for every prompt with him:** "the tiger is embroidered in red, orange and cream thread, NOT gold".

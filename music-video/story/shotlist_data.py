@@ -40,7 +40,7 @@ ASSETS = {
     "causeway_fork_high": ("Location", "ENV", "variant", "causeway_night from high above, a fork where one road peels away inland."),
     "causeway_dawn": ("Location", "ENV", "variant", "causeway_night relit for dawn (peach sky, pale water). Bent lamp post in the same place."),
     "ocean_road_night": ("Location", "ENV", "exists", "Palm-lined ocean road, skyline, waveform lane lines."),
-    "beach_pulloff_night": ("Location", "ENV", "variant", "ocean_road_night pull-off: sand edge, lifeguard tower silhouette, two bikes parked. Sticker scene."),
+    "beach_pulloff_night": ("Location", "ENV", "variant", "ocean_road_night pull-off: sand edge, lifeguard tower silhouette, two bikes parked. Key-charm scene."),
     "beach_stop_bluehour": ("Location", "ENV", "needed", "Beach road stop at blue hour: low sea wall, sand, the skyline far behind. Confrontation + hug."),
     "beach_road_golden": ("Location", "ENV", "needed", "Ocean road at GOLDEN HOUR (user, round 5): sun low and partly behind the skyline, long warm light, sea glittering, palms as dark shapes, warm 35mm film (moodboard 02). Pillion ride."),
     "boulevard_night": ("Location", "ENV", "needed", "Wide neon boulevard with traffic, art-deco blocks. Billboard layer (abstract, no text) for the limerence variant."),
@@ -58,7 +58,7 @@ ASSETS = {
     "garage": ("Location", "ENV", "exists", "His garage interior, one bulb."),
     "garage_exterior_day": ("Location", "ENV", "needed", "Garage from the street, roll door half up, the sheeted wreck visible inside."),
     "garage_dawn": ("Location", "ENV", "variant", "garage interior with the door open to a dawn street; long light across the floor."),
-    "freeway_dawn": ("Location", "ENV", "exists", "Empty freeway to the horizon, first edge of the sun = sticker curve."),
+    "freeway_dawn": ("Location", "ENV", "exists", "Empty freeway to the horizon, first edge of the sun = the charm's curve."),
     "moth_lot": ("Location", "ENV", "exists", "Empty lot, giant flame (flagged weak — upgrade the flame)."),
     "underwater": ("Location", "ENV", "exists", "Dark teal water, neon signs as jellyfish."),
     "sky_road": ("Location", "ENV", "exists", "Their road climbing into the stars."),
@@ -85,7 +85,7 @@ ASSETS = {
     "pose:stand": ("Pose", "CHAR", "exists", ""),
     "pose:arms_crossed": ("Pose", "CHAR", "exists", ""),
     "pose:ride_sport": ("Pose", "CHAR", "exists", ""),
-    "pose:ride_cruiser": ("Pose", "CHAR", "exists", ""),
+    "pose:ride_rebuild": ("Pose", "CHAR", "variant", "Upright on the rebuilt naked bike, flat bars, relaxed elbows (was ride_cruiser)."),
     "pose:ride_naked": ("Pose", "CHAR", "variant", "Her on the naked bike: wide bars, slight forward lean, elbows soft, calm. (Was ride_bobber.)"),
     "pose:zombie": ("Pose", "CHAR", "exists", "Moth-man shuffle (needs a walk cycle, a frame behind the beat)."),
     "pose:sit_floor": ("Pose", "CHAR", "exists", ""),
@@ -94,7 +94,7 @@ ASSETS = {
     "pose:ride_pillion": ("Pose", "CHAR", "needed", "Her behind him on the naked bike, arms round his waist, chin resting on his shoulder (ref 11)."),
     "pose:straddle_stopped": ("Pose", "CHAR", "needed", "Sitting on a stopped bike, one foot down."),
     "pose:sit_bike_waiting": ("Pose", "CHAR", "needed", "Her sitting side-saddle on the parked naked bike, one foot down, helmet on her knee or on the tank (ref 21)."),
-    "pose:sticker_press": ("Pose", "CHAR", "needed", "Her hand pressing a sticker flat with two fingers; other hand on the tank."),
+    "pose:clip_charm": ("Pose", "CHAR", "needed", "Her fingers clipping the small charm onto his key ring in the ignition, casually, not looking at him."),
     "pose:run_handhold": ("Pose", "CHAR", "needed", "Pair: running hand in hand (run cycle), she pulls ahead."),
     "pose:look_mirror": ("Pose", "CHAR", "needed", "Head turned to the bike mirror, visor up a crack: eyes only."),
     "pose:visor_flip": ("Pose", "CHAR", "needed", "Hand snapping the visor up in panic."),
@@ -115,16 +115,15 @@ ASSETS = {
     "pose:stop_look": ("Pose", "CHAR", "needed", "Walk -> stop, head turned to the garage."),
     "pose:kneel_work": ("Pose", "CHAR", "needed", "Kneeling at the bike, hands working."),
     "pose:pull_sheet": ("Pose", "CHAR", "needed", "Pulling the dust sheet off in one move."),
-    "pose:touch_tank": ("Pose", "CHAR", "needed", "Fingertips resting on the tank sticker."),
+    "pose:touch_charm": ("Pose", "CHAR", "needed", "Fingertips lifting the half-gone charm on the key, then letting it go."),
 
     # ---------------- bikes / vehicles (ENV) ----------------
     "bike:superbike": ("Bike", "ENV", "exists", "Red full-fairing superbike. Livery: our own 90s race-replica style (ref 21), red/white/black, NO sponsor marks. Model from blueprint B1/B1d: 2080 long, 1430 wheelbase, 1130 tall, 830 seat, 720 wide, 17\" wheels."),
-    "bike:superbike_sticker": ("Bike", "ENV", "variant", "Superbike with the sticker decal on the tank (wear stage by shot)."),
     "bike:wreck": ("Bike", "ENV", "exists", "Wrecked superbike."),
     "bike:wreck_sheeted": ("Bike", "ENV", "exists", "Wreck under the dust sheet (props.sheet_over_bike), slipped corner shows the tank."),
     "bike:her_naked": ("Bike", "ENV", "needed", "HER bike (user, round 7): an edgy naked superbike in the spirit of a classic Italian naked roadster, but original and unbranded: NO fairing, exposed trellis frame painted GOLD (the only gold on a bike), muscular sculpted black tank, round single headlamp, short tail, upswept exhaust, wide bars. Matte black. Replaces the old bobber (that model can be retired). Model from blueprint B2/B2d: 2110 long, 1480 wheelbase, 1080 tall, 810 seat, 800 wide, 17\" wheels."),
-    "bike:cruiser": ("Bike", "ENV", "exists", "Rebuilt cruiser with the old red tank, crash scratch, sticker edge. Proportions from ref 17 (classic cruiser: ~2310 mm long, ~1595 mm wheelbase, ~1200 mm tall, ~920 mm across the bars; spoked wheels, twin rear shocks, V-twin, pull-back bars, round headlamp). CLASSIC cruiser confirmed by the user (round 5); ref 18 power cruiser is not used. Model from blueprint B3/B3d: 19\" front, 16\" rear, seat 680."),
-    "bike:cruiser_partial": ("Bike", "ENV", "needed", "Build stages: bare frame on a stand, parts on the floor, NEVER the whole bike."),
+    "bike:rebuild": ("Bike", "ENV", "needed", "THE SAME BIKE, REBUILT (user, round 10): his superbike after the crash, stripped into an upright NAKED street bike on the SAME platform: same aluminium twin-spar frame, same inline-four engine, same old red tank with its race-replica panels and the crash scratch, same wheels. Changes: fairing gone (no armour), one round headlamp, flat wide handlebars on risers (upright, calm riding position), short solo seat, quieter exhaust. Must read instantly as B1's bike, reborn. Replaces the rebuilt bike (B3 retired)."),
+    "bike:rebuild_partial": ("Bike", "ENV", "needed", "Rebuild stages on a stand: bare frame, the fairing stacked against the wall, parts on the floor. NEVER the whole bike."),
     "bike:racer_bikes": ("Bike", "ENV", "variant", "2 stranger race bikes (superbike recolours, no logos)."),
     "bike:traffic": ("Bike", "ENV", "needed", "Generic background cars as light shapes and tail-lights. No brands."),
     "bike:bicycle": ("Bike", "ENV", "needed", "Kid's bicycle."),
@@ -133,10 +132,10 @@ ASSETS = {
     "helmet_full_him": ("Prop", "ENV", "exists", ""),
     "helmet_gold_her": ("Prop", "ENV", "exists", ""),
     "helmet_open_him": ("Prop", "ENV", "exists", ""),
-    "tank_sticker_0": ("Prop", "ENV", "exists", "State 1 — PRISTINE: bright, perfect, from S18 until the crash."),
-        "tank_sticker_2": ("Prop", "ENV", "exists", "State 2 — BURNED BUT SAVED: scorched and blistered by the crash fire, edges blackened, the sun still readable."),
-    "tank_sticker_3": ("Prop", "ENV", "exists", "State 3 — HALF GONE: months later, the burnt half has flaked away, the top half of the sun remains, faded but there."),
-    "sticker_loose": ("Prop", "ENV", "needed", "The sticker off the tank: backing paper peeling, in her fingers."),
+    "key_charm_0": ("Prop", "ENV", "needed", "THE KEY CHARM (user, round 10), state 1 PRISTINE: a small cheap enamel charm in the half-sun-over-waves shape (from K18), gold enamel, on a ring clipped to his bike key. Ordinary, like something from a gift shop. From S18 until the crash."),
+    "key_charm_2": ("Prop", "ENV", "needed", "State 2 BURNED BUT SAVED: enamel blistered and blackened on one side by the crash fire, the shape still readable."),
+    "key_charm_3": ("Prop", "ENV", "needed", "State 3 HALF GONE: the burnt half of the enamel has chipped away, the top half of the gold sun remains, faded. Never removed."),
+    "bike_key": ("Prop", "ENV", "needed", "His plain bike key, the same key in the superbike and in the rebuilt bike."),
     "cigarette": ("Prop", "ENV", "exists", ""),
     "cig_pack_ashtray": ("Prop", "ENV", "needed", "Unbranded crushed pack + full ashtray + bin."),
     "phone": ("Prop", "ENV", "exists", "Face-down. Needs a gold under-glow when it buzzes."),
@@ -181,7 +180,7 @@ ASSETS = {
     "fx:flat_line": ("FX", "COMP", "needed", "The dead visualiser: one flat line."),
     "fx:ember_bars": ("FX", "COMP", "needed", "Small ember-orange bars born from his sounds (breath, clock, rain, heartbeat)."),
     "fx:shadow_wings": ("FX", "COMP", "needed", "V12 shadow wings crumbling to dust."),
-    "fx:sun_matchcut": ("FX", "COMP", "needed", "Sticker edge -> sun edge match cut (same curve, same screen position)."),
+    "fx:sun_matchcut": ("FX", "COMP", "needed", "Charm curve -> sun edge match cut (same curve, same screen position)."),
     "fx:letterbox": ("FX", "COMP", "needed", "2.39 bars that open to full frame for vignettes."),
 }
 
@@ -252,14 +251,14 @@ shot("S13", "A3", 1, "WS · high · drone follow",
      "They play between the palms: he shoots ahead and loops back; she keeps her own pace and he learns to match it. His ember tail-light and her gold one weave round each other.",
      "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_naked"], ["bike:superbike", "bike:her_naked"], ["palm"], ["fx:waveform_road"],
      sb="bg('night'); road(.5,.35); palm(.12,.8,.4); palm(.9,.8,.45); weave()")
-shot("S14", "A3", 1, "MS · low front 3/4 · wide lens into the sun · tracking (ref 11)",
-     "Golden hour. He rides HER naked bike toward camera; she sits behind with her chin on his shoulder, arms round his waist, visor down. The low sun sits behind the skyline over their shoulders and flares into the lens; both are rim-lit gold-orange. Trust.",
-     "beach_road_golden", ["HIM:him_race|ride_naked", "HER:her_street|ride_pillion"], ["bike:her_naked"], ["helmet_full_him", "helmet_gold_her"], ["fx:lens_flare"],
-     note="RHYME H (open): sunset together → sunrise alone (S69). The sun stays partly hidden by the city here, so the clean half-sun on an open horizon is saved for S69. Her helmet ON (face still hidden). Sun flare replaces the headlight flare.",
-     sb="bg('golden'); sunset(.3,.5); skyline(.55,dim=1); sea(.62,day=1); bike('bobber',.58,.84,1.1,pillion=1)")
+shot("S14", "A3", 1, "MS · 360 camera mounted on HER dash, facing back at the riders · fish-eye (user, round 10)",
+     "Golden hour, later in the act (their first rides are always on two bikes; his superbike has no pillion seat). He rides HER naked bike; she sits behind him with her chin on his shoulder, arms round his waist, visor down. The camera on the dash looks straight back at them: bars and tank huge at the bottom, the two of them filling the middle, the low sun half hidden behind the skyline over their shoulders, flaring into the lens. Trust.",
+     "beach_road_golden", ["HIM:him_race|ride_naked", "HER:her_street|ride_pillion"], ["bike:her_naked"], ["helmet_full_him", "helmet_gold_her"], ["fx:lens_flare", "fx:lens_fisheye"],
+     note="RHYME H (open): sunset together → sunrise alone (S69). Sun partly hidden by the city here. Her helmet ON (face hidden).",
+     sb="bg('golden'); sunset(.3,.4); skyline(.5,dim=1); fisheye_front('bobber',pillion=1)")
 shot("S15", "A3", 1, "WS · locked off",
      "3am petrol station. Both bikes under the canopy, side by side. She sits on her naked bike; he leans on his. Plant this exact frame.",
-     "petrol_station_3am", ["HIM:him_race|stand", "HER:her_race|sit_bike_waiting"], ["bike:superbike", "bike:her_naked"], ["petrol_pump"],
+     "petrol_station_3am", ["HIM:him_race|stand", "HER:her_race|sit_bike_waiting"], ["bike:superbike", "bike:her_naked"], ["petrol_pump", "headphones_her"],
      note="S24 repeats this frame with his space empty.", sb="bg('night'); canopy(); bike('sport',.35,.8,.55); bike('bobber',.62,.8,.55); fig(.28,.8,.5,'stand')")
 shot("S16", "A3", 1, "MS · tracking · smeared motion",
      "They leave the bikes and run hand in hand through a neon street, teal and red blur (moodboard 03).",
@@ -270,23 +269,23 @@ shot("S17", "A3", 1.5, "WS → EWS · slow rise · FULL FRAME",
      "sky_road", ["HIM:him_race|ride_sport", "HER:her_race|ride_naked"], ["bike:superbike", "bike:her_naked"], v="V3",
      sb="bg('night'); stars(); sea(.75,light=1); ribbon(); dot(.62,.38,EMBER,4); dot(.66,.36,GOLD,4)")
 shot("S18", "A3", 1.5, "INSERT CU → MS · static",
-     "A night stop. Her fingers press the half-sun sticker onto his red tank, two taps. She walks back to her bike before he can say anything.",
-     "beach_pulloff_night", ["HER:her_race|sticker_press", "HIM:him_race|straddle_stopped"], ["bike:superbike_sticker"],
-     ["sticker_loose", "tank_sticker_0"], note="Her one small sign. Sticker stage 0.",
-     sb="bg('night'); tank(.5,.62,1.2,0); hand(.6,.5); tag('stage 0')")
+     "A night stop, engine ticking. Almost as a joke she clips a small cheap half-sun charm onto his key ring, right there in the ignition, and flicks it so it swings. She walks back to her bike before he can say anything.",
+     "beach_pulloff_night", ["HER:her_race|clip_charm", "HIM:him_race|straddle_stopped"], ["bike:superbike"],
+     ["key_charm_0", "bike_key"], note="Her one small sign. Charm state 1: pristine.",
+     sb="bg('night'); tank(.5,.78,1.2,-1); charm(.5,.42,0); hand(.6,.35); tag('pristine')")
 
 # ===== A4 IT'S LOVE (5 bars) =====
-shot("S19", "A4", 1, "CU · tank · static",
-     "Alone at a red light. The sticker catches the red light and glows gold anyway.",
-     "intersection_night", ["HIM:him_race|straddle_stopped"], ["bike:superbike_sticker"], ["tank_sticker_0", "traffic_light"],
-     note="Half the visualiser layers: breathing point.", sb="bg('night'); dot(.85,.25,RED,12); tank(.45,.65,1.1,0)")
+shot("S19", "A4", 1, "CU · ignition · static",
+     "Alone at a red light, engine idling. The charm swings on his key, catches the red light and glows gold anyway.",
+     "intersection_night", ["HIM:him_race|straddle_stopped"], ["bike:superbike"], ["key_charm_0", "bike_key", "traffic_light"],
+     note="Half the visualiser layers: breathing point.", sb="bg('night'); dot(.85,.25,RED,12); charm(.45,.5,0)")
 shot("S20", "A4", 1, "POV MWS · side mirror + empty lane",
      "The lane beside him is empty. A gold shop sign slides past where she would be.",
-     "intersection_night", ["HIM:him_race|ride_sport"], ["bike:superbike_sticker"], fx=["fx:waveform_road"],
+     "intersection_night", ["HIM:him_race|ride_sport"], ["bike:superbike"], fx=["fx:waveform_road"],
      sb="bg('night'); road(.5,.5); wave(.85,EMBER); box(.75,.4,.1,.06,GOLD); tag('empty lane')")
 shot("S21", "A4", 1, "ECU · eyes in the helmet aperture (ref 20)",
      "He catches himself smiling in the mirror: only his eyes, framed by the helmet opening, one warm stripe of light across them. The smile reaches his eyes, then drops.",
-     "intersection_night", ["HIM:him_race|look_mirror"], ["bike:superbike_sticker"], ["mirror_part", "helmet_full_him"],
+     "intersection_night", ["HIM:him_race|look_mirror"], ["bike:superbike"], ["mirror_part", "helmet_full_him"],
      note="Face rule: his full face is not seen until V11.", sb="bg('black'); eyes_ecu()")
 shot("S22", "A4", 2, "ECU → CU · inside the visor · FULL FRAME",
      "V4 HELMET GARDEN. Gold flowers quietly bloom over his reflection and fill the visor. He snaps it up in panic; petals scatter in the wind.",
@@ -303,7 +302,7 @@ shot("S24", "A5", 1, "WS · locked off · same frame as S15",
      note="What his absence costs her.", sb="bg('night'); canopy(); bike('bobber',.62,.8,.55); ghost(.35,.8); tag('empty')")
 shot("S25", "A5", .5, "EWS · top-down",
      "At the causeway fork he swings onto the other road, away from the ocean road.",
-     "causeway_fork_high", ["HIM:him_race|ride_sport"], ["bike:superbike_sticker"],
+     "causeway_fork_high", ["HIM:him_race|ride_sport"], ["bike:superbike"],
      sb="bg('night'); fork(); dot(.42,.55,EMBER,4)")
 shot("S26", "A5", .5, "MS · handheld · flash, smeared crowd (ref 13)",
      "A loud club, blue haze and star flares. In the blur a woman turns to look: for one frame she has a gold visor, then she is a stranger. He turns the music in his head up.",
@@ -316,15 +315,15 @@ shot("S27", "A5", 2, "WS · straight on · centred · FULL FRAME",
      sb="bg('lot'); flame(.5,.42,1.0); mothman(.5,.82,.8); mothman(.25,.74,.4); mothman(.78,.74,.4); ash(40)")
 shot("S28", "A5", 1, "MS · tracking · FULL FRAME",
      "V6 SMOKE SNAKES. Smoke from his cigarette curls into snakes that wrap his arms and the bars and pull him faster.",
-     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike_sticker"], ["cigarette"], ["fx:smoke_snakes"], v="V6",
+     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike"], ["cigarette"], ["fx:smoke_snakes"], v="V6",
      sb="bg('red'); bike('sport',.5,.8,1.0); snakes()")
 shot("S29", "A5", 1, "WS · low · handheld",
      "Street-race start under the overpass. Faceless strangers rev. He lights a cigarette under his open visor.",
-     "race_strip_night", ["HIM:him_race|smoke", "X:racers|ride_sport"], ["bike:superbike_sticker", "bike:racer_bikes"], ["cigarette"], ["fx:glitch_clip"],
+     "race_strip_night", ["HIM:him_race|smoke", "X:racers|ride_sport"], ["bike:superbike", "bike:racer_bikes"], ["cigarette"], ["fx:glitch_clip"],
      note="Flash test.", sb="bg('red'); overpass(); bike('sport',.3,.82,.6); bike('sport',.7,.82,.6); dot(.33,.55,PINK,4)")
 shot("S30", "A5", 1, "WS · handheld · fast push",
      "The boulevard, but every billboard shows a gold visor glint or a half-sun; every tail-light is gold. She is everywhere.",
-     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike_sticker", "bike:traffic"], ["billboards"], ["fx:glitch_clip"],
+     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike", "bike:traffic"], ["billboards"], ["fx:glitch_clip"],
      sb="bg('night'); billboards(); road(.5,.6); taillights(10,GOLD); glitch(3)")
 shot("S31", "A5", 1, "MS · static · silhouette",
      "His sleepless room, red blind-bars across him. He sits on the floor smoking; the backlit smoke glows gold (moodboard 05).",
@@ -335,14 +334,14 @@ shot("S32", "A5", 1, "ECU · his visor",
      "visor_insert", ["HIM:him_race|ride_sport"], props=["helmet_full_him"], fx=["fx:glitch_clip"],
      note="Flash test.", sb="bg('black'); visor(.5,.52,.42,'noise'); glitch(6)")
 shot("S33", "A5", .5, "CU · handheld",
-     "Full throttle. Tacho needle into the red. The sticker, still pristine, flashes past under his chest.",
-     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike_sticker"], ["gauge_cluster", "tank_sticker_0"],
-     note="Sticker still pristine: nothing changes it until the crash.", sb="bg('red'); gauge(.4,.5); tank(.72,.7,.7,1)")
+     "Full throttle. Tacho needle into the red. Below the dash the charm whips on its ring, still pristine.",
+     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike"], ["gauge_cluster", "key_charm_0", "bike_key"],
+     note="Charm still pristine: nothing changes it until the crash.", sb="bg('red'); gauge(.4,.5); charm(.72,.62,0)")
 
 # ===== A6 SHE PULLS AWAY (5 bars) =====
 shot("S34", "A6", 1, "MS two-shot · tracking",
      "Back on their road. He pulls alongside her, changed: visor open, lit cigarette.",
-     "ocean_road_night", ["HIM:him_race|smoke", "HER:her_race|ride_naked"], ["bike:superbike_sticker", "bike:her_naked"], ["cigarette"],
+     "ocean_road_night", ["HIM:him_race|smoke", "HER:her_race|ride_naked"], ["bike:superbike", "bike:her_naked"], ["cigarette"],
      sb="bg('night'); skyline(.5,dim=1); bike('sport',.32,.8,.7); bike('bobber',.68,.8,.7); dot(.36,.52,PINK,3)")
 shot("S35", "A6", 1, "ECU · her gold visor",
      "The red-pink cigarette tip reflected in her mirror-gold visor.",
@@ -350,7 +349,7 @@ shot("S35", "A6", 1, "ECU · her gold visor",
      sb="bg('night'); visor(.5,.52,.42,'gold'); dot(.42,.5,PINK,6)")
 shot("S36", "A6", 1, "POV · over his dash · handheld (ref 10)",
      "A stranger racer roars past. POV over his dash: he swings out past her gold tail-light and chases the stranger's red one.",
-     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_naked", "X:racers|ride_sport"], ["bike:superbike_sticker", "bike:her_naked", "bike:racer_bikes"], ["gauge_cluster"],
+     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_naked", "X:racers|ride_sport"], ["bike:superbike", "bike:her_naked", "bike:racer_bikes"], ["gauge_cluster"],
      sb="bg('night'); road(.5,.45); bike_rear(.62,.62,.35,RED); bike_rear(.38,.7,.4,GOLD,'her'); povdash()")
 shot("S37", "A6", 1, "MS · her hand · then MWS",
      "Her hand eases off the throttle. She drops back and lets him go. Her gold cools in this shot, and only here.",
@@ -364,7 +363,7 @@ shot("S38", "A6", 1, "MWS · his POV · FULL FRAME",
 # ===== A7 CONFRONTATION + HUG (6 bars) =====
 shot("S39", "A7", 1, "WS · static",
      "Blue hour, the beach road. Both bikes stopped. She takes her helmet off: her face, for the first time. His visor stays down.",
-     "beach_stop_bluehour", ["HER:her_race_helmet_off|talk_helmet_in_hand", "HIM:him_race|straddle_stopped"], ["bike:superbike_sticker", "bike:her_naked"], ["helmet_gold_her"],
+     "beach_stop_bluehour", ["HER:her_race_helmet_off|talk_helmet_in_hand", "HIM:him_race|straddle_stopped"], ["bike:superbike", "bike:her_naked"], ["helmet_gold_her"],
      sb="bg('blue'); sea(.6); bike('sport',.35,.8,.55); bike('bobber',.7,.8,.5); fig(.58,.8,.5,'stand')")
 shot("S40", "A7", 1, "MCU over her shoulder · static",
      "She asks for something real (no lip-sync; we stay on his visor). Arms crossed, then they drop. His closed visor reflects her, small.",
@@ -372,7 +371,7 @@ shot("S40", "A7", 1, "MCU over her shoulder · static",
      sb="bg('blue'); visor(.55,.5,.38,'small'); shoulder(.15)")
 shot("S41", "A7", .5, "CU · throttle hand",
      "RHYME C (open). He can't find words. He twists the throttle; the roar drowns his answer. The visualiser spikes over her silence.",
-     "beach_stop_bluehour", ["HIM:him_race|rev_throttle"], ["bike:superbike_sticker"], fx=["fx:glitch_clip"],
+     "beach_stop_bluehour", ["HIM:him_race|rev_throttle"], ["bike:superbike"], fx=["fx:glitch_clip"],
      sb="bg('blue'); throttle(); glitch(3); tag('RHYME C')")
 shot("S42", "A7", 1, "MS · profile · static",
      "She is quiet. Then she steps in and hugs him, one last time. Silence. Warm gold. His arms start to rise, late.",
@@ -388,13 +387,13 @@ shot("S44", "A7", .5, "ECU · his fingertips on her back",
      note="Not empty air: fingertips (Round 3 note 4).", sb="bg('gold'); jacket(); fingers()")
 shot("S45", "A7", 1, "MWS · from behind her · night flash",
      "Noise slams back. She rides away, seen from behind, hair in the wind, a red blur passing (moodboard 09). He stays, visor down.",
-     "beach_stop_bluehour", ["HER:her_race|ride_naked", "HIM:him_race|straddle_stopped"], ["bike:her_naked", "bike:superbike_sticker"],
+     "beach_stop_bluehour", ["HER:her_race|ride_naked", "HIM:him_race|straddle_stopped"], ["bike:her_naked", "bike:superbike"],
      sb="bg('blue'); road(.5,.5); bike_rear(.5,.62,.45,GOLD,'her'); fig(.15,.85,.6,'stand'); streak([(.0,.7),(1,.66)],PINK,3)")
 
 # ===== A8 ANGER + CRASH (3 bars) =====
 shot("S46", "A8", .5, "MS · handheld · Dutch",
      "He rides angry. The visualiser clips everywhere: toxic red-pink burning out to white.",
-     "boulevard_night", ["HIM:him_race|ride_sport_angry"], ["bike:superbike_sticker"], fx=["fx:glitch_clip"],
+     "boulevard_night", ["HIM:him_race|ride_sport_angry"], ["bike:superbike"], fx=["fx:glitch_clip"],
      note="Flash test. No saturated red flashing.", sb="bg('red'); bike('sport',.5,.78,1.0,dutch=1); glitch(8)")
 shot("S47", "A8", 1, "MS → CU · straight on · FULL FRAME",
      "V9 THE WINGS BURN. The moth man reaches the flame. His wings catch fire and he falls backwards…",
@@ -444,58 +443,58 @@ shot("S57", "A10", 1, "WS · locked off · FULL FRAME",
      "city_day_walk", ["HIM:him_home|walk"], fx=["fx:shadow_wings"], v="V12",
      sb="bg('day'); shadowwings(.5,.6); fig(.3,.85,.55,'walk')")
 shot("S58", "A10", 1, "MWS · static",
-     "He passes his garage. The door is half up, the sheet has slipped: a corner of the red tank and the scorched sticker. He stops. Then goes in.",
-     "garage_exterior_day", ["HIM:him_home|stop_look"], ["bike:wreck_sheeted"], ["garage_door", "tank_sticker_2"],
-     note="The turn. Sticker state 2: burned but saved.", sb="bg('day'); door(.55,half=1); sheet(.6,.85,peek=1); fig(.2,.85,.6,'stand')")
+     "He passes his garage. The door is half up, the sheet has slipped: the wreck's ignition, his key still in it, the scorched charm hanging below. He stops. Then goes in.",
+     "garage_exterior_day", ["HIM:him_home|stop_look"], ["bike:wreck_sheeted"], ["garage_door", "key_charm_2", "bike_key"],
+     note="The turn. Charm state 2: burned but saved.", sb="bg('day'); door(.55,half=1); sheet(.6,.85,peek=1); fig(.2,.85,.6,'stand')")
 shot("S59", "A10", 1, "INSERT · ECU · static",
      "Mirror: he wipes it clean. He can look back now without staring.",
-     "garage", ["HIM:him_home|kneel_work"], ["bike:cruiser_partial"], ["mirror_part", "bike_parts"], ["fx:ember_bars"],
+     "garage", ["HIM:him_home|kneel_work"], ["bike:rebuild_partial"], ["mirror_part", "bike_parts"], ["fx:ember_bars"],
      sb="bg('garage'); mirror(.5,.5,.28,'clean'); hand(.62,.48); bars(6)")
 shot("S60", "A10", 1, "INSERT · ECU · static",
      "Exhaust: he fits a quieter one. He doesn't need to be loud.",
-     "garage", ["HIM:him_home|kneel_work"], ["bike:cruiser_partial"], ["exhaust_quiet", "wrench"], ["fx:ember_bars"],
+     "garage", ["HIM:him_home|kneel_work"], ["bike:rebuild_partial"], ["exhaust_quiet", "wrench"], ["fx:ember_bars"],
      sb="bg('garage'); pipe(); hand(.7,.55); bars(7)")
 shot("S61", "A10", 1, "INSERT · CU · static",
-     "Tank: he lifts the old red tank with her sticker onto the new frame. He keeps her, but carries her differently.",
-     "garage", ["HIM:him_home|kneel_work"], ["bike:cruiser_partial"], ["tank_sticker_2"], ["fx:ember_bars"],
-     note="Parts and hands only — never the whole cruiser.", sb="bg('garage'); tank(.5,.5,1.0,2); hand(.3,.6); hand(.7,.6); bars(8)")
+     "Tank: he lifts the old red tank, scratch and all, back onto the same frame, now stripped of its fairing. Same bike, new body.",
+     "garage", ["HIM:him_home|kneel_work"], ["bike:rebuild_partial"], [], ["fx:ember_bars"],
+     note="Parts and hands only — never the whole bike.", sb="bg('garage'); tank(.5,.5,1.0,-2); hand(.3,.6); hand(.7,.6); bars(8)")
 shot("S62", "A10", 1.5, "ECU → CU · slow push",
      "The last bolt. We hear his heartbeat; it becomes the kick drum. The whole ember spectrum comes back on HIS tempo. Bridge into the final chorus.",
-     "garage", ["HIM:him_home|kneel_work"], ["bike:cruiser_partial"], ["wrench", "bike_parts"], ["fx:ember_bars"],
+     "garage", ["HIM:him_home|kneel_work"], ["bike:rebuild_partial"], ["wrench", "bike_parts"], ["fx:ember_bars"],
      sb="bg('garage'); wrench(); bars(14)")
 
 # ===== A11 LET GO (8 bars) =====
 shot("S63", "A11", 1.5, "WS · low · static",
-     "Dawn light through the open door. He pulls the sheet off: the cruiser, whole, for the first time.",
-     "garage_dawn", ["HIM:him_worn|pull_sheet"], ["bike:cruiser"], ["dust_sheet"],
+     "Dawn light through the open door. He pulls the sheet off: his bike, rebuilt and whole for the first time. The same red tank and frame, the fairing gone, one round headlamp, flat bars. Same bike, no armour.",
+     "garage_dawn", ["HIM:him_worn|pull_sheet"], ["bike:rebuild"], ["dust_sheet"],
      sb="bg('garage'); dawnlight(); bike('cruiser',.5,.82,1.0); sheetfly()")
-shot("S64", "A11", 1, "ECU · tank",
-     "RHYME D. Old red paint, the crash scratch, the sticker half gone: the burnt half has flaked away, the top half of the sun is still there, faded. He touches it. He leaves it.",
-     "garage_dawn", ["HIM:him_worn|touch_tank"], ["bike:cruiser"], ["tank_sticker_3"],
-     note="Sticker state 3: half gone, still part of him. He does NOT peel it off.", sb="bg('garage'); tank(.5,.6,1.3,3); hand(.66,.5); tag('RHYME D')")
-shot("S65", "A11", .5, "CU · exhaust · static",
-     "RHYME C (close). Engine on. The idle is deep and calm, like breathing; it becomes the beat.",
-     "garage_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["exhaust_quiet", "helmet_open_him"], ["fx:ember_bars"],
-     sb="bg('garage'); pipe(); breath(); tag('RHYME C')")
+shot("S64", "A11", 1, "ECU · the key · static",
+     "RHYME D. His key, the same key. The charm is half gone: the burnt half has chipped away, the top half of the sun is still there, faded. He lifts it on one finger, looks, and lets it swing. He does not take it off.",
+     "garage_dawn", ["HIM:him_worn|touch_charm"], ["bike:rebuild"], ["key_charm_3", "bike_key"],
+     note="Charm state 3: half gone, still part of him.", sb="bg('garage'); charm(.5,.5,3,2.2); hand(.62,.36); tag('RHYME D')")
+shot("S65", "A11", .5, "CU · ignition · static",
+     "RHYME C (close). He turns the same key in the rebuilt bike. The half charm swings; the engine wakes, deep and calm, like breathing, and becomes the beat.",
+     "garage_dawn", ["HIM:him_worn|ride_rebuild"], ["bike:rebuild"], ["key_charm_3", "bike_key", "exhaust_quiet", "helmet_open_him"], ["fx:ember_bars"],
+     note="The thing she gave him starts his new life.", sb="bg('garage'); charm(.45,.5,3,1.4); breath(); tag('RHYME C')")
 shot("S66", "A11", 1, "WS · eye level · static, he passes",
      "RHYME B. Dawn on the causeway. He rides past the bent lamp post, the spot where he first saw her. A glance at his mirror: clean, empty.",
-     "causeway_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["lamp_post_bent", "helmet_open_him"],
+     "causeway_dawn", ["HIM:him_worn|ride_rebuild"], ["bike:rebuild"], ["lamp_post_bent", "helmet_open_him"],
      sb="bg('dawn'); sea(.6,day=1); causeway(.68,bent=.82); bike('cruiser',.45,.66,.5); tag('RHYME B')")
 shot("S67", "A11", 1, "MWS · side profile · same framing as S06",
-     "RHYME A (close). Upright on the cruiser, calm, clean. The same frame as S06, now quiet.",
-     "freeway_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["helmet_open_him"],
+     "RHYME A (close). The same bike, the same frame as S06: no fairing now, upright on flat bars, calm, clean, the half charm swinging under the bars.",
+     "freeway_dawn", ["HIM:him_worn|ride_rebuild"], ["bike:rebuild"], ["helmet_open_him", "key_charm_3"],
      sb="bg('dawn'); hz(.8); bike('cruiser',.5,.8,1.2); dot(.3,.72,EMBER); tag('RHYME A')")
-shot("S68", "A11", 1, "ECU · tank · FULL FRAME",
-     "V13 LET IT FLY. A small moth lands on the half-gone sticker. The surviving curve of the sun fills the frame…",
-     "freeway_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["tank_sticker_3", "moth_small"], ["fx:sun_matchcut"], v="V13",
-     note="Match-cut: the sticker curve sits exactly where the sun will rise in S69.", sb="bg('dawn'); tank(.5,.75,2.2,3); moth(.5,.5)")
+shot("S68", "A11", 1, "ECU · the charm · FULL FRAME",
+     "V13 LET IT FLY. A small dusty moth lands on the half charm swinging from the key. Its surviving curve fills the frame…",
+     "freeway_dawn", ["HIM:him_worn|ride_rebuild"], ["bike:rebuild"], ["key_charm_3", "moth_small"], ["fx:sun_matchcut"], v="V13",
+     note="Match-cut: the charm's curve sits exactly where the sun will rise in S69.", sb="bg('dawn'); charm(.5,.62,3,3.2); moth(.5,.42)")
 shot("S69", "A11", 1, "EWS · straight down the freeway · static",
      "…and becomes the first edge of the rising sun, same curve, same place. The moth lifts off and flies toward it. He sees it, and does not speed up.",
-     "freeway_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["moth_small"], ["fx:sun_matchcut"],
+     "freeway_dawn", ["HIM:him_worn|ride_rebuild"], ["bike:rebuild"], ["moth_small"], ["fx:sun_matchcut"],
      note="The gold glint: never a vehicle, never her.", sb="bg('dawn'); sunedge(.5,.5); road(.5,.5); bike_rear(.5,.82,.5); moth(.55,.4,.4)")
 shot("S70", "A11", .5, "MCU · stick-cam front · fish-eye, slow push (ref 16, closed)",
-     "RHYME G (close). The same front stick-cam as S02, now on the cruiser at dawn: open-face helmet, his calm face, both hands on the bars. A small smile.",
-     "freeway_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["helmet_open_him"], ["fx:lens_fisheye"],
+     "RHYME G (close). The same front stick-cam as S02, now on the rebuilt bike at dawn: open-face helmet, his calm face, both hands on the bars. A small smile.",
+     "freeway_dawn", ["HIM:him_worn|ride_rebuild"], ["bike:rebuild"], ["helmet_open_him"], ["fx:lens_fisheye"],
      sb="bg('dawn'); fisheye_front('cruiser',face=1); tag('RHYME G')")
 shot("S71", "A11", .5, "Full frame · one clean line",
      "One clean ember line on his tempo. Title.", "void_black", fx=["fx:flat_line"],

@@ -351,7 +351,9 @@ def build_ns(p):
         d.arc([x0 - R * .8, y0 - R * .45, x0 + R * .8, y0 + R * .35], 200, 320, fill=(255, 140, 140), width=3)
         sr = 26 * s
         cx, cy = x0 + R * .1, y0 - R * .05
-        if stage < 3:
+        if stage < 0:
+            pass  # plain tank (no sticker any more: the token is the key charm)
+        elif stage < 3:
             d.rounded_rectangle([cx - sr, cy - sr, cx + sr, cy + sr], radius=int(sr * .3), fill=(245, 232, 205))
             d.pieslice([cx - sr * .6, cy - sr * .5, cx + sr * .6, cy + sr * .7], 180, 360, fill=GOLD)
             d.line([(cx - sr * .8, cy + sr * .12), (cx + sr * .8, cy + sr * .12)], fill=INK, width=2)
@@ -361,8 +363,9 @@ def build_ns(p):
                 d.ellipse([rx - rr, ry - rr, rx + rr, ry + rr], fill=(160, 22, 34))
         else:
             d.arc([cx - sr * .6, cy - sr * .5, cx + sr * .6, cy + sr * .7], 185, 355, fill=GOLD, width=max(2, int(4 * s)))
-        p.light(int(cx), int(cy), int(sr * (1.4 if stage < 3 else .7)), GOLD, .4 if stage < 3 else .25)
-        if stage >= 2:
+        if stage >= 0:
+            p.light(int(cx), int(cy), int(sr * (1.4 if stage < 3 else .7)), GOLD, .4 if stage < 3 else .25)
+        if stage >= 2 or stage == -2:
             d.line([(x0 - R * .7, y0 + R * .2), (x0 - R * .1, y0 + R * .3)], fill=(240, 230, 220), width=2)
 
     def hand(x, y):
@@ -738,7 +741,7 @@ def build_ns(p):
             d.line([(X(x) - 40 - k * 20, Y(y) - 30 + k * 6), (X(x) - 120 - k * 20, Y(y) - 30 + k * 6)], fill=(200, 220, 255, 120), width=2)
 
     # -------- v3.1 camera vocabulary (refs 10-21)
-    def fisheye_front(kind, arm=0, who="him", face=0):
+    def fisheye_front(kind, arm=0, who="him", face=0, pillion=0):
         # curved horizon
         d.arc([-W * .4, Y(.42), W * 1.4, Y(1.6)], 180, 360, fill=(0, 0, 0, 120), width=3)
         cx, cy = X(.5), Y(.5)
@@ -760,6 +763,10 @@ def build_ns(p):
             d.ellipse([cx - hr, cy - 40 - 2 * hr, cx + hr, cy - 40], fill=c)
             d.chord([cx - hr + 6, cy - 40 - 2 * hr + 18, cx + hr - 6, cy - 46], 180, 360, fill=(40, 80, 120))
             p.light(cx, cy - 40 - hr, 30, CYAN, .4)
+        if pillion:  # her head on his shoulder, gold visor
+            d.ellipse([cx + 22, cy - 92, cx + 78, cy - 36], fill=c)
+            d.chord([cx + 28, cy - 80, cx + 72, cy - 44], 180, 360, fill=GOLD)
+            p.light(cx + 50, cy - 62, 30, GOLD, .6)
         d.line([(cx - 36, cy - 20), (cx - 110, cy + 60)], fill=c, width=16)
         if arm:
             d.line([(cx + 36, cy - 20), (cx + 200, cy - 70)], fill=c, width=16)
@@ -791,6 +798,23 @@ def build_ns(p):
             d.rectangle([X(.4) + k * 18, Y(.86), X(.4) + k * 18 + 12, Y(.9)], fill=RED if k > 3 else CYAN)
         p.light(X(.49), Y(.86), 40, CYAN, .4)
         d.ellipse([X(.82), Y(.82), X(.98), Y(1.05)], fill=(120, 80, 64))
+
+    def charm(x, y, state, s=1.0):
+        """The key charm: a small half-sun over waves on a ring, hanging from a key."""
+        x0, y0 = X(x), Y(y)
+        d.rounded_rectangle([x0 - 10 * s, y0 - 90 * s, x0 + 10 * s, y0 - 40 * s], radius=int(4 * s), fill=(150, 150, 160))
+        d.ellipse([x0 - 8 * s, y0 - 40 * s, x0 + 8 * s, y0 - 24 * s], outline=(190, 190, 200), width=max(1, int(2 * s)))
+        R = 26 * s
+        box = [x0 - R, y0 - R * 0.9, x0 + R, y0 + R * 1.1]
+        if state < 3:
+            d.pieslice(box, 180, 360, fill=GOLD)
+            for k in range(3):
+                d.line([(x0 - R + k * 6 * s, y0 + 6 * s + k * 7 * s), (x0 + R - k * 6 * s, y0 + 6 * s + k * 7 * s)], fill=GOLD, width=max(1, int(3 * s)))
+            if state == 2:
+                d.pieslice(box, 180, 260, fill=(40, 30, 26))
+        else:
+            d.pieslice(box, 200, 340, fill=(200, 160, 70))
+        p.light(int(x0), int(y0 - R * 0.3), int(R * 1.3), GOLD, .5 if state < 3 else .25)
 
     def sunset(x, y):
         p.light(X(x), Y(y), 70, (255, 150, 60), .7)

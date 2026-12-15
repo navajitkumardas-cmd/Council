@@ -301,3 +301,14 @@ Likely best: (a) for most shots, (b) only for 4–6 hero shots.
 | 5 | **Her guitar pick / a mixtape** | Leaves it in his jacket pocket | Pocket, not bike | Melted pick in his palm | Ties to the music theme, but it isn't on the bike, so it can't be in the sunrise frame. |
 
 **Bike rebuild note:** the user framed it as "the bike remains the same, rebuilt". The most honest rebuild of a crashed superbike is a **café racer or naked bike** (same frame, engine and tank; fairing gone). A cruiser needs a new frame, which makes it less "the same bike". The user chose CLASSIC cruiser in round 5; it is open again if they want café racer.
+
+---
+
+## Round 10 — Key charm, same bike rebuilt, two bikes first, real animation (Director)
+**User decisions, applied everywhere (bible, treatment, shot list, assets, storyboard, prompts):**
+1. **Token = key charm.** A cheap enamel half-sun-over-waves charm she clips onto his key in the ignition, almost as a joke. Pristine → burned but saved → half gone. It survives because it hangs on **the key**, and the same key starts the rebuilt bike (S65): the thing she gave him starts his new life. New/changed shots: S18, S19, S33, S58, S64, S65, S67, S68. Sticker assets retired.
+2. **The rebuild is the same bike.** His superbike, stripped of its fairing into an upright naked bike on the same platform: same frame, engine, wheels and old red tank with the crash scratch; new round headlamp, flat bars, short seat, quiet exhaust. Faired and naked bikes share a platform, so it is honestly the same bike. **No fairing = no armour,** like hers. `bike:cruiser` → `bike:rebuild`; B3/B3d retired; B4 prompt written.
+3. **His superbike has no pillion seat.** Their first rides are always on **two bikes** (S12, S13). The pillion ride (S14) comes later in the act, on **her** bike, shot from a **360 camera mounted on her dash** looking back at him with her behind, at golden hour.
+4. **Animation:** the user wants real frame-by-frame motion. Options and recommendation in `ANIMATION_PLAN.md`: **3D characters rendered as 2D anime (on twos, flat shading, ink lines)** as the backbone, held drawings for still moments, paid AI in-betweening only for a few hero shots with the user's OK. This brings the 3D human build back, but aimed at an anime render instead of a painterly 3D look.
+
+**Still open:** the Japanese coastal city question, and resuming the character session for the A-method S06 test.

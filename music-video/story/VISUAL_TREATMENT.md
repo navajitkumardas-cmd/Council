@@ -56,7 +56,7 @@ Rules:
 | V10 | Lowest | **The Real Bandages.** A white hospital room. He sits with real bandages on his arm and head: the moth man's bandages, now real. On the floor, two burnt wing stubs. | The fantasy cost something real. |
 | V11 | Slow rise | **Unwrapping.** In a mirror, he slowly unwinds the bandages from his face, layer after layer. Each layer that falls lights one ember-orange bar. Underneath is his own face, tired and real, and **seen for the first time** in the film. | He takes his self back. |
 | V12 | Slow rise | **No New Wings.** His shadow on the wall grows moth wings, then they crumble into dust. He just walks on, on his own feet. | Recovery is not a new fantasy; it is walking. |
-| V13 | Ending | **Let It Fly.** On the freeway at dawn, one small moth lands on the worn sticker. When the sun's edge rises, the moth lifts off and flies toward it. He watches it go and does not chase. | Letting go of the obsession, with love and without hate. |
+| V13 | Ending | **Let It Fly.** On the freeway at dawn, one small moth lands on the half-gone key charm. When the sun's edge rises, the moth lifts off and flies toward it. He watches it go and does not chase. | Letting go of the obsession, with love and without hate. |
 
 ### The moth-man look
 - **Head:** a face fully wrapped in off-white bandages, slightly loose and trailing. No eyes are shown, only two **faint gold glints** where the eyes would be: her light, reflected.
@@ -81,7 +81,7 @@ Rules:
   - **Eyes-only ECU** in the helmet opening keeps the face rule (S21).
 - **Vignettes:** slow and floating, with dreamlike drift. The moth man is always shot straight on and centred: no escape.
 - **Transitions:**
-  - Match cuts (sticker → sun, moth flame → crash).
+  - Match cuts (key charm → sun, moth flame → crash).
   - Light-leak wipes.
   - The letterbox opening and closing.
 
@@ -93,7 +93,7 @@ Everything here is made from shapes, light, particles and noise. That is what ou
 - **Characters:** cel-shaded rigs. We need new rigs for:
   - **HIM**, in two outfits.
   - **HER.**
-  - **Two bikes**, sport and cruiser, plus her naked superbike (gold trellis frame).
+  - **Two bikes**, sport and cruiser, plus her naked superbike (gold trellis frame); his bike is rebuilt naked on the same platform.
   - **The moth man.**
 - **The letterbox, grain and chromatic split:** a compositing pass.
 
