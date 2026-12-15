@@ -1,7 +1,7 @@
 # LAST LIGHT — Story Bible v3 (the rider)
 
 > v3 replaces the metaphorical v2, which is kept in `archive/v2_metaphor/`.
-> Status: **draft for the user's review.** The Director will review it next.
+> Status: **v3.2**, with Director round 3 changes applied. Earlier: **draft v3.1**, with the user's answers added (hug, beach city, sport bike → cruiser, gold glint ending). The Director reviews it next.
 
 ## Logline
 A rider who lives on speed and loud music meets a mysterious rider. He falls in love and runs from the feeling. He turns it into noise, and the noise crashes him. In the silence after the crash he learns to hear himself. Then he rides again: alone, but whole.
@@ -14,14 +14,27 @@ He never chose loud music, speed and smoke because they were fun. He chose them 
 It is not a happy ending. She does not come back. He keeps her sticker and his bike, and finds his own rhythm.
 
 ## Characters
-- **HIM:** a rider in a dark jacket and an open-face helmet. His visor reflects the visualiser world, so we always see what he sees. His bike is his whole personality at the start.
+- **HIM:** a rider. At the start he wears a black-and-red race leather jacket and a full-face helmet. At the end he wears a worn jacket and an open-face helmet, so we see his face. His visor reflects the visualiser world, so we always see what he sees. His bike is his whole personality at the start.
   - He is not a bad person. He is wild, does not take life seriously, and is not good with words. He speaks with the throttle.
 - **HER:** a mysterious rider. She has her own bike and her own road. She is calm and in control, and does not need him; she *chooses* to ride with him for a while.
   - She wants someone committed and real. Her leaving is sad, not angry. She is never a villain.
   - Her colour is **gold**.
-- **THE BIKE:** the third character. It is his freedom at the start, his weapon in the middle and wreckage at the low point. At the end it is freedom again, but a different kind.
+- **HER BIKE:** a café racer (proposed). It is classic, steady and well cared for. She rides at her own pace and never races.
+- **THE BIKE:** the third character. **It changes as he changes:**
+  - **Start:** a **sport bike**. It is loud, fast, built for short bursts, aggressive and leaning forward. He lives in the moment.
+  - **Crash:** the sport bike is wrecked.
+  - **Rise:** he rebuilds it by hand into a **cruiser**: upright, low, calm, built for long distances. The salvaged **fuel tank with her sticker** goes onto the new bike, so it is the same heart in a new body.
+  - **End:** a cruiser on a long freeway. He is a man who can go the distance now. It is too late for her, but not too late for him.
+
+  Beyond that, the bike is It is his freedom at the start, his weapon in the middle and wreckage at the low point. At the end it is freedom again, but a different kind.
 - **THE STICKER:** a small gold sun, half-set like a horizon (the "last light"). She sticks it on his fuel tank on a night stop. Without a word, this is her one *small sign*.
   - It wears away a little in every act. At the end it is almost gone: only the curved edge is left. **He does not peel it off.**
+
+## Setting
+A **fictional high-rise beach city with a Miami-like feel**. It has a glass skyline right on the sand, palm-lined ocean roads, pastel art-deco blocks, long causeways over turquoise water, and freeways that run out of the city toward the horizon. Nights are neon pink, cyan and purple. Dawns are soft peach over the sea.
+- **The ocean road** (palms, beach, skyline) is *their* road.
+- **The causeway** is where he first sees her.
+- **The freeway out of town** is the ending: the way out, alone.
 
 ## The world: "the city is the visualiser"
 The whole world is a music visualiser built to the size of a city. It is not realistic. It is painterly and graphic, and everything moves to the track:
@@ -29,6 +42,8 @@ The whole world is a music visualiser built to the size of a city. It is not rea
 - **The road** is a waveform: lane lines are the audio signal, scrolling toward camera.
 - **Street lights, signs and tail-lights** strobe on the beat.
 - **The sky** shows the song's spectrum (bands of colour that pulse with the mids and highs).
+- **The sea** is a spectrum too: waves crest with the hi-hats, and the reflection is a mirrored EQ.
+- **Palm trees** sway on the beat, like metronomes.
 - **Speed lines, halftone dots, chromatic split, glitch tearing and smear frames** are the "cacophony" vocabulary.
 
 The visualiser shows **his inner state**, not just the song. This is the main law:
@@ -55,34 +70,33 @@ The visualiser shows **his inner state**, not just the song. This is the main la
 | # | Time | Beat | What happens | Visualiser state |
 |---|---|---|---|---|
 | 1 | 0:00–0:20 | **Vibing** | Night city. He rides, music blasting, weaving through EQ-bar buildings. Pure joy and pure noise. | Busy, in sync |
-| 2 | 0:20–0:35 | **The glimpse** | He whips past a lone rider. A gold streak in his mirror. In his visor she turns her head: she noticed. | One-beat drop-out, gold line |
-| 3 | 0:35–0:55 | **Shared road** | Later they share a road: she pulls alongside. They ride and race for fun. Night stops at an overlook and a petrol station. **She sticks the sun sticker on his tank.** This happens again and again. | Two waves syncing, warm |
+| 2 | 0:20–0:35 | **The glimpse** | On the causeway at night, he whips past a lone rider on a café racer. A gold streak in his mirror. In his visor she turns her head: she noticed. | One-beat drop-out, gold line |
+| 3 | 0:35–0:55 | **Shared road** | Later they share a road: she pulls alongside. They ride and race for fun. Ocean road, beach-side stops, a petrol station at 3am. **She sticks the sun sticker on his tank.** This happens again and again. | Two waves syncing, warm |
 | 4 | 0:55–1:08 | **It's love** | Alone, small things bring her back: the sticker catches a red light, a gold sign, an empty lane beside him. He realises it is love, and it scares him. | Gold creeping into his solo world |
-| 5 | 1:08–1:20 | **Running** | He stops meeting her. Phone face-down, another road, music louder. | Volume up, her wave muted |
-| 6 | 1:20–1:38 | **Limerence and fighting it** | Isolation turns love into obsession. He fights it with street racing, smoking and riding faster. She is everywhere: in billboards, in every tail-light. | **Full cacophony**, red peaks, glitch |
-| 7 | 1:38–1:48 | **Her vibe changes** | He comes back to the road. She is still there, but further ahead. Her gold is cooler and dimmer. She is pulling away. | Two waves drifting out of phase |
-| 8 | 1:48–1:58 | **Confrontation** | They stop face to face. She asks for something real. He can't find words, so **he revs the engine instead**, and the roar drowns his answer. She looks at him, sad, and rides off. | His noise drowns his voice |
-| 9 | 1:58–2:08 | **Anger and crash** | He rides angry at the world. The visualiser goes white-hot and clips everywhere, then he crashes. | Peak, then **hard silence** |
-| 10 | 2:08–2:25 | **Lowest point** | A grey room. Arm in a sling. The wrecked bike under a sheet. He cleans up his mess: crushes the cigarettes and clears the room. He leaves biking. | Dead, flat line |
-| 11 | 2:25–2:55 | **Slow rise** | See the next section. | Rebuilt one bar at a time |
-| 12 | 2:55–3:15 | **Letting go and riding** | He pulls the sheet off the repaired bike. The sticker is almost worn off. He touches it and leaves it. Engine on: the idle becomes the beat. He rides out at dawn, alone, past the spot where he first saw her. She is not there. He doesn't look for her. | Full, clean, his own tempo |
+| 5 | 1:08–1:32 | **Running → limerence** | He stops meeting her: phone face-down, another road, music louder. **2s cut: her bike alone at the 3am petrol station, an empty space beside it.** Isolation turns love into obsession. He fights it with street racing, smoking and riding faster. She is everywhere: in billboards, in every tail-light. | Volume up, her wave muted, then **full cacophony**: red-pink peaks, glitch |
+| 6 | 1:32–1:44 | **She pulls away** | He comes back to their road, changed: a lit cigarette under his open visor. He cuts in front of her to race a stranger. The red-pink cigarette tip shows in her visor. She eases off the throttle and lets him go. **Her gold cools in this shot**, not before. | Two waves drifting out of phase |
+| 7 | 1:44–2:00 | **Confrontation and the last hug** | They stop on the beach road. Her helmet is off; **his visor stays down** (his wall). She asks for something real. He can't find words, so **he revs the engine instead**, and the roar drowns his answer. She is quiet. Then she steps in and **hugs him, one last time.** His arms rise late; **only his fingertips touch her back** as she lets go, for a few frames. She rides away. | His noise drowns his voice. **During the hug: 3s of silence and warm gold**, the only peace in the middle of the film. Then it slams back. |
+| 8 | 2:00–2:08 | **Anger and crash** | He rides angry at the world. The visualiser clips everywhere, **toxic red-pink burning out to white** (never gold, never ember), then he crashes. | Peak, then **hard silence** |
+| 9 | 2:08–2:25 | **Lowest point** | A grey room. Arm in a sling. The wrecked sport bike under a sheet. He cleans up his mess: crushes the cigarettes and clears the room. He leaves biking. | Dead, flat line |
+| 10 | 2:25–2:55 | **Slow rise** | See the next section. | Rebuilt one bar at a time |
+| 11 | 2:55–3:15 | **Letting go and riding** | He pulls the sheet off the **cruiser he built from the wreck**, the first time we see it whole. The old tank keeps its old paint and the crash scratch, and carries the sticker, almost worn off. He touches it and leaves it. Engine on: the idle becomes the beat, deep and calm. He rides at dawn across the causeway, past the spot where he first saw her, and out onto the **freeway, alone**. **Match cut:** the worn edge of the sticker becomes **the first edge of the rising sun** on the horizon: the same curve in the same place on screen. That is the gold glint. It is never a vehicle and never her. He sees it, smiles a little, and **does not speed up**. The last shot is his calm, open face, then one clean line. | Full, clean, his own tempo |
 
-## The slow rise (beat 11): how to show it
+## The slow rise (beat 10): how to show it
 
 The problem is that "getting better inside" is invisible. The answer is to make it **audible**, then **visible**: the visualiser that died in the crash comes back, but now it is driven by **his own sounds**, not the loud music.
 
 Four layers, about 30 seconds in total:
 
 1. **Silence first (2:25–2:32).** He sits in the quiet. For the first time we hear small real sounds: his breath, a clock, rain on the window. **Each sound draws one small bar** in the grey room, in ember orange, faint. He notices them. This is him listening to himself.
-2. **The city at walking speed (2:32–2:40).** He walks the roads he used to race. At walking speed the city **redraws itself one building at a time**. Things he flashed past now appear: a tea stall, a kid on a bicycle, a dog, the sky. The buildings return as soft, slow bars, not strobing ones. It is world-building, literally: he rebuilds his world by noticing it.
-3. **Repair as self-repair (2:40–2:50).** In the garage he fixes the bike slowly, by hand, part by part. Each part is also something he is fixing in himself. These appear as small match-cut inserts:
-   - **Brakes:** learning to stop.
+2. **The city at walking speed (2:32–2:40).** He walks the roads he used to race. At walking speed the city **redraws itself one building at a time**. Things he flashed past now appear: a cafecito window, a lifeguard tower, a kid on a bicycle, a dog, the sky. The buildings return as soft, slow bars, not strobing ones. It is world-building, literally: he rebuilds his world by noticing it. Time has passed: the sling is off, he has stubble, and the light belongs to a new season.
+   - **The turning point:** he passes his garage. The sheet has slipped, and he sees a corner of the tank and the sticker. He stops, then goes in.
+3. **Rebuilding is rebuilding himself (2:40–2:50).** In the garage he slowly rebuilds the wrecked sport bike, by hand, **into a cruiser**. Its new shape is lower, upright and calmer: the shape of who he is becoming. We only see hands and parts, **never the whole cruiser**, so it can be revealed in beat 11. Three match-cut inserts:
    - **Mirror:** he wipes it clean. He can look back now without staring.
-   - **Headlight:** a new bulb; he can see ahead.
    - **Exhaust:** he fits a quieter one. He doesn't need to be loud.
+   - **The tank:** he moves the old tank with the sticker onto the new frame. He keeps her, but carries her differently.
 
    With each fix, one more ember bar comes back.
-4. **His own rhythm (2:50–2:55).** He puts a hand on his chest. His heartbeat makes the visualiser's kick drum, and the whole orange spectrum comes back on *his* tempo. This is the bridge into the final chorus.
+4. **His own rhythm (2:50–2:55).** He tightens the last bolt, and we hear his heartbeat. It becomes the visualiser's kick drum (and later the engine idle), and the whole orange spectrum comes back on *his* tempo. This is the bridge into the final chorus.
 
 Why it works:
 - It is the exact reverse of the cacophony: healing as subtraction, then rebuilding.
@@ -91,7 +105,7 @@ Why it works:
 
 ## Laws
 1. **Visualiser = his inner state** (see the table above).
-2. **Gold is only hers.** After she leaves, gold appears only in the sticker, which wears down each act: whole, then scuffed, then cracked, then the edge only.
+2. **Gold is only hers.** After she leaves, gold appears only in the sticker, which wears down each act: whole, then scuffed, then cracked, then the edge only. **The one exception is the final sunrise**, which is shaped exactly like the sticker's half-sun. What she gave him becomes the world's light, not a person to chase.
 3. **Ember is only his.** It is never on her and never in the counterfeit red.
 4. **Speaking with the throttle.** He never says a clear sentence until the end, where he says nothing: he just *listens*.
 5. **No villain.** She leaves because she needs commitment, not out of cruelty. He crashes because of his own noise, not because of her.
@@ -99,14 +113,17 @@ Why it works:
 7. **He still loves her.** He keeps the sticker. No hate and no hiding the feeling.
 8. **Tempo:** the fall is fast (2–4s cuts) and the rise is slow (6–10s holds).
 9. **Rhymes:**
-   - A. The opening ride and the final ride use the same road and the same framing, but the visualiser is clean the second time.
-   - B. The first glimpse spot and the empty spot at the end.
+   - A. The opening ride and the final ride use the same framing: a sport bike hunched forward and noisy, then a cruiser sitting upright and clean.
+   - B. The causeway glimpse (her gold streak in his mirror) and the freeway glint (gold far ahead, which he doesn't chase).
    - C. The engine roar drowns his words; at the end the engine idle is calm, like breathing.
-   - D. The sticker: new, then almost gone.
+   - D. The sticker: new, then almost gone, on the same tank on a new bike.
+   - F. The hug: the only silence in the middle of the film, which rhymes with the silence of the slow rise. She taught him what quiet feels like.
    - E. His visor reflection: it shows cacophony in the middle and a clear dawn at the end.
+10. **Readability:** he is always the darkest, simplest shape in frame, and gold is always the brightest point. The film breathes at the glimpse, beat 4, the hug and the rise.
+11. **Flash safety:** beats 1, 5 and 8 must pass a photosensitivity flash test before release.
 
-## Open questions for the user
-1. **Did she look back** when she left (beat 8)?
-2. **Her bike and look:** what is she like? For example, a café racer in a pale jacket with gold hair, or a darker, sleeker look?
-3. **The setting:** your own city's feel (India: roads, chai stalls, highways), or a non-specific neon city?
-4. **The end:** does he pass the glimpse spot and simply ride on? Or is there one tiny moment, such as a gold glint on the horizon, that he sees and lets go?
+## The user's answers (v3.1)
+1. **When she left:** she **hugs him one last time**, then rides away.
+2. **Setting:** a high-rise beach city with a Miami-like feel (fictional; no real landmarks or brands).
+3. **Ending:** the **gold glint** on the horizon. He rides the freeway alone and lets it go.
+4. **Bike change:** a sport bike at the start becomes a cruiser at the end, built for long distance, to show the change in him.

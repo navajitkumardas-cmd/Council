@@ -105,3 +105,33 @@ The user replaced the metaphorical story with a biker story. In the new style th
 **Writer's draft:** STORY_BIBLE.md v3. Its core law is "noise = avoidance, silence = meeting himself". The slow rise is shown as the dead visualiser rebuilt one bar at a time from his own sounds: breath, the city at walking speed, repair as self-repair, then his heartbeat.
 
 **Next gate:** the user answers the open questions, then the Director reviews v3 (round 3), then the shot list, then the storyboard.
+
+---
+
+## Round 3 — Story v3.1 review (Director)
+**Verdict:** APPROVED WITH CHANGES. The story is simple, true and visual: "noise = avoidance, silence = meeting himself" makes the visualiser the story. The ending is honest. Fix these before the shot list.
+
+### Required changes
+1. **Give her pulling away a visible cause (beat 7).** Now she just "drifts". Fix: he comes back changed. A lit cigarette under his open visor; he cuts in front of her to race a stranger. The red-pink tip shows in *her* visor. She eases off and lets him go. Her gold cools in that shot, not before.
+2. **Show what his absence costs her (beat 5).** Add one 2s shot: her bike alone at the 3am petrol station, an empty space beside it, cut against his face-down phone.
+3. **Merge beats 5 and 6, and give the hug room.** New timing: 5+6 running/limerence 1:08–1:32. 7 pull-away 1:32–1:44. 8 confrontation and hug 1:44–2:00 (16s, the 2s silence is now 3s). 9 crash 2:00–2:08.
+4. **The hug: his arms close late, on her back, as she is already letting go.** Fingertips only, for a few frames. Empty air would read as a joke. His visor stays down through the talk (his wall); her helmet is off.
+5. **The slow rise: cut the repair inserts from six to three.** Keep: exhaust (quieter), mirror (wiped clean), tank (moved over). Drop brakes, headlight and seat. They are too literal to read in 1.5s.
+6. **The slow rise needs a trigger and a sign of time.** On his walk he passes the garage; the sheet has slipped and he sees a corner of the tank and sticker. That is the turn. Time cues: sling off, stubble, new-season light.
+7. **Do not show the whole cruiser in the rise.** Show only parts and hands, so the sheet pull in beat 12 is a real reveal.
+8. **Drop the hand-on-chest.** It is a cliché. We hear his heartbeat as he tightens the last bolt; the kick drum and, in beat 12, the engine idle take the same tempo.
+9. **Fix the gold law conflict at the end.** Law 2 says that after she leaves, gold is only the sticker. A "gold glint far ahead" reads as *her bike*. Fix: the glint is the **first edge of the rising sun**, the exact shape of the half-sun sticker. A horizon, never a vehicle. Match-cut from the worn sticker edge to the sun edge (same curve, same screen position). He does not speed up; the last shot is his calm open face, then the clean line. Update law 2.
+10. **Define "white-hot" in beat 9** as toxic red-pink clipping into white. It is not gold and not ember.
+11. **Photosensitive safety.** Beats 1, 6 and 9 must pass a flash test (no more than 3 full-screen flashes per second, no saturated red flashing). This is a hard rule for release.
+
+### Optional ideas
+- **Readability:** he is always the darkest, simplest shape; the noise stays behind him; gold is the brightest point. One focal point per shot.
+- **Breathing points:** the glimpse, beat 4 (half the layers, calm before the overload), the hug, the rise.
+- **Beat 4, "it scares him":** he catches himself smiling in the mirror; the smile drops.
+- **Miami detail:** a cafecito window instead of a tea stall; a lifeguard tower.
+- **The tank:** keep its old paint and crash scratch; the mismatch reads as "kept".
+- **Rhyme B marker:** a bent lamp post marks the causeway spot.
+
+### Questions for the user
+1. Where are the quiet parts of the song? I need them to place the crash silence and the rise; if there are none, we build silence in the edit.
+2. Is the sunrise as the gold glint (change 9) true to what you meant, or was the glint something specific in your real life?
