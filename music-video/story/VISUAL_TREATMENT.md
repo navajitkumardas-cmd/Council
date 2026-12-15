@@ -73,6 +73,12 @@ Rules:
   - Smooth and sliding. Low tracking alongside the bikes, wide drone-like moves over the skyline and sea, and slow push-ins on faces.
   - Handheld only in the fall.
   - Locked-off still frames in the lowest point and the rise.
+- **Rig cameras (moodboard v2, refs 10–21).** The riding is shot like a rider films himself, so the audience rides with him:
+  - **POV over the dash:** bars and a glowing digital dash at the bottom of frame, tail-lights ahead (S04, S36). Graphic dash, no numbers or text.
+  - **Helmet-cam over the shoulder:** 3/4 rear, the visor reflecting the world (S03).
+  - **Front stick-cam, 360 fish-eye:** curved horizon, the tank huge in the foreground, the rider facing us (S02, S12, S70). S02 and S70 are rhyme G: one arm out and loud, then both hands, calm, face seen.
+  - **Low front 3/4, wide lens on the headlight:** the lamp flares into the lens (S14).
+  - **Eyes-only ECU** in the helmet opening keeps the face rule (S21).
 - **Vignettes:** slow and floating, with dreamlike drift. The moth man is always shot straight on and centred: no escape.
 - **Transitions:**
   - Match cuts (sticker → sun, moth flame → crash).

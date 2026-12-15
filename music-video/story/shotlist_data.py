@@ -91,9 +91,9 @@ ASSETS = {
     "pose:sit_floor": ("Pose", "CHAR", "exists", ""),
     "pose:smoke": ("Pose", "CHAR", "exists", ""),
     "pose:ride_sport_angry": ("Pose", "CHAR", "variant", "ride_sport, lower, elbows out, head down."),
-    "pose:ride_pillion": ("Pose", "CHAR", "needed", "Her behind him on the bobber, arms round his waist, cheek turned."),
+    "pose:ride_pillion": ("Pose", "CHAR", "needed", "Her behind him on the bobber, arms round his waist, chin resting on his shoulder (ref 11)."),
     "pose:straddle_stopped": ("Pose", "CHAR", "needed", "Sitting on a stopped bike, one foot down."),
-    "pose:sit_bike_waiting": ("Pose", "CHAR", "needed", "Her sitting sideways on the parked bobber, helmet on her knee."),
+    "pose:sit_bike_waiting": ("Pose", "CHAR", "needed", "Her sitting side-saddle on the parked bobber, one foot down, helmet on her knee or on the tank (ref 21)."),
     "pose:sticker_press": ("Pose", "CHAR", "needed", "Her hand pressing a sticker flat with two fingers; other hand on the tank."),
     "pose:run_handhold": ("Pose", "CHAR", "needed", "Pair: running hand in hand (run cycle), she pulls ahead."),
     "pose:look_mirror": ("Pose", "CHAR", "needed", "Head turned to the bike mirror, visor up a crack: eyes only."),
@@ -118,12 +118,12 @@ ASSETS = {
     "pose:touch_tank": ("Pose", "CHAR", "needed", "Fingertips resting on the tank sticker."),
 
     # ---------------- bikes / vehicles (ENV) ----------------
-    "bike:superbike": ("Bike", "ENV", "exists", "Red full-fairing superbike."),
+    "bike:superbike": ("Bike", "ENV", "exists", "Red full-fairing superbike. Livery: our own 90s race-replica style (ref 21), red/white/black, NO sponsor marks."),
     "bike:superbike_sticker": ("Bike", "ENV", "variant", "Superbike with the sticker decal on the tank (wear stage by shot)."),
     "bike:wreck": ("Bike", "ENV", "exists", "Wrecked superbike."),
     "bike:wreck_sheeted": ("Bike", "ENV", "exists", "Wreck under the dust sheet (props.sheet_over_bike), slipped corner shows the tank."),
     "bike:bobber": ("Bike", "ENV", "exists", "Her black bobber."),
-    "bike:cruiser": ("Bike", "ENV", "exists", "Rebuilt cruiser with the old red tank, crash scratch, sticker edge."),
+    "bike:cruiser": ("Bike", "ENV", "exists", "Rebuilt cruiser with the old red tank, crash scratch, sticker edge. Proportions from ref 17 (classic cruiser: ~2310 mm long, ~1595 mm wheelbase, ~1200 mm tall, ~920 mm across the bars; spoked wheels, twin rear shocks, V-twin, pull-back bars, round headlamp). Style pending user answer (classic vs power cruiser, ref 18)."),
     "bike:cruiser_partial": ("Bike", "ENV", "needed", "Build stages: bare frame on a stand, parts on the floor, NEVER the whole bike."),
     "bike:racer_bikes": ("Bike", "ENV", "variant", "2 stranger race bikes (superbike recolours, no logos)."),
     "bike:traffic": ("Bike", "ENV", "needed", "Generic background cars as light shapes and tail-lights. No brands."),
@@ -142,7 +142,7 @@ ASSETS = {
     "cig_pack_ashtray": ("Prop", "ENV", "needed", "Unbranded crushed pack + full ashtray + bin."),
     "phone": ("Prop", "ENV", "exists", "Face-down. Needs a gold under-glow when it buzzes."),
     "handlebar_switch": ("Prop", "ENV", "needed", "Left switch-gear / volume rocker close-up, unbranded."),
-    "gauge_cluster": ("Prop", "ENV", "needed", "Tacho needle into the red (graphic, no numbers)."),
+    "gauge_cluster": ("Prop", "ENV", "needed", "Glowing digital dash seen over the bars in POV; tacho bar into the red. Graphic only, no numbers or text (refs 10, 14)."),
     "wrench": ("Prop", "ENV", "exists", ""),
     "mirror_part": ("Prop", "ENV", "exists", ""),
     "exhaust_quiet": ("Prop", "ENV", "exists", ""),
@@ -161,6 +161,12 @@ ASSETS = {
     "moth_small": ("Prop", "ENV", "needed", "One small real moth (V13), dusty grey-brown."),
 
     # ---------------- FX / visualiser (COMP) ----------------
+    "club_night": ("Location", "ENV", "needed", "Club interior: blue haze, pink beam, star-flare lights, a crowd as soft blurred shapes (ref 13)."),
+    "X:club_crowd": ("Outfit", "CHAR", "needed", "Low-detail crowd silhouettes (motion-blurred). One woman turns: one frame with a gold visor."),
+    "pose:ride_arm_out": ("Pose", "CHAR", "needed", "Riding sat up, one arm out to the side, palm open (ref 16)."),
+    "headphones_her": ("Prop", "ENV", "needed", "Her headphones worn round the neck (ref 21). Unbranded."),
+    "fx:lens_fisheye": ("FX", "COMP", "needed", "360 stick-cam fish-eye lens: curved horizon, tank huge in the foreground (refs 15, 16)."),
+    "fx:lens_flare": ("FX", "COMP", "needed", "Headlight / star flares and halation blooming into the lens (refs 11, 13)."),
     "fx:eq_city": ("FX", "COMP", "needed", "Buildings as EQ bars driven by audio."),
     "fx:waveform_road": ("FX", "COMP", "needed", "Lane lines as a scrolling waveform (one wave, or two syncing)."),
     "fx:gold_line": ("FX", "COMP", "needed", "Single gold line across frame on the drop-out."),
@@ -195,18 +201,18 @@ shot("S01", "A1", 2, "EWS · high · slow push over the sea",
      "Night. The beach city from above. Buildings pump like EQ bars. One headlight streaks along the ocean road.",
      "city_night_aerial", fx=["fx:eq_city", "fx:letterbox"], note="Establishing. Letterbox on.",
      sb="bg('night'); sea(.66); skyline(.62,eq=1); streak([(.1,.8),(.5,.74),(.95,.7)],CYAN); cam('push in')")
-shot("S02", "A1", 1, "MS · low · tracking alongside",
-     "HIM on the red superbike, hunched, full-face helmet. Lane lines scroll as a waveform under him.",
-     "ocean_road_night", ["HIM:him_race|ride_sport"], ["bike:superbike"], ["helmet_full_him", "palm"], ["fx:waveform_road"],
-     sb="bg('night'); skyline(.5,eq=1,dim=1); palm(.85,.6,.35); wave(.8,CYAN); bike('sport',.45,.78,.9); cam('track →')")
-shot("S03", "A1", 1, "ECU · his visor",
-     "The city scrolls across his visor in cyan and magenta: what he sees, all noise and joy.",
-     "visor_insert", ["HIM:him_race|ride_sport"], props=["helmet_full_him"], fx=["fx:eq_city"],
-     sb="bg('night'); visor(.5,.52,.42,'city')")
-shot("S04", "A1", 1, "WS · eye level · whip-pan",
-     "He weaves through traffic on the neon boulevard. Tail-lights strobe on the beat.",
-     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike", "bike:traffic"], fx=["fx:eq_city"],
-     note="Flash test.", sb="bg('night'); skyline(.55,eq=1); road(.5,.55); taillights(8); bike_rear(.55,.78,.7); cam('whip')")
+shot("S02", "A1", 1, "MS · stick-cam front · 360 fish-eye, low over the tank (ref 16)",
+     "Front stick-cam: the tank fills the bottom of frame, he sits up and lets go with one hand, arm out to the city. Wild, free, a little reckless. Lane lines scroll as a waveform behind him.",
+     "ocean_road_night", ["HIM:him_race|ride_arm_out"], ["bike:superbike"], ["helmet_full_him", "palm"], ["fx:waveform_road", "fx:lens_fisheye"],
+     note="RHYME G (open): one arm out, loud. S70 closes it.", sb="bg('night'); skyline(.5,eq=1,dim=1); fisheye_front('sport',arm=1); tag('RHYME G')")
+shot("S03", "A1", 1, "CU · helmet-cam · over the shoulder, 3/4 rear (ref 14)",
+     "Over his shoulder: his iridescent-dark visor fills frame-right and reflects the city in cyan and magenta; the road and the digital dash run ahead. What he sees, all noise and joy.",
+     "visor_insert", ["HIM:him_race|ride_sport"], props=["helmet_full_him", "gauge_cluster"], fx=["fx:eq_city"],
+     sb="bg('night'); road(.35,.45); overshoulder('city')")
+shot("S04", "A1", 1, "POV · over his dash · whip into traffic (ref 10)",
+     "POV over his bars and glowing dash: he dives between car tail-lights down the neon boulevard. Tail-lights strobe on the beat.",
+     "boulevard_night", ["HIM:him_race|ride_sport"], ["bike:superbike", "bike:traffic"], ["gauge_cluster"], ["fx:eq_city"],
+     note="Flash test.", sb="bg('night'); skyline(.5,eq=1); road(.5,.5); taillights(8); povdash(); cam('whip')")
 shot("S05", "A1", 1.5, "EWS · floating drift · FULL FRAME",
      "V1 THE COMET. He and the bike stretch into one streak of light that writes the melody across the skyline like a pen on staff lines.",
      "city_night_aerial", ["HIM:him_race|ride_sport"], ["bike:superbike"], fx=["fx:comet", "fx:eq_city"], v="V1",
@@ -239,18 +245,18 @@ shot("S11", "A2", 1.5, "MWS · low · behind her · slow follow",
      sb="bg('night'); sea(.6); causeway(.68); bike_rear(.5,.8,1.0,GOLD,'her'); dot(.52,.6,EMBER,3)")
 
 # ===== A3 SHARED ROAD (8 bars) =====
-shot("S12", "A3", 1, "MS two-shot · tracking alongside",
-     "Another night. She pulls alongside him on the ocean road. One small nod. Two waveforms on the road.",
-     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber"], ["bike:superbike", "bike:bobber"], fx=["fx:waveform_road"],
-     sb="bg('night'); skyline(.5,eq=1,dim=1); wave(.84,EMBER); wave(.88,GOLD); bike('sport',.32,.8,.7); bike('bobber',.68,.8,.7)")
+shot("S12", "A3", 1, "MS · stick-cam front on HER · fish-eye (ref 15)",
+     "Another night. Front stick-cam on her bobber: mirror-gold visor, calm, both hands on the bars. He drifts into the edge of frame alongside. One small nod. Two waveforms on the road.",
+     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber"], ["bike:superbike", "bike:bobber"], fx=["fx:waveform_road", "fx:lens_fisheye"],
+     sb="bg('night'); skyline(.5,eq=1,dim=1); wave(.9,EMBER); wave(.94,GOLD); fisheye_front('bobber',who='her'); dot(.9,.62,EMBER,5)")
 shot("S13", "A3", 1, "WS · high · drone follow",
      "They play between the palms: he shoots ahead and loops back; she keeps her own pace and he learns to match it. His ember tail-light and her gold one weave round each other.",
      "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber"], ["bike:superbike", "bike:bobber"], ["palm"], ["fx:waveform_road"],
      sb="bg('night'); road(.5,.35); palm(.12,.8,.4); palm(.9,.8,.45); weave()")
-shot("S14", "A3", 1, "MS · eye level · tracking · DAY",
-     "Daytime, warm film. He rides HER bobber; she sits behind him, arms round his waist (moodboard 02). Trust.",
-     "beach_road_day", ["HIM:him_race|ride_bobber", "HER:her_street|ride_pillion"], ["bike:bobber"], ["helmet_full_him", "helmet_gold_her"],
-     note="Only daylight in the first half. Her helmet ON (face still hidden).", sb="bg('day'); sea(.6,day=1); bike('bobber',.5,.8,1.0,pillion=1)")
+shot("S14", "A3", 1, "MS · low front 3/4 · wide lens on the headlight · tracking (ref 11)",
+     "Daytime, warm film. He rides HER bobber; she sits behind with her chin on his shoulder, eyes hidden by her visor, arms round his waist (moodboard 02). The headlight flares into the lens. Trust.",
+     "beach_road_day", ["HIM:him_race|ride_bobber", "HER:her_street|ride_pillion"], ["bike:bobber"], ["helmet_full_him", "helmet_gold_her"], ["fx:lens_flare"],
+     note="Only daylight in the first half. Her helmet ON (face still hidden). Night-tunnel version is an open question (refs 11, 12).", sb="bg('day'); sea(.6,day=1); bike('bobber',.55,.82,1.1,pillion=1); flare(.22,.7)")
 shot("S15", "A3", 1, "WS · locked off",
      "3am petrol station. Both bikes under the canopy, side by side. She sits on her bobber; he leans on his. Plant this exact frame.",
      "petrol_station_3am", ["HIM:him_race|stand", "HER:her_race|sit_bike_waiting"], ["bike:superbike", "bike:bobber"], ["petrol_pump"],
@@ -278,10 +284,10 @@ shot("S20", "A4", 1, "POV MWS · side mirror + empty lane",
      "The lane beside him is empty. A gold shop sign slides past where she would be.",
      "intersection_night", ["HIM:him_race|ride_sport"], ["bike:superbike_sticker"], fx=["fx:waveform_road"],
      sb="bg('night'); road(.5,.5); wave(.85,EMBER); box(.75,.4,.1,.06,GOLD); tag('empty lane')")
-shot("S21", "A4", 1, "MCU · his mirror",
-     "He catches himself smiling in the mirror (visor cracked open: EYES ONLY). The smile drops.",
+shot("S21", "A4", 1, "ECU · eyes in the helmet aperture (ref 20)",
+     "He catches himself smiling in the mirror: only his eyes, framed by the helmet opening, one warm stripe of light across them. The smile reaches his eyes, then drops.",
      "intersection_night", ["HIM:him_race|look_mirror"], ["bike:superbike_sticker"], ["mirror_part", "helmet_full_him"],
-     note="Face rule: his full face is not seen until V11.", sb="bg('night'); mirror(.5,.5,.3,'eyes')")
+     note="Face rule: his full face is not seen until V11.", sb="bg('black'); eyes_ecu()")
 shot("S22", "A4", 2, "ECU → CU · inside the visor · FULL FRAME",
      "V4 HELMET GARDEN. Gold flowers quietly bloom over his reflection and fill the visor. He snaps it up in panic; petals scatter in the wind.",
      "visor_insert", ["HIM:him_race|visor_flip"], props=["helmet_full_him"], fx=["fx:gold_flowers"], v="V4",
@@ -299,10 +305,10 @@ shot("S25", "A5", .5, "EWS · top-down",
      "At the causeway fork he swings onto the other road, away from the ocean road.",
      "causeway_fork_high", ["HIM:him_race|ride_sport"], ["bike:superbike_sticker"],
      sb="bg('night'); fork(); dot(.42,.55,EMBER,4)")
-shot("S26", "A5", .5, "ECU · thumb on switch",
-     "His thumb jams the volume up. The visualiser clips red.",
-     "boulevard_night", ["HIM:him_race|ride_sport"], props=["handlebar_switch"], fx=["fx:glitch_clip"],
-     sb="bg('night'); thumb(); glitch(4)")
+shot("S26", "A5", .5, "MS · handheld · flash, smeared crowd (ref 13)",
+     "A loud club, blue haze and star flares. In the blur a woman turns to look: for one frame she has a gold visor, then she is a stranger. He turns the music in his head up.",
+     "club_night", ["HIM:him_race|stand", "X:club_crowd|stand"], fx=["fx:glitch_clip", "fx:lens_flare"],
+     note="Flash test. She is everywhere (limerence).", sb="bg('blue'); crowd(); dot(.5,.45,GOLD,9); starflare(5)")
 shot("S27", "A5", 2, "WS · straight on · centred · FULL FRAME",
      "V5 THE MOTH MAN. Face wrapped in bandages, two faint gold glints for eyes, heavy dusty wings. He shuffles stiffly, a frame behind the beat, toward a giant pulsing flame. Behind him, more of him. Moth dust falls like ash.",
      "moth_lot", ["MOTH:moth|zombie", "MOTH:moth_crowd|zombie"], fx=["fx:moth_dust"], v="V5",
@@ -342,10 +348,10 @@ shot("S35", "A6", 1, "ECU · her gold visor",
      "The red-pink cigarette tip reflected in her mirror-gold visor.",
      "ocean_road_night", ["HER:her_race|ride_bobber"], props=["helmet_gold_her"],
      sb="bg('night'); visor(.5,.52,.42,'gold'); dot(.42,.5,PINK,6)")
-shot("S36", "A6", 1, "WS · handheld",
-     "A stranger racer roars past. He cuts in front of her to chase it.",
-     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber", "X:racers|ride_sport"], ["bike:superbike_sticker", "bike:bobber", "bike:racer_bikes"],
-     sb="bg('night'); road(.5,.45); bike_rear(.55,.62,.4); bike_rear(.45,.55,.3); bike_rear(.5,.85,.8,GOLD,'her'); arrow(.6,.75,.5,.62)")
+shot("S36", "A6", 1, "POV · over his dash · handheld (ref 10)",
+     "A stranger racer roars past. POV over his dash: he swings out past her gold tail-light and chases the stranger's red one.",
+     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber", "X:racers|ride_sport"], ["bike:superbike_sticker", "bike:bobber", "bike:racer_bikes"], ["gauge_cluster"],
+     sb="bg('night'); road(.5,.45); bike_rear(.62,.62,.35,RED); bike_rear(.38,.7,.4,GOLD,'her'); povdash()")
 shot("S37", "A6", 1, "MS · her hand · then MWS",
      "Her hand eases off the throttle. She drops back and lets him go. Her gold cools in this shot, and only here.",
      "ocean_road_night", ["HER:her_race|ride_bobber"], ["bike:bobber"], fx=["fx:waveform_road"],
@@ -487,9 +493,10 @@ shot("S69", "A11", 1, "EWS · straight down the freeway · static",
      "…and becomes the first edge of the rising sun, same curve, same place. The moth lifts off and flies toward it. He sees it, and does not speed up.",
      "freeway_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["moth_small"], ["fx:sun_matchcut"],
      note="The gold glint: never a vehicle, never her.", sb="bg('dawn'); sunedge(.5,.5); road(.5,.5); bike_rear(.5,.82,.5); moth(.55,.4,.4)")
-shot("S70", "A11", .5, "CU · his face · slow push",
-     "His calm, open face. A small smile.", "freeway_dawn", ["HIM:him_worn|ride_cruiser"], props=["helmet_open_him"],
-     sb="bg('dawn'); face(.5,.5)")
+shot("S70", "A11", .5, "MCU · stick-cam front · fish-eye, slow push (ref 16, closed)",
+     "RHYME G (close). The same front stick-cam as S02, now on the cruiser at dawn: open-face helmet, his calm face, both hands on the bars. A small smile.",
+     "freeway_dawn", ["HIM:him_worn|ride_cruiser"], ["bike:cruiser"], ["helmet_open_him"], ["fx:lens_fisheye"],
+     sb="bg('dawn'); fisheye_front('cruiser',face=1); tag('RHYME G')")
 shot("S71", "A11", .5, "Full frame · one clean line",
      "One clean ember line on his tempo. Title.", "void_black", fx=["fx:flat_line"],
      note="Only on-screen text: the title card.", sb="bg('black'); hline(.5,EMBER,clean=1)")

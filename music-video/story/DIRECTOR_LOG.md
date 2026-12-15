@@ -180,3 +180,41 @@ The user replaced the metaphorical story with a biker story. In the new style th
 6. **Title card:** only at the very end (S71), or also a small one at the start?
 
 **Next gate:** your answers → shot list v3.1 → the build sessions start on the test shots (S06, S18, S27, S42, S69) → animatic v2 from the storyboard panels.
+
+---
+
+## Round 5 — Camera and bike references (Director)
+The user sent 12 references (camera shots + bikes). Logged as **moodboard v2, refs 10–21**, text only (see risk 1).
+
+### Changes (shot list v3.1; still 71 shots, 78 bars)
+| Shot | Was | Now | Ref |
+|---|---|---|---|
+| S02 | Low tracking side MS | **Front stick-cam fish-eye**, he rides with one arm out. Opens **rhyme G** | 16 |
+| S03 | Flat visor ECU | **Helmet-cam over the shoulder**, visor reflecting the city, dash ahead | 14 |
+| S04 | WS whip-pan | **POV over his dash**, diving between tail-lights | 10 |
+| S12 | Two-shot tracking | **Front stick-cam on her**: gold visor, calm, both hands; he drifts in at the edge | 15 |
+| S14 | Day pillion MS | **Low front 3/4 wide angle, headlight flare**; her chin on his shoulder | 11 |
+| S21 | Mirror with eyes | **Eyes-only ECU** in the helmet opening, a warm stripe of light | 20 |
+| S26 | Thumb on the volume switch (weak) | **Club crowd in flash-blur**: a woman turns, for one frame she has a gold visor | 13 |
+| S36 | WS handheld | **POV over his dash** swinging past her gold tail-light to chase a red one | 10 |
+| S70 | CU face | **Front stick-cam on the cruiser**, both hands, open face, small smile. Closes **rhyme G** | 16 |
+
+New asset requests: `club_night`, `X:club_crowd`, `pose:ride_arm_out`, `headphones_her`, `fx:lens_fisheye`, `fx:lens_flare`. Updated specs: `ride_pillion` (chin on shoulder), `sit_bike_waiting` (side-saddle), `gauge_cluster` (glowing dash, graphic only), `bike:superbike` (our own 90s race-replica livery, no sponsor marks), `bike:cruiser` (proportions from ref 17).
+
+### Why
+- The rig cameras put the audience **on the bike with him**. That is the "loves riding" half of the story, which was told too much from outside.
+- **Rhyme G** (S02 → S70) is the clearest picture of his change in one frame type: arm out, helmet shut, loud → both hands, face open, calm.
+- S26 was the weakest shot in the fall. The club shot says "she is everywhere" with a person, not a graphic.
+
+### Risks
+1. **This repository is public.** I did not commit the new photos. The **first nine moodboard photos (`moodboard/01–09.jpg`) and `moodboard_sheet.jpg` are already public** in the repo, which goes against "reference photos stay internal". Removing them from the current branch is easy; removing them from git history needs a history rewrite and a force-push, which I won't do without your say. Making the repository private is the simplest fix.
+2. **Ref 12 is a well-known feature-film frame.** We take the feeling of the pillion ride only; we must not recreate its framing, green tunnel and cigarette together.
+3. **Brands in refs 10, 14, 18, 20, 21** (bike makers, helmet makers, tobacco and fuel sponsors). None of it goes in the film: our own livery, blank helmets, graphic dash.
+4. **Fish-eye shots** must be a lens effect in comp on the 3D render (one rig, one setting), or the three stick-cam shots won't match.
+
+### Open questions for the user
+1. **The cruiser:** the **classic cruiser** (ref 17: long, low, upright, spoked wheels, round lamp) or the **power cruiser** (ref 18: muscular, fat rear tyre)? *My pick: classic.* It is the biggest change from the hunched superbike (rhyme A), and it says "calm, long distance". The old red race tank on a classic frame also reads clearly as "kept". The power cruiser is believable as a rebuild, but it is still aggressive.
+2. **The pillion ride (S14):** keep it by **day** (moodboard 02, warm film), or make it a **night tunnel** ride (refs 11, 12)? Day gives the first half one breath of daylight; night is more intimate and more "Weeknd feel".
+3. **His superbike livery:** OK to give it a 90s race-replica style (ref 21) in our own red/white/black colours with no sponsor marks?
+4. **Moodboard photos 01–09:** should I remove them from the repo, and do you want to make the repo private?
+5. Still open from round 4: the song, moth-man bandages, sticker text, does she look back, does she speak, the title card.

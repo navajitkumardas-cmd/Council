@@ -727,6 +727,94 @@ def build_ns(p):
         for k in range(6):
             d.line([(X(x) - 40 - k * 20, Y(y) - 30 + k * 6), (X(x) - 120 - k * 20, Y(y) - 30 + k * 6)], fill=(200, 220, 255, 120), width=2)
 
+    # -------- v3.1 camera vocabulary (refs 10-21)
+    def fisheye_front(kind, arm=0, who="him", face=0):
+        # curved horizon
+        d.arc([-W * .4, Y(.42), W * 1.4, Y(1.6)], 180, 360, fill=(0, 0, 0, 120), width=3)
+        cx, cy = X(.5), Y(.5)
+        c = INK if p.dark() else (40, 34, 36)
+        # rider torso + arms to the bars
+        d.polygon([(cx - 46, cy + 40), (cx + 46, cy + 40), (cx + 36, cy - 40), (cx - 36, cy - 40)], fill=c)
+        hr = 34
+        if who == "her":
+            d.ellipse([cx - hr, cy - 40 - 2 * hr, cx + hr, cy - 40], fill=c)
+            d.chord([cx - hr + 6, cy - 40 - 2 * hr + 18, cx + hr - 6, cy - 46], 180, 360, fill=GOLD)
+            p.light(cx, cy - 40 - hr, 40, GOLD, .7)
+        elif face:
+            d.ellipse([cx - hr, cy - 40 - 2 * hr, cx + hr, cy - 40], fill=(60, 56, 54))
+            d.ellipse([cx - hr + 8, cy - 40 - 2 * hr + 14, cx + hr - 8, cy - 44], fill=(205, 150, 120))
+            for ex in (-10, 10):
+                d.ellipse([cx + ex - 3, cy - 82, cx + ex + 3, cy - 77], fill=INK)
+            d.arc([cx - 9, cy - 70, cx + 9, cy - 58], 20, 160, fill=(120, 60, 50), width=2)
+        else:
+            d.ellipse([cx - hr, cy - 40 - 2 * hr, cx + hr, cy - 40], fill=c)
+            d.chord([cx - hr + 6, cy - 40 - 2 * hr + 18, cx + hr - 6, cy - 46], 180, 360, fill=(40, 80, 120))
+            p.light(cx, cy - 40 - hr, 30, CYAN, .4)
+        d.line([(cx - 36, cy - 20), (cx - 110, cy + 60)], fill=c, width=16)
+        if arm:
+            d.line([(cx + 36, cy - 20), (cx + 200, cy - 70)], fill=c, width=16)
+            d.ellipse([cx + 192, cy - 84, cx + 222, cy - 56], fill=c)
+        else:
+            d.line([(cx + 36, cy - 20), (cx + 110, cy + 60)], fill=c, width=16)
+        # huge tank in the foreground
+        tank_col = {"sport": (150, 20, 30), "cruiser": (150, 20, 30), "bobber": (20, 18, 22)}[kind]
+        d.ellipse([cx - 170, Y(.7), cx + 170, Y(1.2)], fill=tank_col)
+        d.ellipse([cx - 22, Y(.74), cx + 22, Y(.8)], outline=(180, 180, 190), width=3)
+        d.line([(cx - 150, cy + 64), (cx + 150, cy + 64)], fill=(30, 30, 36), width=8)
+
+    def overshoulder(what):
+        d.ellipse([X(.5), Y(.15), X(1.15), Y(1.05)], fill=(18, 16, 22))
+        vb = [X(.55), Y(.32), X(.98), Y(.62)]
+        d.rounded_rectangle(vb, radius=40, fill=(20, 60, 90))
+        for k in range(10):
+            bx = vb[0] + 14 + k * 24
+            h = r.randint(10, 50)
+            d.rectangle([bx, vb[3] - 10 - h, bx + 10, vb[3] - 10], fill=CYAN if k % 2 else MAG)
+        p.light(X(.76), Y(.47), 80, MAG, .4)
+        d.rectangle([X(.1), Y(.8), X(.35), Y(.9)], fill=(16, 16, 20))
+        d.rectangle([X(.13), Y(.82), X(.32), Y(.88)], fill=(40, 120, 140))
+
+    def povdash():
+        d.polygon([(0, H), (X(.15), Y(.78)), (X(.85), Y(.78)), (W, H)], fill=(10, 10, 12))
+        d.rectangle([X(.38), Y(.8), X(.6), Y(.93)], fill=(20, 40, 50), outline=(80, 90, 100))
+        for k in range(6):
+            d.rectangle([X(.4) + k * 18, Y(.86), X(.4) + k * 18 + 12, Y(.9)], fill=RED if k > 3 else CYAN)
+        p.light(X(.49), Y(.86), 40, CYAN, .4)
+        d.ellipse([X(.82), Y(.82), X(.98), Y(1.05)], fill=(120, 80, 64))
+
+    def flare(x, y):
+        p.light(X(x), Y(y), 90, (255, 240, 200))
+        d.ellipse([X(x) - 26, Y(y) - 26, X(x) + 26, Y(y) + 26], fill=(255, 250, 230))
+        d.line([(X(x) - 140, Y(y)), (X(x) + 140, Y(y))], fill=(255, 230, 190, 140), width=2)
+
+    def eyes_ecu():
+        d.rectangle([0, 0, W, H], fill=(14, 20, 40))
+        d.rounded_rectangle([X(.12), Y(.34), X(.88), Y(.7)], radius=40, fill=(150, 100, 70))
+        d.rectangle([X(.12), Y(.47), X(.88), Y(.55)], fill=(220, 160, 110))
+        for ex in (.33, .67):
+            d.ellipse([X(ex) - 34, Y(.5) - 12, X(ex) + 34, Y(.5) + 12], fill=WHITE)
+            d.ellipse([X(ex) - 12, Y(.5) - 12, X(ex) + 12, Y(.5) + 12], fill=(70, 40, 24))
+            d.arc([X(ex) - 40, Y(.5) - 4, X(ex) + 40, Y(.5) + 26], 200, 340, fill=(60, 30, 20), width=3)
+            d.line([(X(ex) - 34, Y(.42)), (X(ex) + 30, Y(.4))], fill=(40, 26, 20), width=7)
+        d.rounded_rectangle([X(.12), Y(.34), X(.88), Y(.7)], radius=40, outline=(10, 10, 16), width=10)
+
+    def crowd():
+        d.polygon([(X(.2), 0), (X(.6), 0), (X(.9), Y(.3)), (X(.4), Y(.35))], fill=(255, 120, 170, 70))
+        for _ in range(18):
+            x, y = r.randint(-20, W), r.randint(Y(.45), Y(.7))
+            d.ellipse([x, y, x + 50, y + 60], fill=(10, 20, 50, 200))
+            d.rectangle([x - 10, y + 50, x + 60, H], fill=(10, 20, 50, 200))
+        d.ellipse([X(.46), Y(.36), X(.54), Y(.54)], fill=(10, 10, 20))
+        d.rectangle([X(.44), Y(.52), X(.56), H], fill=(10, 10, 20))
+        smear()
+
+    def starflare(n):
+        for _ in range(n):
+            x, y = r.randint(40, W - 40), r.randint(BAR, Y(.5))
+            d.line([(x - 30, y), (x + 30, y)], fill=WHITE, width=1)
+            d.line([(x, y - 30), (x, y + 30)], fill=WHITE, width=1)
+            p.light(x, y, 14, (200, 230, 255))
+
     ns = {k: v for k, v in locals().items() if callable(v)}
     ns.update(GOLD=GOLD, EMBER=EMBER, PINK=PINK, RED=RED, CYAN=CYAN, MAG=MAG, GREY=GREY, WHITE=WHITE)
     return ns

@@ -8,9 +8,9 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 
 | Owner | exists | needed (variant) | needed |
 |---|---|---|---|
-| CHAR | 13 | 3 | 31 |
+| CHAR | 13 | 3 | 33 |
 | ENV | 34 | 10 | 22 |
-| COMP | 1 | 0 | 18 |
+| COMP | 1 | 0 | 20 |
 
 ## Build priority
 
@@ -26,6 +26,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `HIM:him_injured` | Outfit | **needed** | S50, S51, S52, S53, S54 | Plain T-shirt, arm sling, head bandage (real, clinical — not the moth wrap). |
 | `MOTH:moth_crowd` | Outfit | **needed** | S27 | Low-detail instanced copies of the moth man for the background crowd. |
 | `X:cafe_worker` | Outfit | **needed** | S56 | Cafecito window worker, silhouette only. |
+| `X:club_crowd` | Outfit | **needed** | S26 | Low-detail crowd silhouettes (motion-blurred). One woman turns: one frame with a gold visor. |
 | `X:kid_bicycle` | Outfit | **needed** | S56 | A kid on a bicycle (background, slow). |
 | `X:racers` | Outfit | **needed** | S29, S36 | 2–3 faceless stranger racers, dark leathers, tinted visors. No logos. |
 | `pose:clean_sweep` | Pose | **needed** | S51 | One-armed (sling): crush a pack, sweep an ashtray into a bin. |
@@ -39,10 +40,11 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `pose:pull_sheet` | Pose | **needed** | S63 | Pulling the dust sheet off in one move. |
 | `pose:reach_out` | Pose | **needed** | S38 | One arm reaching forward off the bars (V7). |
 | `pose:rev_throttle` | Pose | **needed** | S41 | Straddle_stopped + right wrist twisting the throttle. |
-| `pose:ride_pillion` | Pose | **needed** | S14 | Her behind him on the bobber, arms round his waist, cheek turned. |
+| `pose:ride_arm_out` | Pose | **needed** | S02 | Riding sat up, one arm out to the side, palm open (ref 16). |
+| `pose:ride_pillion` | Pose | **needed** | S14 | Her behind him on the bobber, arms round his waist, chin resting on his shoulder (ref 11). |
 | `pose:run_handhold` | Pose | **needed** | S16 | Pair: running hand in hand (run cycle), she pulls ahead. |
 | `pose:sit_bed` | Pose | **needed** | S50 | Sitting on the hospital bed edge, shoulders down. |
-| `pose:sit_bike_waiting` | Pose | **needed** | S15, S24 | Her sitting sideways on the parked bobber, helmet on her knee. |
+| `pose:sit_bike_waiting` | Pose | **needed** | S15, S24 | Her sitting side-saddle on the parked bobber, one foot down, helmet on her knee or on the tank (ref 21). |
 | `pose:sit_still` | Pose | **needed** | S53, S54 | Sitting on a chair/bed edge, still, listening. |
 | `pose:sticker_press` | Pose | **needed** | S18 | Her hand pressing a sticker flat with two fingers; other hand on the tank. |
 | `pose:stop_look` | Pose | **needed** | S58 | Walk -> stop, head turned to the garage. |
@@ -64,10 +66,10 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `pose:arms_crossed` | Pose | exists | S40 |  |
 | `pose:ride_bobber` | Pose | exists | S08, S10, S11, S12, S13, S14, S17, S34 … (+5) |  |
 | `pose:ride_cruiser` | Pose | exists | S65, S66, S67, S68, S69, S70 |  |
-| `pose:ride_sport` | Pose | exists | S02, S03, S04, S05, S06, S07, S10, S12 … (+11) |  |
+| `pose:ride_sport` | Pose | exists | S03, S04, S05, S06, S07, S10, S12, S13 … (+9) |  |
 | `pose:sit_floor` | Pose | exists | S31 |  |
 | `pose:smoke` | Pose | exists | S29, S34 |  |
-| `pose:stand` | Pose | exists | S15, S56 |  |
+| `pose:stand` | Pose | exists | S15, S26, S56 |  |
 | `pose:zombie` | Pose | exists | S27 | Moth-man shuffle (needs a walk cycle, a frame behind the beat). |
 
 ## Master list · Locations, bikes, props — ENV
@@ -80,8 +82,9 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `bathroom_mirror` | Location | **needed** | S55 | Small bathroom, one mirror, one bare bulb. V11. |
 | `beach_road_day` | Location | **needed** | S14 | Daytime ocean road, warm 35mm film look (moodboard 02). Pillion ride. |
 | `beach_stop_bluehour` | Location | **needed** | S39, S40, S41, S42, S44, S45 | Beach road stop at blue hour: low sea wall, sand, the skyline far behind. Confrontation + hug. |
-| `boulevard_night` | Location | **needed** | S04, S26, S28, S30, S33, S46 | Wide neon boulevard with traffic, art-deco blocks. Billboard layer (abstract, no text) for the limerence variant. |
+| `boulevard_night` | Location | **needed** | S04, S28, S30, S33, S46 | Wide neon boulevard with traffic, art-deco blocks. Billboard layer (abstract, no text) for the limerence variant. |
 | `city_day_walk` | Location | **needed** | S56, S57 | Pastel art-deco sidewalk by day, cafecito window, lifeguard tower and sea at the end of the street, a plain wall for the shadow (V12). |
+| `club_night` | Location | **needed** | S26 | Club interior: blue haze, pink beam, star-flare lights, a crowd as soft blurred shapes (ref 13). |
 | `garage_exterior_day` | Location | **needed** | S58 | Garage from the street, roll door half up, the sheeted wreck visible inside. |
 | `intersection_night` | Location | **needed** | S19, S20, S21 | Empty crossing at a red light, one traffic light, wet asphalt. |
 | `race_strip_night` | Location | **needed** | S29 | Street-race strip under a freeway overpass by the port: sodium lights, chain fence, smoke. |
@@ -89,8 +92,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `billboards` | Prop | **needed** | S30 | Abstract billboards: gold visor glint, half-sun shapes. NO text, NO logos. |
 | `cig_pack_ashtray` | Prop | **needed** | S51 | Unbranded crushed pack + full ashtray + bin. |
 | `garage_door` | Prop | **needed** | S52, S58 | Roll-up garage door (part of garage_exterior_day / garage). |
-| `gauge_cluster` | Prop | **needed** | S33 | Tacho needle into the red (graphic, no numbers). |
-| `handlebar_switch` | Prop | **needed** | S26 | Left switch-gear / volume rocker close-up, unbranded. |
+| `gauge_cluster` | Prop | **needed** | S03, S04, S33, S36 | Glowing digital dash seen over the bars in POV; tacho bar into the red. Graphic only, no numbers or text (refs 10, 14). |
 | `moth_small` | Prop | **needed** | S68, S69 | One small real moth (V13), dusty grey-brown. |
 | `sticker_loose` | Prop | **needed** | S18 | The sticker off the tank: backing paper peeling, in her fingers. |
 | `traffic_light` | Prop | **needed** | S19 | Single traffic light (red). |
@@ -107,8 +109,8 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `garage_dawn` | Location | needed (variant) | S63, S64, S65 | garage interior with the door open to a dawn street; long light across the floor. |
 | `room_grey_rain` | Location | needed (variant) | S51, S53, S54 | Same room, lights off, grey-blue, rain on the window, a wall clock. Lowest point + first rise beat. |
 | `bike:bobber` | Bike | exists | S08, S11, S12, S13, S14, S15, S17, S24 … (+6) | Her black bobber. |
-| `bike:cruiser` | Bike | exists | S63, S64, S65, S66, S67, S68, S69 | Rebuilt cruiser with the old red tank, crash scratch, sticker edge. |
-| `bike:superbike` | Bike | exists | S02, S04, S05, S06, S07, S12, S13, S15 … (+1) | Red full-fairing superbike. |
+| `bike:cruiser` | Bike | exists | S63, S64, S65, S66, S67, S68, S69, S70 | Rebuilt cruiser with the old red tank, crash scratch, sticker edge. Proportions from ref 17 (classic cruiser: ~2310 mm long, ~1595 mm wheelbase, ~1200 mm tall, ~920 mm across the bars; spoked wheels, twin rear shocks, V-twin, pull-back bars, round headlamp). Style pending user answer (classic vs power cruiser, ref 18). |
+| `bike:superbike` | Bike | exists | S02, S04, S05, S06, S07, S12, S13, S15 … (+1) | Red full-fairing superbike. Livery: our own 90s race-replica style (ref 21), red/white/black, NO sponsor marks. |
 | `bike:wreck` | Bike | exists | S48 | Wrecked superbike. |
 | `bike:wreck_sheeted` | Bike | exists | S52, S58 | Wreck under the dust sheet (props.sheet_over_bike), slipped corner shows the tank. |
 | `causeway_night` | Location | exists | S07, S08, S09, S11 | Causeway at night over black water. |
@@ -154,6 +156,8 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `fx:gold_flowers` | FX | **needed** | S22 | V4 flowers blooming on the visor, scattering petals. |
 | `fx:gold_line` | FX | **needed** | S08, S10 | Single gold line across frame on the drop-out. |
 | `fx:heat_shimmer` | FX | **needed** | S38 | V7 mirage: her breaking into heat shimmer. |
+| `fx:lens_fisheye` | FX | **needed** | S02, S12, S70 | 360 stick-cam fish-eye lens: curved horizon, tank huge in the foreground (refs 15, 16). |
+| `fx:lens_flare` | FX | **needed** | S14, S26 | Headlight / star flares and halation blooming into the lens (refs 11, 13). |
 | `fx:letterbox` | FX | **needed** | S01 | 2.39 bars that open to full frame for vignettes. |
 | `fx:moth_dust` | FX | **needed** | S27, S47 | Ash / moth dust falling. |
 | `fx:shadow_wings` | FX | **needed** | S57 | V12 shadow wings crumbling to dust. |
@@ -170,9 +174,9 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | Shot | Location | Characters: outfit / pose | Bike state | Props | FX |
 |---|---|---|---|---|---|
 | S01 | city_night_aerial (needed (variant)) | — | — | — | eq_city (**needed**)<br>letterbox (**needed**) |
-| S02 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists) | superbike (exists) | helmet_full_him (exists)<br>palm (exists) | waveform_road (**needed**) |
-| S03 | visor_insert (**needed**) | HIM: him_race (exists) / ride_sport (exists) | — | helmet_full_him (exists) | eq_city (**needed**) |
-| S04 | boulevard_night (**needed**) | HIM: him_race (exists) / ride_sport (exists) | superbike (exists)<br>traffic (**needed**) | — | eq_city (**needed**) |
+| S02 | ocean_road_night (exists) | HIM: him_race (exists) / ride_arm_out (**needed**) | superbike (exists) | helmet_full_him (exists)<br>palm (exists) | waveform_road (**needed**)<br>lens_fisheye (**needed**) |
+| S03 | visor_insert (**needed**) | HIM: him_race (exists) / ride_sport (exists) | — | helmet_full_him (exists)<br>gauge_cluster (**needed**) | eq_city (**needed**) |
+| S04 | boulevard_night (**needed**) | HIM: him_race (exists) / ride_sport (exists) | superbike (exists)<br>traffic (**needed**) | gauge_cluster (**needed**) | eq_city (**needed**) |
 | S05 **V1** | city_night_aerial (needed (variant)) | HIM: him_race (exists) / ride_sport (exists) | superbike (exists) | — | comet (**needed**)<br>eq_city (**needed**) |
 | S06 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists) | superbike (exists) | — | eq_city (**needed**) |
 | S07 | causeway_night (exists) | HIM: him_race (exists) / ride_sport (exists) | superbike (exists) | lamp_post_bent (exists)<br>lamp_post (exists) | — |
@@ -180,9 +184,9 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | S09 **V2** | causeway_night (exists) | — | — | — | spray_frozen (**needed**) |
 | S10 | visor_insert (**needed**) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists) | — | helmet_full_him (exists) | gold_line (**needed**) |
 | S11 | causeway_night (exists) | HER: her_race (exists) / ride_bobber (exists) | bobber (exists) | helmet_gold_her (exists) | — |
-| S12 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists) | superbike (exists)<br>bobber (exists) | — | waveform_road (**needed**) |
+| S12 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists) | superbike (exists)<br>bobber (exists) | — | waveform_road (**needed**)<br>lens_fisheye (**needed**) |
 | S13 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists) | superbike (exists)<br>bobber (exists) | palm (exists) | waveform_road (**needed**) |
-| S14 | beach_road_day (**needed**) | HIM: him_race (exists) / ride_bobber (exists)<br>HER: her_street (exists) / ride_pillion (**needed**) | bobber (exists) | helmet_full_him (exists)<br>helmet_gold_her (exists) | — |
+| S14 | beach_road_day (**needed**) | HIM: him_race (exists) / ride_bobber (exists)<br>HER: her_street (exists) / ride_pillion (**needed**) | bobber (exists) | helmet_full_him (exists)<br>helmet_gold_her (exists) | lens_flare (**needed**) |
 | S15 | petrol_station_3am (exists) | HIM: him_race (exists) / stand (exists)<br>HER: her_race (exists) / sit_bike_waiting (**needed**) | superbike (exists)<br>bobber (exists) | petrol_pump (exists) | — |
 | S16 | neon_street (exists) | HIM: him_race (exists) / run_handhold (**needed**)<br>HER: her_street (exists) / run_handhold (**needed**) | — | — | eq_city (**needed**) |
 | S17 **V3** | sky_road (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists) | superbike (exists)<br>bobber (exists) | — | — |
@@ -194,7 +198,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | S23 | room_red_blinds (exists) | — | — | phone (exists) | — |
 | S24 | petrol_station_3am (exists) | HER: her_race (exists) / sit_bike_waiting (**needed**) | bobber (exists) | petrol_pump (exists)<br>helmet_gold_her (exists) | — |
 | S25 | causeway_fork_high (needed (variant)) | HIM: him_race (exists) / ride_sport (exists) | superbike_sticker (needed (variant)) | — | — |
-| S26 | boulevard_night (**needed**) | HIM: him_race (exists) / ride_sport (exists) | — | handlebar_switch (**needed**) | glitch_clip (**needed**) |
+| S26 | club_night (**needed**) | HIM: him_race (exists) / stand (exists)<br>X: club_crowd (**needed**) / stand (exists) | — | — | glitch_clip (**needed**)<br>lens_flare (**needed**) |
 | S27 **V5** | moth_lot (exists) | MOTH: moth (exists) / zombie (exists)<br>MOTH: moth_crowd (**needed**) / zombie (exists) | — | — | moth_dust (**needed**) |
 | S28 **V6** | boulevard_night (**needed**) | HIM: him_race (exists) / ride_sport (exists) | superbike_sticker (needed (variant)) | cigarette (exists) | smoke_snakes (**needed**) |
 | S29 | race_strip_night (**needed**) | HIM: him_race (exists) / smoke (exists)<br>X: racers (**needed**) / ride_sport (exists) | superbike_sticker (needed (variant))<br>racer_bikes (needed (variant)) | cigarette (exists) | glitch_clip (**needed**) |
@@ -204,7 +208,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | S33 | boulevard_night (**needed**) | HIM: him_race (exists) / ride_sport (exists) | superbike_sticker (needed (variant)) | gauge_cluster (**needed**)<br>tank_sticker_1 (exists) | — |
 | S34 | ocean_road_night (exists) | HIM: him_race (exists) / smoke (exists)<br>HER: her_race (exists) / ride_bobber (exists) | superbike_sticker (needed (variant))<br>bobber (exists) | cigarette (exists) | — |
 | S35 | ocean_road_night (exists) | HER: her_race (exists) / ride_bobber (exists) | — | helmet_gold_her (exists) | — |
-| S36 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists)<br>X: racers (**needed**) / ride_sport (exists) | superbike_sticker (needed (variant))<br>bobber (exists)<br>racer_bikes (needed (variant)) | — | — |
+| S36 | ocean_road_night (exists) | HIM: him_race (exists) / ride_sport (exists)<br>HER: her_race (exists) / ride_bobber (exists)<br>X: racers (**needed**) / ride_sport (exists) | superbike_sticker (needed (variant))<br>bobber (exists)<br>racer_bikes (needed (variant)) | gauge_cluster (**needed**) | — |
 | S37 | ocean_road_night (exists) | HER: her_race (exists) / ride_bobber (exists) | bobber (exists) | — | waveform_road (**needed**) |
 | S38 **V7** | asphalt_mirage (needed (variant)) | HIM: him_race (exists) / reach_out (**needed**)<br>HER: her_race (exists) / ride_bobber (exists) | bobber (exists) | — | heat_shimmer (**needed**) |
 | S39 | beach_stop_bluehour (**needed**) | HER: her_race_helmet_off (needed (variant)) / talk_helmet_in_hand (**needed**)<br>HIM: him_race (exists) / straddle_stopped (**needed**) | superbike_sticker (needed (variant))<br>bobber (exists) | helmet_gold_her (exists) | — |
@@ -238,9 +242,9 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | S67 | freeway_dawn (exists) | HIM: him_worn (exists) / ride_cruiser (exists) | cruiser (exists) | helmet_open_him (exists) | — |
 | S68 **V13** | freeway_dawn (exists) | HIM: him_worn (exists) / ride_cruiser (exists) | cruiser (exists) | tank_sticker_3 (exists)<br>moth_small (**needed**) | sun_matchcut (**needed**) |
 | S69 | freeway_dawn (exists) | HIM: him_worn (exists) / ride_cruiser (exists) | cruiser (exists) | moth_small (**needed**) | sun_matchcut (**needed**) |
-| S70 | freeway_dawn (exists) | HIM: him_worn (exists) / ride_cruiser (exists) | — | helmet_open_him (exists) | — |
+| S70 | freeway_dawn (exists) | HIM: him_worn (exists) / ride_cruiser (exists) | cruiser (exists) | helmet_open_him (exists) | lens_fisheye (**needed**) |
 | S71 | void_black (exists) | — | — | — | flat_line (**needed**) |
 
 ## Exists but not used by any shot
 
-`city_dusk`, `room_morning`
+`city_dusk`, `room_morning`, `handlebar_switch`, `headphones_her`

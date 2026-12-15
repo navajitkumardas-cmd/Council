@@ -21,9 +21,9 @@
 | # | Bars | @bar | Camera (size · angle · move) | Action | Location | Characters (outfit · pose) | Bike | Props | V | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | S01 | 2 | 0 | EWS · high · slow push over the sea | Night. The beach city from above. Buildings pump like EQ bars. One headlight streaks along the ocean road. | city_night_aerial | — | — | — |  | Establishing. Letterbox on. |
-| S02 | 1 | 2 | MS · low · tracking alongside | HIM on the red superbike, hunched, full-face helmet. Lane lines scroll as a waveform under him. | ocean_road_night | HIM · him_race · ride_sport | superbike | helmet_full_him, palm |  |  |
-| S03 | 1 | 3 | ECU · his visor | The city scrolls across his visor in cyan and magenta: what he sees, all noise and joy. | visor_insert | HIM · him_race · ride_sport | — | helmet_full_him |  |  |
-| S04 | 1 | 4 | WS · eye level · whip-pan | He weaves through traffic on the neon boulevard. Tail-lights strobe on the beat. | boulevard_night | HIM · him_race · ride_sport | superbike, traffic | — |  | Flash test. |
+| S02 | 1 | 2 | MS · stick-cam front · 360 fish-eye, low over the tank (ref 16) | Front stick-cam: the tank fills the bottom of frame, he sits up and lets go with one hand, arm out to the city. Wild, free, a little reckless. Lane lines scroll as a waveform behind him. | ocean_road_night | HIM · him_race · ride_arm_out | superbike | helmet_full_him, palm |  | RHYME G (open): one arm out, loud. S70 closes it. |
+| S03 | 1 | 3 | CU · helmet-cam · over the shoulder, 3/4 rear (ref 14) | Over his shoulder: his iridescent-dark visor fills frame-right and reflects the city in cyan and magenta; the road and the digital dash run ahead. What he sees, all noise and joy. | visor_insert | HIM · him_race · ride_sport | — | helmet_full_him, gauge_cluster |  |  |
+| S04 | 1 | 4 | POV · over his dash · whip into traffic (ref 10) | POV over his bars and glowing dash: he dives between car tail-lights down the neon boulevard. Tail-lights strobe on the beat. | boulevard_night | HIM · him_race · ride_sport | superbike, traffic | gauge_cluster |  | Flash test. |
 | S05 | 1.5 | 5 | EWS · floating drift · FULL FRAME | V1 THE COMET. He and the bike stretch into one streak of light that writes the melody across the skyline like a pen on staff lines. | city_night_aerial | HIM · him_race · ride_sport | superbike | — | **V1** |  |
 | S06 | 1.5 | 6.5 | MWS · side profile · locked to the bike | RHYME A (open). Pure profile: hunched forward, loud, the skyline sliding behind. Ember tail-light. | ocean_road_night | HIM · him_race · ride_sport | superbike | — |  | Lock this framing; S67 copies it exactly. |
 
@@ -45,9 +45,9 @@
 
 | # | Bars | @bar | Camera (size · angle · move) | Action | Location | Characters (outfit · pose) | Bike | Props | V | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S12 | 1 | 14 | MS two-shot · tracking alongside | Another night. She pulls alongside him on the ocean road. One small nod. Two waveforms on the road. | ocean_road_night | HIM · him_race · ride_sport<br>HER · her_race · ride_bobber | superbike, bobber | — |  |  |
+| S12 | 1 | 14 | MS · stick-cam front on HER · fish-eye (ref 15) | Another night. Front stick-cam on her bobber: mirror-gold visor, calm, both hands on the bars. He drifts into the edge of frame alongside. One small nod. Two waveforms on the road. | ocean_road_night | HIM · him_race · ride_sport<br>HER · her_race · ride_bobber | superbike, bobber | — |  |  |
 | S13 | 1 | 15 | WS · high · drone follow | They play between the palms: he shoots ahead and loops back; she keeps her own pace and he learns to match it. His ember tail-light and her gold one weave round each other. | ocean_road_night | HIM · him_race · ride_sport<br>HER · her_race · ride_bobber | superbike, bobber | palm |  |  |
-| S14 | 1 | 16 | MS · eye level · tracking · DAY | Daytime, warm film. He rides HER bobber; she sits behind him, arms round his waist (moodboard 02). Trust. | beach_road_day | HIM · him_race · ride_bobber<br>HER · her_street · ride_pillion | bobber | helmet_full_him, helmet_gold_her |  | Only daylight in the first half. Her helmet ON (face still hidden). |
+| S14 | 1 | 16 | MS · low front 3/4 · wide lens on the headlight · tracking (ref 11) | Daytime, warm film. He rides HER bobber; she sits behind with her chin on his shoulder, eyes hidden by her visor, arms round his waist (moodboard 02). The headlight flares into the lens. Trust. | beach_road_day | HIM · him_race · ride_bobber<br>HER · her_street · ride_pillion | bobber | helmet_full_him, helmet_gold_her |  | Only daylight in the first half. Her helmet ON (face still hidden). Night-tunnel version is an open question (refs 11, 12). |
 | S15 | 1 | 17 | WS · locked off | 3am petrol station. Both bikes under the canopy, side by side. She sits on her bobber; he leans on his. Plant this exact frame. | petrol_station_3am | HIM · him_race · stand<br>HER · her_race · sit_bike_waiting | superbike, bobber | petrol_pump |  | S24 repeats this frame with his space empty. |
 | S16 | 1 | 18 | MS · tracking · smeared motion | They leave the bikes and run hand in hand through a neon street, teal and red blur (moodboard 03). | neon_street | HIM · him_race · run_handhold<br>HER · her_street · run_handhold | — | — |  |  |
 | S17 | 1.5 | 19 | WS → EWS · slow rise · FULL FRAME | V3 ROAD TO THE SKY. Their road peels off the causeway and climbs like a ribbon; two bikes ride on stars over a sea of light. | sky_road | HIM · him_race · ride_sport<br>HER · her_race · ride_bobber | superbike, bobber | — | **V3** |  |
@@ -61,7 +61,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | S19 | 1 | 22 | CU · tank · static | Alone at a red light. The sticker catches the red light and glows gold anyway. | intersection_night | HIM · him_race · straddle_stopped | superbike_sticker | tank_sticker_0, traffic_light |  | Half the visualiser layers: breathing point. |
 | S20 | 1 | 23 | POV MWS · side mirror + empty lane | The lane beside him is empty. A gold shop sign slides past where she would be. | intersection_night | HIM · him_race · ride_sport | superbike_sticker | — |  |  |
-| S21 | 1 | 24 | MCU · his mirror | He catches himself smiling in the mirror (visor cracked open: EYES ONLY). The smile drops. | intersection_night | HIM · him_race · look_mirror | superbike_sticker | mirror_part, helmet_full_him |  | Face rule: his full face is not seen until V11. |
+| S21 | 1 | 24 | ECU · eyes in the helmet aperture (ref 20) | He catches himself smiling in the mirror: only his eyes, framed by the helmet opening, one warm stripe of light across them. The smile reaches his eyes, then drops. | intersection_night | HIM · him_race · look_mirror | superbike_sticker | mirror_part, helmet_full_him |  | Face rule: his full face is not seen until V11. |
 | S22 | 2 | 25 | ECU → CU · inside the visor · FULL FRAME | V4 HELMET GARDEN. Gold flowers quietly bloom over his reflection and fill the visor. He snaps it up in panic; petals scatter in the wind. | visor_insert | HIM · him_race · visor_flip | — | helmet_full_him | **V4** |  |
 
 ## 5 · Running → limerence  — bars 27–37 (10 bars, ~1:08–1:32)
@@ -73,7 +73,7 @@
 | S23 | 0.5 | 27 | ECU · static | His phone face-down on the nightstand, buzzing; a gold glow leaks round its edge. He doesn't turn it. | room_red_blinds | — | — | phone |  |  |
 | S24 | 1 | 27.5 | WS · locked off · same frame as S15 | 3am petrol station: her bobber alone, an empty space beside it. She waits, helmet on her knee, then puts it on. | petrol_station_3am | HER · her_race · sit_bike_waiting | bobber | petrol_pump, helmet_gold_her |  | What his absence costs her. |
 | S25 | 0.5 | 28.5 | EWS · top-down | At the causeway fork he swings onto the other road, away from the ocean road. | causeway_fork_high | HIM · him_race · ride_sport | superbike_sticker | — |  |  |
-| S26 | 0.5 | 29 | ECU · thumb on switch | His thumb jams the volume up. The visualiser clips red. | boulevard_night | HIM · him_race · ride_sport | — | handlebar_switch |  |  |
+| S26 | 0.5 | 29 | MS · handheld · flash, smeared crowd (ref 13) | A loud club, blue haze and star flares. In the blur a woman turns to look: for one frame she has a gold visor, then she is a stranger. He turns the music in his head up. | club_night | HIM · him_race · stand<br>X · club_crowd · stand | — | — |  | Flash test. She is everywhere (limerence). |
 | S27 | 2 | 29.5 | WS · straight on · centred · FULL FRAME | V5 THE MOTH MAN. Face wrapped in bandages, two faint gold glints for eyes, heavy dusty wings. He shuffles stiffly, a frame behind the beat, toward a giant pulsing flame. Behind him, more of him. Moth dust falls like ash. | moth_lot | MOTH · moth · zombie<br>MOTH · moth_crowd · zombie | — | — | **V5** | Never a red suit; bandages are loose cloth, not a costume (see risks). |
 | S28 | 1 | 31.5 | MS · tracking · FULL FRAME | V6 SMOKE SNAKES. Smoke from his cigarette curls into snakes that wrap his arms and the bars and pull him faster. | boulevard_night | HIM · him_race · ride_sport | superbike_sticker | cigarette | **V6** |  |
 | S29 | 1 | 32.5 | WS · low · handheld | Street-race start under the overpass. Faceless strangers rev. He lights a cigarette under his open visor. | race_strip_night | HIM · him_race · smoke<br>X · racers · ride_sport | superbike_sticker, racer_bikes | cigarette |  | Flash test. |
@@ -90,7 +90,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | S34 | 1 | 37 | MS two-shot · tracking | Back on their road. He pulls alongside her, changed: visor open, lit cigarette. | ocean_road_night | HIM · him_race · smoke<br>HER · her_race · ride_bobber | superbike_sticker, bobber | cigarette |  |  |
 | S35 | 1 | 38 | ECU · her gold visor | The red-pink cigarette tip reflected in her mirror-gold visor. | ocean_road_night | HER · her_race · ride_bobber | — | helmet_gold_her |  |  |
-| S36 | 1 | 39 | WS · handheld | A stranger racer roars past. He cuts in front of her to chase it. | ocean_road_night | HIM · him_race · ride_sport<br>HER · her_race · ride_bobber<br>X · racers · ride_sport | superbike_sticker, bobber, racer_bikes | — |  |  |
+| S36 | 1 | 39 | POV · over his dash · handheld (ref 10) | A stranger racer roars past. POV over his dash: he swings out past her gold tail-light and chases the stranger's red one. | ocean_road_night | HIM · him_race · ride_sport<br>HER · her_race · ride_bobber<br>X · racers · ride_sport | superbike_sticker, bobber, racer_bikes | gauge_cluster |  |  |
 | S37 | 1 | 40 | MS · her hand · then MWS | Her hand eases off the throttle. She drops back and lets him go. Her gold cools in this shot, and only here. | ocean_road_night | HER · her_race · ride_bobber | bobber | — |  |  |
 | S38 | 1 | 41 | MWS · his POV · FULL FRAME | V7 MIRAGE. She rides ahead on hot asphalt. As he reaches for her she breaks into heat shimmer; only light on the road is left. | asphalt_mirage | HIM · him_race · reach_out<br>HER · her_race · ride_bobber | bobber | — | **V7** |  |
 
@@ -159,7 +159,7 @@
 | S67 | 1 | 74 | MWS · side profile · same framing as S06 | RHYME A (close). Upright on the cruiser, calm, clean. The same frame as S06, now quiet. | freeway_dawn | HIM · him_worn · ride_cruiser | cruiser | helmet_open_him |  |  |
 | S68 | 1 | 75 | ECU · tank · FULL FRAME | V13 LET IT FLY. A small moth lands on the worn sticker edge. The curve fills the frame… | freeway_dawn | HIM · him_worn · ride_cruiser | cruiser | tank_sticker_3, moth_small | **V13** | Match-cut: the sticker curve sits exactly where the sun will rise in S69. |
 | S69 | 1 | 76 | EWS · straight down the freeway · static | …and becomes the first edge of the rising sun, same curve, same place. The moth lifts off and flies toward it. He sees it, and does not speed up. | freeway_dawn | HIM · him_worn · ride_cruiser | cruiser | moth_small |  | The gold glint: never a vehicle, never her. |
-| S70 | 0.5 | 77 | CU · his face · slow push | His calm, open face. A small smile. | freeway_dawn | HIM · him_worn · ride_cruiser | — | helmet_open_him |  |  |
+| S70 | 0.5 | 77 | MCU · stick-cam front · fish-eye, slow push (ref 16, closed) | RHYME G (close). The same front stick-cam as S02, now on the cruiser at dawn: open-face helmet, his calm face, both hands on the bars. A small smile. | freeway_dawn | HIM · him_worn · ride_cruiser | cruiser | helmet_open_him |  |  |
 | S71 | 0.5 | 77.5 | Full frame · one clean line | One clean ember line on his tempo. Title. | void_black | — | — | — |  | Only on-screen text: the title card. |
 
 ## Vignette index
@@ -192,6 +192,7 @@ Vignettes total **18 bars (~45 s, 23% of the film).**
 | D · the sticker, new → edge only, same tank | S18 | S64, S68 |
 | E · visor reflection: cacophony → (open face, no visor) | S32 | S70 |
 | F · hug silence → silence of the rise | S42 | S54 |
+| G · front stick-cam: one arm out, loud → both hands, calm, face seen | S02 | S70 |
 
 ## Cut first if time or budget runs out
 
