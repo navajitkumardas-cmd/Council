@@ -225,8 +225,13 @@ def build_ns(p):
             d.ellipse([dot_x - 3, y0 - 40 * s - 3, dot_x + 3, y0 - 40 * s + 3], fill=EMBER)
             p.light(int(dot_x), int(y0 - 40 * s), 10, EMBER)
         elif kind == "bobber":
-            d.polygon([(rx, y0 - wr), (x0 - 20 * s, y0 - 34 * s), (x0 + 22 * s, y0 - 40 * s), (fx, y0 - wr)], fill=c)
-            d.ellipse([x0 - 4 * s, y0 - 48 * s, x0 + 26 * s, y0 - 32 * s], fill=c)
+            # her naked superbike: gold trellis frame, muscular tank, round lamp, short upswept tail
+            d.polygon([(rx, y0 - wr), (x0 - 34 * s, y0 - 46 * s), (x0 - 10 * s, y0 - 44 * s), (fx - 6 * s, y0 - 44 * s), (fx, y0 - wr)], fill=c)
+            tr = [(x0 - 22 * s, y0 - 20 * s), (x0 - 12 * s, y0 - 40 * s), (x0 - 2 * s, y0 - 20 * s), (x0 + 8 * s, y0 - 40 * s), (x0 + 18 * s, y0 - 20 * s), (x0 + 28 * s, y0 - 40 * s)]
+            d.line(tr, fill=GOLD, width=max(1, int(2 * s)))
+            p.light(int(x0), int(y0 - 30 * s), int(20 * s), GOLD, .35)
+            d.ellipse([x0 - 6 * s, y0 - 58 * s, x0 + 30 * s, y0 - 40 * s], fill=c)
+            d.ellipse([fx + 2 * s, y0 - 60 * s, fx + 14 * s, y0 - 48 * s], fill=(230, 220, 190))
             rider(x0 - 10 * s, y0 - 6 * s, s * .95, "up", c)
             if pillion:
                 rider(x0 - 32 * s, y0 - 6 * s, s * .9, "up", (60, 40, 40))

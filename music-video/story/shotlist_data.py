@@ -86,14 +86,14 @@ ASSETS = {
     "pose:arms_crossed": ("Pose", "CHAR", "exists", ""),
     "pose:ride_sport": ("Pose", "CHAR", "exists", ""),
     "pose:ride_cruiser": ("Pose", "CHAR", "exists", ""),
-    "pose:ride_bobber": ("Pose", "CHAR", "exists", ""),
+    "pose:ride_naked": ("Pose", "CHAR", "variant", "Her on the naked bike: wide bars, slight forward lean, elbows soft, calm. (Was ride_naked bike.)"),
     "pose:zombie": ("Pose", "CHAR", "exists", "Moth-man shuffle (needs a walk cycle, a frame behind the beat)."),
     "pose:sit_floor": ("Pose", "CHAR", "exists", ""),
     "pose:smoke": ("Pose", "CHAR", "exists", ""),
     "pose:ride_sport_angry": ("Pose", "CHAR", "variant", "ride_sport, lower, elbows out, head down."),
-    "pose:ride_pillion": ("Pose", "CHAR", "needed", "Her behind him on the bobber, arms round his waist, chin resting on his shoulder (ref 11)."),
+    "pose:ride_pillion": ("Pose", "CHAR", "needed", "Her behind him on the naked bike, arms round his waist, chin resting on his shoulder (ref 11)."),
     "pose:straddle_stopped": ("Pose", "CHAR", "needed", "Sitting on a stopped bike, one foot down."),
-    "pose:sit_bike_waiting": ("Pose", "CHAR", "needed", "Her sitting side-saddle on the parked bobber, one foot down, helmet on her knee or on the tank (ref 21)."),
+    "pose:sit_bike_waiting": ("Pose", "CHAR", "needed", "Her sitting side-saddle on the parked naked bike, one foot down, helmet on her knee or on the tank (ref 21)."),
     "pose:sticker_press": ("Pose", "CHAR", "needed", "Her hand pressing a sticker flat with two fingers; other hand on the tank."),
     "pose:run_handhold": ("Pose", "CHAR", "needed", "Pair: running hand in hand (run cycle), she pulls ahead."),
     "pose:look_mirror": ("Pose", "CHAR", "needed", "Head turned to the bike mirror, visor up a crack: eyes only."),
@@ -122,7 +122,7 @@ ASSETS = {
     "bike:superbike_sticker": ("Bike", "ENV", "variant", "Superbike with the sticker decal on the tank (wear stage by shot)."),
     "bike:wreck": ("Bike", "ENV", "exists", "Wrecked superbike."),
     "bike:wreck_sheeted": ("Bike", "ENV", "exists", "Wreck under the dust sheet (props.sheet_over_bike), slipped corner shows the tank."),
-    "bike:bobber": ("Bike", "ENV", "exists", "Her black bobber."),
+    "bike:her_naked": ("Bike", "ENV", "needed", "HER bike (user, round 7): an edgy naked superbike in the spirit of a classic Italian naked roadster, but original and unbranded: NO fairing, exposed trellis frame painted GOLD (the only gold on a bike), muscular sculpted black tank, round single headlamp, short tail, upswept exhaust, wide bars. Matte black. Replaces the naked bike (old naked bike model can be retired)."),
     "bike:cruiser": ("Bike", "ENV", "exists", "Rebuilt cruiser with the old red tank, crash scratch, sticker edge. Proportions from ref 17 (classic cruiser: ~2310 mm long, ~1595 mm wheelbase, ~1200 mm tall, ~920 mm across the bars; spoked wheels, twin rear shocks, V-twin, pull-back bars, round headlamp). CLASSIC cruiser confirmed by the user (round 5); ref 18 power cruiser is not used."),
     "bike:cruiser_partial": ("Bike", "ENV", "needed", "Build stages: bare frame on a stand, parts on the floor, NEVER the whole bike."),
     "bike:racer_bikes": ("Bike", "ENV", "variant", "2 stranger race bikes (superbike recolours, no logos)."),
@@ -228,8 +228,8 @@ shot("S07", "A2", 1, "WS · eye level · static, bike passes through",
      "causeway_night", ["HIM:him_race|ride_sport"], ["bike:superbike"], ["lamp_post_bent", "lamp_post"],
      sb="bg('night'); skyline(.5,dim=1); sea(.6); causeway(.68,bent=.82); bike('sport',.35,.66,.5); speed(.35,.64)")
 shot("S08", "A2", 1, "CU · his mirror",
-     "In his mirror: a lone rider on a black bobber, mirror-gold visor. A gold streak. The music cuts out.",
-     "causeway_night", ["HER:her_race|ride_bobber"], ["bike:bobber"], ["mirror_part", "helmet_gold_her"], ["fx:gold_line"],
+     "In his mirror: a lone rider on a black naked bike, mirror-gold visor. A gold streak. The music cuts out.",
+     "causeway_night", ["HER:her_race|ride_naked"], ["bike:her_naked"], ["mirror_part", "helmet_gold_her"], ["fx:gold_line"],
      sb="bg('night'); mirror(.5,.5,.3,'her')")
 shot("S09", "A2", 1.5, "MS · floating · FULL FRAME",
      "V2 FROZEN SPRAY. Sea spray hangs in mid-air in total silence. In every droplet a tiny her. One droplet is gold. Time snaps back.",
@@ -237,30 +237,30 @@ shot("S09", "A2", 1.5, "MS · floating · FULL FRAME",
      sb="bg('night'); droplets(60); dot(.62,.45,GOLD,10)")
 shot("S10", "A2", 1, "ECU · his visor",
      "In his visor's reflection she turns her head toward him: she noticed. One gold line across the dead-quiet visualiser.",
-     "visor_insert", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber"], props=["helmet_full_him"], fx=["fx:gold_line"],
+     "visor_insert", ["HIM:him_race|ride_sport", "HER:her_race|ride_naked"], props=["helmet_full_him"], fx=["fx:gold_line"],
      sb="bg('black'); visor(.5,.52,.42,'her'); hline(.52,GOLD)")
 shot("S11", "A2", 1.5, "MWS · low · behind her · slow follow",
      "Her, from behind, riding at her own pace. His tail-light shrinks ahead. She does not chase.",
-     "causeway_night", ["HER:her_race|ride_bobber"], ["bike:bobber"], ["helmet_gold_her"],
+     "causeway_night", ["HER:her_race|ride_naked"], ["bike:her_naked"], ["helmet_gold_her"],
      sb="bg('night'); sea(.6); causeway(.68); bike_rear(.5,.8,1.0,GOLD,'her'); dot(.52,.6,EMBER,3)")
 
 # ===== A3 SHARED ROAD (8 bars) =====
 shot("S12", "A3", 1, "MS · stick-cam front on HER · fish-eye (ref 15)",
-     "Another night. Front stick-cam on her bobber: mirror-gold visor, calm, both hands on the bars. He drifts into the edge of frame alongside. One small nod. Two waveforms on the road.",
-     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber"], ["bike:superbike", "bike:bobber"], fx=["fx:waveform_road", "fx:lens_fisheye"],
+     "Another night. Front stick-cam on her naked bike: mirror-gold visor, calm, both hands on the bars. He drifts into the edge of frame alongside. One small nod. Two waveforms on the road.",
+     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_naked"], ["bike:superbike", "bike:her_naked"], fx=["fx:waveform_road", "fx:lens_fisheye"],
      sb="bg('night'); skyline(.5,eq=1,dim=1); wave(.9,EMBER); wave(.94,GOLD); fisheye_front('bobber',who='her'); dot(.9,.62,EMBER,5)")
 shot("S13", "A3", 1, "WS · high · drone follow",
      "They play between the palms: he shoots ahead and loops back; she keeps her own pace and he learns to match it. His ember tail-light and her gold one weave round each other.",
-     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber"], ["bike:superbike", "bike:bobber"], ["palm"], ["fx:waveform_road"],
+     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_naked"], ["bike:superbike", "bike:her_naked"], ["palm"], ["fx:waveform_road"],
      sb="bg('night'); road(.5,.35); palm(.12,.8,.4); palm(.9,.8,.45); weave()")
 shot("S14", "A3", 1, "MS · low front 3/4 · wide lens into the sun · tracking (ref 11)",
-     "Golden hour. He rides HER bobber toward camera; she sits behind with her chin on his shoulder, arms round his waist, visor down. The low sun sits behind the skyline over their shoulders and flares into the lens; both are rim-lit gold-orange. Trust.",
-     "beach_road_golden", ["HIM:him_race|ride_bobber", "HER:her_street|ride_pillion"], ["bike:bobber"], ["helmet_full_him", "helmet_gold_her"], ["fx:lens_flare"],
+     "Golden hour. He rides HER naked bike toward camera; she sits behind with her chin on his shoulder, arms round his waist, visor down. The low sun sits behind the skyline over their shoulders and flares into the lens; both are rim-lit gold-orange. Trust.",
+     "beach_road_golden", ["HIM:him_race|ride_naked", "HER:her_street|ride_pillion"], ["bike:her_naked"], ["helmet_full_him", "helmet_gold_her"], ["fx:lens_flare"],
      note="RHYME H (open): sunset together → sunrise alone (S69). The sun stays partly hidden by the city here, so the clean half-sun on an open horizon is saved for S69. Her helmet ON (face still hidden). Sun flare replaces the headlight flare.",
      sb="bg('golden'); sunset(.3,.5); skyline(.55,dim=1); sea(.62,day=1); bike('bobber',.58,.84,1.1,pillion=1)")
 shot("S15", "A3", 1, "WS · locked off",
-     "3am petrol station. Both bikes under the canopy, side by side. She sits on her bobber; he leans on his. Plant this exact frame.",
-     "petrol_station_3am", ["HIM:him_race|stand", "HER:her_race|sit_bike_waiting"], ["bike:superbike", "bike:bobber"], ["petrol_pump"],
+     "3am petrol station. Both bikes under the canopy, side by side. She sits on her naked bike; he leans on his. Plant this exact frame.",
+     "petrol_station_3am", ["HIM:him_race|stand", "HER:her_race|sit_bike_waiting"], ["bike:superbike", "bike:her_naked"], ["petrol_pump"],
      note="S24 repeats this frame with his space empty.", sb="bg('night'); canopy(); bike('sport',.35,.8,.55); bike('bobber',.62,.8,.55); fig(.28,.8,.5,'stand')")
 shot("S16", "A3", 1, "MS · tracking · smeared motion",
      "They leave the bikes and run hand in hand through a neon street, teal and red blur (moodboard 03).",
@@ -268,7 +268,7 @@ shot("S16", "A3", 1, "MS · tracking · smeared motion",
      sb="bg('teal'); signs(); fig(.42,.82,.7,'run'); fig(.6,.82,.65,'run'); smear()")
 shot("S17", "A3", 1.5, "WS → EWS · slow rise · FULL FRAME",
      "V3 ROAD TO THE SKY. Their road peels off the causeway and climbs like a ribbon; two bikes ride on stars over a sea of light.",
-     "sky_road", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber"], ["bike:superbike", "bike:bobber"], v="V3",
+     "sky_road", ["HIM:him_race|ride_sport", "HER:her_race|ride_naked"], ["bike:superbike", "bike:her_naked"], v="V3",
      sb="bg('night'); stars(); sea(.75,light=1); ribbon(); dot(.62,.38,EMBER,4); dot(.66,.36,GOLD,4)")
 shot("S18", "A3", 1.5, "INSERT CU → MS · static",
      "A night stop. Her fingers press the half-sun sticker onto his red tank, two taps. She walks back to her bike before he can say anything.",
@@ -299,8 +299,8 @@ shot("S23", "A5", .5, "ECU · static",
      "His phone face-down on the nightstand, buzzing; a gold glow leaks round its edge. He doesn't turn it.",
      "room_red_blinds", props=["phone"], sb="bg('red'); blinds(); phone(.5,.68)")
 shot("S24", "A5", 1, "WS · locked off · same frame as S15",
-     "3am petrol station: her bobber alone, an empty space beside it. She waits, helmet on her knee, then puts it on.",
-     "petrol_station_3am", ["HER:her_race|sit_bike_waiting"], ["bike:bobber"], ["petrol_pump", "helmet_gold_her"],
+     "3am petrol station: her naked bike alone, an empty space beside it. She waits, helmet on her knee, then puts it on.",
+     "petrol_station_3am", ["HER:her_race|sit_bike_waiting"], ["bike:her_naked"], ["petrol_pump", "helmet_gold_her"],
      note="What his absence costs her.", sb="bg('night'); canopy(); bike('bobber',.62,.8,.55); ghost(.35,.8); tag('empty')")
 shot("S25", "A5", .5, "EWS · top-down",
      "At the causeway fork he swings onto the other road, away from the ocean road.",
@@ -343,29 +343,29 @@ shot("S33", "A5", .5, "CU · handheld",
 # ===== A6 SHE PULLS AWAY (5 bars) =====
 shot("S34", "A6", 1, "MS two-shot · tracking",
      "Back on their road. He pulls alongside her, changed: visor open, lit cigarette.",
-     "ocean_road_night", ["HIM:him_race|smoke", "HER:her_race|ride_bobber"], ["bike:superbike_sticker", "bike:bobber"], ["cigarette"],
+     "ocean_road_night", ["HIM:him_race|smoke", "HER:her_race|ride_naked"], ["bike:superbike_sticker", "bike:her_naked"], ["cigarette"],
      sb="bg('night'); skyline(.5,dim=1); bike('sport',.32,.8,.7); bike('bobber',.68,.8,.7); dot(.36,.52,PINK,3)")
 shot("S35", "A6", 1, "ECU · her gold visor",
      "The red-pink cigarette tip reflected in her mirror-gold visor.",
-     "ocean_road_night", ["HER:her_race|ride_bobber"], props=["helmet_gold_her"],
+     "ocean_road_night", ["HER:her_race|ride_naked"], props=["helmet_gold_her"],
      sb="bg('night'); visor(.5,.52,.42,'gold'); dot(.42,.5,PINK,6)")
 shot("S36", "A6", 1, "POV · over his dash · handheld (ref 10)",
      "A stranger racer roars past. POV over his dash: he swings out past her gold tail-light and chases the stranger's red one.",
-     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_bobber", "X:racers|ride_sport"], ["bike:superbike_sticker", "bike:bobber", "bike:racer_bikes"], ["gauge_cluster"],
+     "ocean_road_night", ["HIM:him_race|ride_sport", "HER:her_race|ride_naked", "X:racers|ride_sport"], ["bike:superbike_sticker", "bike:her_naked", "bike:racer_bikes"], ["gauge_cluster"],
      sb="bg('night'); road(.5,.45); bike_rear(.62,.62,.35,RED); bike_rear(.38,.7,.4,GOLD,'her'); povdash()")
 shot("S37", "A6", 1, "MS · her hand · then MWS",
      "Her hand eases off the throttle. She drops back and lets him go. Her gold cools in this shot, and only here.",
-     "ocean_road_night", ["HER:her_race|ride_bobber"], ["bike:bobber"], fx=["fx:waveform_road"],
+     "ocean_road_night", ["HER:her_race|ride_naked"], ["bike:her_naked"], fx=["fx:waveform_road"],
      sb="bg('night'); hand(.4,.5); wave(.82,EMBER); wave(.86,GOLD,phase=2); tag('gold cools')")
 shot("S38", "A6", 1, "MWS · his POV · FULL FRAME",
      "V7 MIRAGE. She rides ahead on hot asphalt. As he reaches for her she breaks into heat shimmer; only light on the road is left.",
-     "asphalt_mirage", ["HIM:him_race|reach_out", "HER:her_race|ride_bobber"], ["bike:bobber"], fx=["fx:heat_shimmer"], v="V7",
+     "asphalt_mirage", ["HIM:him_race|reach_out", "HER:her_race|ride_naked"], ["bike:her_naked"], fx=["fx:heat_shimmer"], v="V7",
      sb="bg('dusk'); road(.5,.5); shimmer(.5,.6); arm()")
 
 # ===== A7 CONFRONTATION + HUG (6 bars) =====
 shot("S39", "A7", 1, "WS · static",
      "Blue hour, the beach road. Both bikes stopped. She takes her helmet off: her face, for the first time. His visor stays down.",
-     "beach_stop_bluehour", ["HER:her_race_helmet_off|talk_helmet_in_hand", "HIM:him_race|straddle_stopped"], ["bike:superbike_sticker", "bike:bobber"], ["helmet_gold_her"],
+     "beach_stop_bluehour", ["HER:her_race_helmet_off|talk_helmet_in_hand", "HIM:him_race|straddle_stopped"], ["bike:superbike_sticker", "bike:her_naked"], ["helmet_gold_her"],
      sb="bg('blue'); sea(.6); bike('sport',.35,.8,.55); bike('bobber',.7,.8,.5); fig(.58,.8,.5,'stand')")
 shot("S40", "A7", 1, "MCU over her shoulder · static",
      "She asks for something real (no lip-sync; we stay on his visor). Arms crossed, then they drop. His closed visor reflects her, small.",
@@ -389,7 +389,7 @@ shot("S44", "A7", .5, "ECU · his fingertips on her back",
      note="Not empty air: fingertips (Round 3 note 4).", sb="bg('gold'); jacket(); fingers()")
 shot("S45", "A7", 1, "MWS · from behind her · night flash",
      "Noise slams back. She rides away, seen from behind, hair in the wind, a red blur passing (moodboard 09). He stays, visor down.",
-     "beach_stop_bluehour", ["HER:her_race|ride_bobber", "HIM:him_race|straddle_stopped"], ["bike:bobber", "bike:superbike_sticker"],
+     "beach_stop_bluehour", ["HER:her_race|ride_naked", "HIM:him_race|straddle_stopped"], ["bike:her_naked", "bike:superbike_sticker"],
      sb="bg('blue'); road(.5,.5); bike_rear(.5,.62,.45,GOLD,'her'); fig(.15,.85,.6,'stand'); streak([(.0,.7),(1,.66)],PINK,3)")
 
 # ===== A8 ANGER + CRASH (3 bars) =====

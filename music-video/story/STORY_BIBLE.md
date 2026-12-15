@@ -26,7 +26,7 @@ It is not a happy ending. She does not come back. He keeps her sticker and his b
   - A black crop top and baggy jeans.
   - Vintage race-leather jacket in cream and orange, with our own **half-sun patch** on the sleeve. The sticker she gives him matches it.
   - She often stands with her arms crossed. We often see her from behind, hair in the wind.
-- **HER BIKE:** a **black bobber** (moodboard 07): low, bare and classic, kept clean. It is steady. She rides at her own pace and never races.
+- **HER BIKE:** an **edgy black naked superbike** (user, round 7): no fairing, a **gold trellis frame**, round headlamp, muscular tank; original and unbranded. **No fairing = no armour:** she hides nothing, where his full fairing is his armour (moodboard 01, fairing vs naked). It is fast but she rides it steady. She rides at her own pace and never races.
 - **THE BIKE:** the third character. **It changes as he changes:**
   - **Start:** a **red full-fairing superbike** (moodboard 01). The fairing is his armour. It is loud, fast, built for short bursts, aggressive and leaning forward. He lives in the moment.
   - **Crash:** the sport bike is wrecked.
@@ -77,8 +77,8 @@ The visualiser shows **his inner state**, not just the song. This is the main la
 | # | Time | Beat | What happens | Visualiser state |
 |---|---|---|---|---|
 | 1 | 0:00–0:20 | **Vibing** | Night city. He rides, music blasting, weaving through EQ-bar buildings. Pure joy and pure noise. | Busy, in sync |
-| 2 | 0:20–0:35 | **The glimpse** | On the causeway at night, he whips past a lone rider on a black bobber. A gold streak in his mirror. In his visor she turns her head: she noticed. | One-beat drop-out, gold line |
-| 3 | 0:35–0:55 | **Shared road** | Later they share a road: she pulls alongside. They ride and race for fun. Ocean road, beach-side stops, a petrol station at 3am. One evening at **golden hour** she lets **him ride her bobber, with her on the back** (moodboard 02; user, round 5): trust. One night they leave the bikes and **run hand in hand through a neon street** (moodboard 03). **She sticks the sun sticker on his tank.** This happens again and again. | Two waves syncing, warm |
+| 2 | 0:20–0:35 | **The glimpse** | On the causeway at night, he whips past a lone rider on a black naked superbike. A gold streak in his mirror. In his visor she turns her head: she noticed. | One-beat drop-out, gold line |
+| 3 | 0:35–0:55 | **Shared road** | Later they share a road: she pulls alongside. They ride and race for fun. Ocean road, beach-side stops, a petrol station at 3am. One evening at **golden hour** she lets **him ride her naked bike, with her on the back** (moodboard 02; user, round 5): trust. One night they leave the bikes and **run hand in hand through a neon street** (moodboard 03). **She sticks the sun sticker on his tank.** This happens again and again. | Two waves syncing, warm |
 | 4 | 0:55–1:08 | **It's love** | Alone, small things bring her back: the sticker catches a red light, a gold sign, an empty lane beside him. He realises it is love, and it scares him. | Gold creeping into his solo world |
 | 5 | 1:08–1:32 | **Running → limerence** | He stops meeting her: phone face-down, another road, music louder. **2s cut: her bike alone at the 3am petrol station, an empty space beside it.** Isolation turns love into obsession. He fights it with street racing, smoking and riding faster. She is everywhere: in billboards, in every tail-light. | Volume up, her wave muted, then **full cacophony**: red-pink peaks, glitch |
 | 6 | 1:32–1:44 | **She pulls away** | He comes back to their road, changed: a lit cigarette under his open visor. He cuts in front of her to race a stranger. The red-pink cigarette tip shows in her visor. She eases off the throttle and lets him go. **Her gold cools in this shot**, not before. | Two waves drifting out of phase |

@@ -16,7 +16,7 @@ These are the user's reference photos, for **internal reference only**. They are
 | 04 | Dusk, palms, gradient sky | **Dusk palette**: deep blue → violet → hot pink, palm silhouettes, city lights on the hills | City establishing shots, ending |
 | 05 | Backlit smoke glowing gold | **Limerence:** his smoke glows gold, so she is in everything he breathes. Silhouette only, no face. | Running → limerence |
 | 06 | Red light through blinds | **His sleepless room:** the blind stripes are prison bars. Later the same room in the morning, blinds open. | Limerence, rise |
-| 07 | Woman with a gold visor and a black bobber | **HER key look** (see below) | Her intro and throughout |
+| 07 | Woman with a gold visor and a black bobber | **HER key look**: the gold visor (her bike is now a naked superbike, round 7) | Her intro and throughout |
 | 08 | Race jacket under a red spotlight | **Her jacket:** vintage race leather. Spotlight staging for vignettes. | Her look, confrontation |
 | 09 | From behind, hair in the wind, flash | **Her leaving:** seen from behind, night flash, red blur passing | She pulls away, she leaves |
 
