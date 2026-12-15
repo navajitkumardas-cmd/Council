@@ -23,6 +23,7 @@
 
 ## Rebuild
 ```
+./fetch_assets.sh               # CC0 human base meshes -> vendor/ (see CREDITS.md)
 pip install bpy==5.3.1          # headless Blender (Cycles only; EEVEE/Workbench don't run headless)
 python3 lib2d/textures.py
 python3 lib2d/locations.py all
@@ -32,6 +33,9 @@ python3 closeups.py hero final   # face and hand close-ups
 python3 make_sheets.py
 ```
 Raw outputs go to `build/`, which git ignores. Only the curated sheets in `sheets/` are committed.
+
+## Base meshes (next step)
+Blender Studio's CC0 *Human Base Meshes* are fetched into `vendor/`. They will replace the tube bodies: restyle them into HIM and HER, dress them, then rig them with Rigify. The vendored skills in `/.claude/skills` help with the rigging and toon shading.
 
 ## Known v1 weaknesses (to address before animation)
 - Faces and hands were rebuilt in v1.1. Faces have a sculpted skull, full eyes, a nose fused into the head, and lips. Hands have jointed fingers and 7 grip shapes. Bodies are still simple tubes.
