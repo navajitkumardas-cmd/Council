@@ -312,3 +312,11 @@ Likely best: (a) for most shots, (b) only for 4–6 hero shots.
 4. **Animation:** the user wants real frame-by-frame motion. Options and recommendation in `ANIMATION_PLAN.md`: **3D characters rendered as 2D anime (on twos, flat shading, ink lines)** as the backbone, held drawings for still moments, paid AI in-betweening only for a few hero shots with the user's OK. This brings the 3D human build back, but aimed at an anime render instead of a painterly 3D look.
 
 **Still open:** the Japanese coastal city question, and resuming the character session for the A-method S06 test.
+
+### Round 10 — S06 "3D drawn as 2D" test result
+`tests/s06_3d/s06_3d_test.mp4`, plus `s06_compare.mp4` (top: v2 moving one drawing; bottom: 3D rendered as 2D). The rider is rendered in Blender with flat toon shading and ink lines, 36 drawings on twos, and composited into the same world with the same light, camera and film finish. Scripts: `render_rider.py`, `comp_s06_3d.py`.
+
+**Verdict:**
+- **The method works.** The rider really moves: he sits up, glances toward the sea, drops back into a tuck and rides over bumps, every drawing different. That is what v2 could not do.
+- **The models are not good enough yet.** The 3D rider is still the v1 tube body with an oversized helmet, nothing like A1; the bike is the code-built superbike, not B1. The lamp light also washes him too brown.
+- **Next:** rebuild HIM in 3D to match A1 (character session: base mesh + rig + anime face and hair), and the superbike from B1/B1d (environment session). Then re-run this same test unchanged. Until then the drawn frames stay the quality target.
