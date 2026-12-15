@@ -531,6 +531,21 @@ def livery(name, base, layers, box, gloss=0.0, rim=1.0):
     nt.links.new(sep.outputs["Z"], com.inputs["Y"])
     col = T.lin(base)
     cur = None
+    # side-facing mask: the regions are painted in side view, so they only apply
+    # where the surface faces sideways (|normal.x| > 0.3, soft-free threshold);
+    # tops and fronts keep the base colour instead of smeared stripes
+    sn = nt.nodes.new("ShaderNodeSeparateXYZ")
+    sn.location = (-1050, 300)
+    nt.links.new(tc.outputs["Normal"], sn.inputs[0])
+    ab = nt.nodes.new("ShaderNodeMath")
+    ab.operation = 'ABSOLUTE'
+    ab.location = (-900, 300)
+    nt.links.new(sn.outputs["X"], ab.inputs[0])
+    side = nt.nodes.new("ShaderNodeMath")
+    side.operation = 'GREATER_THAN'
+    side.inputs[1].default_value = 0.3
+    side.location = (-750, 300)
+    nt.links.new(ab.outputs[0], side.inputs[0])
     for i, (path, c, blend) in enumerate(layers):
         tex = nt.nodes.new("ShaderNodeTexImage")
         tex.location = (-750, 600 - i * 260)
@@ -544,7 +559,12 @@ def livery(name, base, layers, box, gloss=0.0, rim=1.0):
         th.inputs[1].default_value = 0.5
         th.location = (-500, 600 - i * 260)
         nt.links.new(tex.outputs["Color"], th.inputs[0])
-        cur = _mix(nt, cur if cur is not None else col, T.lin(c), th.outputs[0], blend, loc=(-300, 600 - i * 260))
+        fac = nt.nodes.new("ShaderNodeMath")
+        fac.operation = 'MULTIPLY'
+        fac.location = (-420, 600 - i * 260)
+        nt.links.new(th.outputs[0], fac.inputs[0])
+        nt.links.new(side.outputs[0], fac.inputs[1])
+        cur = _mix(nt, cur if cur is not None else col, T.lin(c), fac.outputs[0], blend, loc=(-300, 600 - i * 260))
     tint = nt.nodes.new("ShaderNodeRGB")
     tint.name = "LIVTINT"
     tint.location = (-300, 900)
@@ -681,3 +701,172 @@ def flat(name, pts, mat, z=0.0, thick=0.004):
     T.link(o)
     me.materials.append(mat)
     return o
+
+
+# ------------------------------------------------------------------ v3: lofted bodywork (true 3D panels)
+def _se(t, e):
+    c, s = math.cos(t), math.sin(t)
+    return (math.copysign(abs(c) ** (2 / e), c), math.copysign(abs(s) ** (2 / e), s))
+
+
+def loft(name, stations, mat, n=28, e=2.6, ang=None, grow=0.0, thick=0.0, steps=3, cap=True):
+    """Bodywork lofted through cross-sections along Y.
+    stations: [(y, zlo, zhi, half_width[, x_centre])] front to back.
+    Section = superellipse (e: 2 round ... 4 boxy). ang=(a0, a1) degrees keeps only
+    that arc (0 = +X side, 90 = top, 180 = -X, 270 = bottom) -> an open PANEL;
+    thick>0 solidifies it. grow offsets outward (decals/lenses that sit on a
+    panel). steps: Catmull-Rom samples between stations (smooth plan/profile)."""
+    st = [tuple(s) + ((0.0,) if len(s) == 4 else ()) for s in stations]
+    # smooth the station table
+    if steps > 1 and len(st) > 2:
+        sm = []
+        for i in range(len(st) - 1):
+            p0, p1, p2, p3 = st[max(0, i - 1)], st[i], st[i + 1], st[min(len(st) - 1, i + 2)]
+            for k in range(steps):
+                u = k / steps
+                sm.append(tuple(0.5 * ((2 * b) + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u ** 3)
+                                for a, b, c, d in zip(p0, p1, p2, p3)))
+        sm.append(st[-1])
+        st = sm
+    if ang:
+        a0, a1 = D(ang[0]), D(ang[1])
+        ts = [a0 + (a1 - a0) * k / n for k in range(n + 1)]
+        closed = False
+    else:
+        ts = [2 * math.pi * k / n for k in range(n)]
+        closed = True
+    bm = bmesh.new()
+    rings = []
+    for y, zlo, zhi, hw, xc in st:
+        zc, hz = (zlo + zhi) / 2, max(1e-4, (zhi - zlo) / 2)
+        ring = []
+        for t in ts:
+            cx, sz = _se(t, e)
+            ring.append(bm.verts.new((xc + cx * (max(hw, 1e-4) + grow), y, zc + sz * (hz + grow))))
+        rings.append(ring)
+    m_ = len(ts)
+    for a, b in zip(rings[:-1], rings[1:]):
+        for i in range(m_ if closed else m_ - 1):
+            j = (i + 1) % m_
+            bm.faces.new((a[i], b[i], b[j], a[j]))
+    if closed and cap:
+        for r in (rings[0], rings[-1][::-1]):
+            f = bm.faces.new(r)
+            bmesh.ops.poke(bm, faces=[f])
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    o = bpy.data.objects.new(name, me)
+    T.link(o)
+    me.materials.append(mat)
+    if thick:
+        s = o.modifiers.new("thick", 'SOLIDIFY')
+        s.thickness = thick
+        s.offset = -1.0
+    return o
+
+
+def arc_lathe(name, prof, center, mat, a0, a1, segs=40):
+    """Partial revolve around X (fenders that wrap a wheel). prof: [(radius, axial)]
+    closed cross-section; a0..a1 degrees (0 = front/-Y, 90 = top, 180 = rear)."""
+    cx, cy, cz = center
+    bm = bmesh.new()
+    rings = []
+    for s in range(segs + 1):
+        t = D(a0 + (a1 - a0) * s / segs)
+        c, si = -math.cos(t), math.sin(t)
+        rings.append([bm.verts.new((cx + a, cy + r * c, cz + r * si)) for r, a in prof])
+    n = len(prof)
+    for a, b in zip(rings[:-1], rings[1:]):
+        for i in range(n - 1):
+            bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
+    for r in (rings[0], rings[-1][::-1]):
+        if len(set(r)) > 2:
+            bm.faces.new(r[:-1] if r[0].co == r[-1].co else r)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    o = bpy.data.objects.new(name, me)
+    T.link(o)
+    me.materials.append(mat)
+    return o
+
+
+def fender_prof(R, gap, w, crown=0.03, t=0.006, skirt=0.0):
+    """Cross-section of a fender over a tyre of radius R: domed crown and, for
+    classic fenders, deep side skirts reaching down toward the axle."""
+    outer, inner_ = [], []
+    if skirt:
+        outer.append((R + gap - skirt, -w))
+    for k in range(13):
+        a = D(-90 + 180 * k / 12)
+        outer.append((R + gap + crown * math.cos(a), math.sin(a) * w))
+    if skirt:
+        outer.append((R + gap - skirt, w))
+    for r, ax in outer[::-1]:
+        inner_.append((r - t, ax * (w - t) / w))
+    pts = outer + inner_
+    pts.append(pts[0])
+    return pts
+
+
+def hose(name, pts, mat, r=0.0045):
+    """Brake hose / cable: smooth tube, thin ink."""
+    return tube(name, pts, r, mat, res=8, ow=0.35)
+
+
+def gauge_texture(kind="tft", path=None):
+    """Instrument faces (graphic only, no numbers or text).
+    tft: dark screen, sweeping tacho bar into the red, shift lights, bar readouts.
+    dial: round analogue face with ticks and a needle."""
+    from PIL import Image, ImageDraw, ImageFilter
+    os.makedirs(TEX, exist_ok=True)
+    path = path or os.path.join(TEX, f"gauge_{kind}.png")
+    S = 512
+    im = Image.new("RGBA", (S, S if kind == "dial" else S // 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if kind == "tft":
+        Wd, Hd = S, S // 2
+        d.rounded_rectangle([4, 4, Wd - 4, Hd - 4], radius=28, fill=(10, 12, 20, 255))
+        # tacho: arc of segments, lit up to ~80%, last ones red
+        cx, cy, r0, r1 = Wd * 0.5, Hd * 1.05, Hd * 0.62, Hd * 0.9
+        N = 36
+        for k in range(N):
+            a0 = math.radians(200 + k * 140 / N)
+            a1 = math.radians(200 + (k + 0.7) * 140 / N)
+            lit = k < N * 0.82
+            col = (255, 60, 70, 255) if k > N * 0.7 else (255, 196, 90, 255) if k > N * 0.5 else (110, 240, 230, 255)
+            if not lit:
+                col = (40, 44, 60, 255)
+            pts = [(cx + math.cos(a0) * r0, cy + math.sin(a0) * r0), (cx + math.cos(a0) * r1, cy + math.sin(a0) * r1),
+                   (cx + math.cos(a1) * r1, cy + math.sin(a1) * r1), (cx + math.cos(a1) * r0, cy + math.sin(a1) * r0)]
+            d.polygon(pts, fill=col)
+        for k in range(6):  # shift lights
+            c = (255, 70, 70, 255) if k > 3 else (255, 200, 90, 255)
+            d.ellipse([Wd * 0.3 + k * 40, 18, Wd * 0.3 + k * 40 + 22, 40], fill=c)
+        for k, w in enumerate((0.55, 0.35, 0.7)):  # readout bars (no digits)
+            d.rounded_rectangle([40, Hd - 70 + k * 18, 40 + 150 * w, Hd - 60 + k * 18], radius=4, fill=(150, 230, 255, 255))
+        d.rounded_rectangle([Wd * 0.43, Hd * 0.55, Wd * 0.57, Hd * 0.8], radius=10, outline=(150, 230, 255, 255), width=5)
+        glow = im.filter(ImageFilter.GaussianBlur(6))
+        im = Image.alpha_composite(glow, im)
+    else:
+        d.ellipse([6, 6, S - 6, S - 6], fill=(232, 226, 210, 255), outline=(30, 30, 34, 255), width=14)
+        c = S / 2
+        for k in range(41):
+            a = math.radians(140 + k * 260 / 40)
+            r0 = S * (0.36 if k % 5 else 0.32)
+            col = (200, 40, 40, 255) if k > 33 else (20, 20, 24, 255)
+            d.line([(c + math.cos(a) * r0, c + math.sin(a) * r0), (c + math.cos(a) * S * 0.42, c + math.sin(a) * S * 0.42)], fill=col, width=6 if k % 5 == 0 else 3)
+        a = math.radians(140 + 0.38 * 260)
+        d.line([(c, c), (c + math.cos(a) * S * 0.38, c + math.sin(a) * S * 0.38)], fill=(230, 90, 30, 255), width=10)
+        d.ellipse([c - 22, c - 22, c + 22, c + 22], fill=(30, 30, 34, 255))
+    im.save(path)
+    return path

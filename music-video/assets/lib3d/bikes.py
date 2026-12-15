@@ -70,6 +70,15 @@ def tank_prof(dy=0.0, dz=0.0):
     return [(y + dy, z + dz) for y, z in pts], [0.2, 0.3, 0.33, 0.3, 0.26, 0.24]
 
 
+TANK = [(-0.43, 0.925, 0.985, 0.1), (-0.35, 0.885, 1.06, 0.16), (-0.2, 0.862, 1.1, 0.19), (-0.04, 0.86, 1.08, 0.185),
+        (0.08, 0.868, 1.01, 0.15), (0.14, 0.89, 0.94, 0.105)]
+
+
+def tank_loft(name, mat, dy=0.0, dz=0.0):
+    """His tank (superbike, then the rebuilt cruiser, and the prop): one shape."""
+    return K.loft(name, [(y + dy, a + dz, b + dz, w) for y, a, b, w in TANK], mat, e=2.7)
+
+
 def paint_tank(L, dy=0.0, dz=0.0):
     """Tank regions in the superbike scheme: black knee pad, gold pinstripe, seams."""
     def s(p):
@@ -252,8 +261,6 @@ def superbike(name="superbike", wrecked=False, color="c8202c", sticker_level=Non
     top = (0, yF + 0.36, 0.98)
     front = list(fw)
     front += fork(name, (0, yF, R), top, 0.085, 0.02, 0.03, chrome if not wrecked else alu, gold, dark, foot=black)
-    front.append(K.body(name + "_ffender", [(yF - 0.2, 0.55), (yF - 0.08, 0.64), (yF + 0.12, 0.66), (yF + 0.24, 0.58), (yF + 0.18, 0.56), (yF + 0.08, 0.6), (yF - 0.1, 0.59)],
-                        0.12, paint, rnd=0.015, smooth=2))
     # ---------- frame, engine, swingarm, drive
     for sx in (-1, 1):
         sp = K.body(f"{name}_spar{sx}", [(-0.4, 0.97), (-0.32, 0.99), (0.08, 0.8), (0.22, 0.64), (0.22, 0.42), (0.15, 0.42), (0.15, 0.6), (0.02, 0.74), (-0.36, 0.9)],
@@ -297,27 +304,38 @@ def superbike(name="superbike", wrecked=False, color="c8202c", sticker_level=Non
     P.append(K.cyls(name + "_tip", [(tip + Vector((0, 0.02, 0.016)), 0.03, 0.02, 'Y')], m("ink_dark", "0d0c10", rim=0), verts=16))
     P[-1]["no_outline"] = True
     P.append(K.cyls(name + "_clamp", [(Vector(can_pts[1]).lerp(Vector(can_pts[2]), 0.5), 0.064, 0.008, 'Y')], chrome, verts=20))
-    # ---------- bodywork
-    nose_o = K.body(name + "_fairing", nose, [0.08, 0.24, 0.3, 0.36, 0.42, 0.42, 0.3] if not wrecked else [0.3] * len(nose), paint, rnd=0.05, keep=(0,), smooth=2)
+    # ---------- bodywork (v3: lofted panels with real panel lines)
+    redm = paint
+    inner = m("fairing_inner", "121116", gloss=0.2, rim=0.3)
+    NOSE = [(-0.91, 0.79, 0.83, 0.02), (-0.86, 0.755, 0.9, 0.07), (-0.78, 0.715, 0.96, 0.14), (-0.68, 0.68, 1.0, 0.195),
+            (-0.56, 0.66, 1.02, 0.23), (-0.46, 0.66, 1.0, 0.24)]
+    if wrecked:  # torn nose: the front of the cowl is gone
+        NOSE = [(-0.62, 0.69, 0.99, 0.21), (-0.56, 0.66, 1.02, 0.23), (-0.46, 0.66, 1.0, 0.24)]
+    nose_o = K.loft(name + "_cowl", NOSE, redm, ang=(-28, 208), thick=0.006, e=2.4)
     P.append(nose_o)
-    if not wrecked:
-        P.append(K.body(name + "_belly", belly, [0.36, 0.38, 0.32, 0.26, 0.26, 0.32], paint, rnd=0.05))
-    else:  # belly pan cracked off on one side: half shell only
-        P.append(K.body(name + "_belly", belly[:4] + [(0.0, 0.32), (-0.2, 0.42)], 0.36, paint, rnd=0.04, half=-1))
-    tank = K.body(name + "_tank", tk, tkw, paint, rnd=0.06, smooth=2)
+    P.append(K.loft(name + "_cowl_in", NOSE, inner, ang=(-28, 208), grow=-0.009, e=2.4))
+    SIDE = [(-0.52, 0.42, 1.0, 0.247), (-0.4, 0.34, 0.96, 0.247), (-0.26, 0.3, 0.9, 0.232), (-0.12, 0.32, 0.78, 0.212),
+            (0.0, 0.38, 0.66, 0.19), (0.06, 0.44, 0.58, 0.17)]
+    for sx, ang in ((1, (-72, 42)), (-1, (138, 252))):
+        if wrecked and sx > 0:
+            continue  # the right side panel tore off in the slide
+        P.append(K.loft(f"{name}_side{sx}", SIDE, redm, ang=ang, thick=0.006, e=2.8))
+    BELLY = [(-0.37, 0.19, 0.56, 0.2), (-0.2, 0.15, 0.5, 0.216), (0.0, 0.17, 0.46, 0.2), (0.14, 0.22, 0.42, 0.16), (0.2, 0.27, 0.4, 0.1)]
+    P.append(K.loft(name + "_belly", BELLY, redm, ang=(198, 342) if not wrecked else (198, 270), thick=0.006, e=2.8))
+    tank = tank_loft(name + "_tank", redm)
     P.append(tank)
-    P.append(K.lathe(name + "_cap", [(0.0, 0.0), (0.035, 0.0), (0.035, 0.012), (0.0, 0.014)], (0, -0.14, 1.095), alu, segs=24, axis='Z'))
-    P.append(K.body(name + "_seat", [(0.08, 0.88), (0.14, 0.93), (0.36, 0.945), (0.42, 0.9), (0.38, 0.86), (0.1, 0.84)], 0.24,
-                    m("seat", "1a181c", gloss=0.25, rim=0.5), rnd=0.035))
-    P.append(K.body(name + "_tail", tail, [0.28, 0.24, 0.07, 0.07, 0.16, 0.26, 0.28], paint, rnd=0.03, keep=(2, 3)))
-    P.append(K.body(name + "_hugger", [(yR - 0.3, 0.56), (yR - 0.12, 0.66), (yR + 0.08, 0.66), (yR + 0.06, 0.62), (yR - 0.12, 0.62), (yR - 0.28, 0.53)],
-                    0.1, black, rnd=0.012, smooth=2))
-    P.append(T.prim("cube", name + "_taillight", m("taillight", "ff2a3a", emit=1.0, rim=0), loc=(0, 0.885, 1.0), scale=(0.035, 0.012, 0.012), rot=(D(-15), 0, 0), bevel=0.005))
-    P[-1]["no_outline"] = True
-    P.append(K.tube(name + "_tidy", [(0, 0.84, 0.96), (0, 0.95, 0.82), (0, 0.99, 0.74)], 0.01, black, res=2, ow=0.6))
-    P += plate(name + "_plate", 1.0, 0.68, black, tilt=-25)
-    for sx in (-1, 1):
-        P += blinker(f"{name}_bl{sx}", (sx * 0.07, 0.96, 0.79), black)
+    P.append(K.lathe(name + "_cap", [(0.0, 0.0), (0.035, 0.0), (0.035, 0.012), (0.0, 0.014)], (0, -0.16, 1.093), alu, segs=24, axis='Z'))
+    P.append(K.bolts(name + "_capb", (0, -0.16, 1.1), 0.042, 6, 0.004, chrome, axis='Z'))
+    seat_m = m("seat", "1a181c", gloss=0.25, rim=0.5)
+    P.append(K.loft(name + "_seat", [(0.1, 0.86, 0.9, 0.1), (0.16, 0.862, 0.935, 0.13), (0.3, 0.866, 0.945, 0.125), (0.4, 0.872, 0.94, 0.1),
+                                     (0.45, 0.88, 0.925, 0.07)], seat_m, e=3.4))
+    P.append(K.loft(name + "_tail", [(0.12, 0.72, 0.87, 0.15), (0.3, 0.76, 0.885, 0.135), (0.45, 0.8, 0.93, 0.115), (0.6, 0.86, 0.985, 0.09),
+                                     (0.75, 0.91, 1.01, 0.062), (0.9, 0.955, 1.02, 0.034)], redm, e=2.6))
+    P.append(K.loft(name + "_under", [(0.35, 0.71, 0.79, 0.085), (0.6, 0.77, 0.86, 0.07), (0.86, 0.85, 0.93, 0.045)], black, e=3.0))
+    tl = K.loft(name + "_taillight", [(0.88, 0.958, 0.99, 0.03), (0.905, 0.96, 0.986, 0.024)], m("taillight", "ff2a3a", emit=1.0, rim=0), e=3.0)
+    tl["no_outline"] = True
+    P.append(tl)
+    P.append(K.arc_lathe(name + "_hugger", K.fender_prof(R, 0.03, 0.07, crown=0.02), (0, yR, R), black, 70, 160))
     # subframe tubes under the tail (visible in the gap)
     for sx in (-0.1, 0.1):
         P.append(K.tube(f"{name}_sub{sx}", [(sx, 0.18, 0.66), (sx, 0.45, 0.84), (sx * 0.7, 0.7, 0.92)], 0.012, alu, res=2, ow=0.6))
@@ -326,22 +344,44 @@ def superbike(name="superbike", wrecked=False, color="c8202c", sticker_level=Non
         P.append(K.body(f"{name}_heel{sx}", [(0.16, 0.38), (0.28, 0.42), (0.3, 0.55), (0.24, 0.56), (0.16, 0.47)], 0.01, alu, rnd=0.003, smooth=1, x0=sx * 0.16))
         P.append(K.lathe(f"{name}_peg{sx}", [(0.0, 0.0), (0.012, 0.0), (0.013, sx * 0.06), (0.0, sx * 0.062)], (sx * 0.15, 0.2, 0.42), alu, segs=10))
     P.append(K.tube(name + "_shift", [(0.17, 0.12, 0.44), (0.18, 0.0, 0.43), (0.19, -0.04, 0.45)], 0.006, alu, res=2, ow=0.5))
-    # ---------- cockpit: screen, lights, bars, mirrors
+    # ---------- cockpit: screen, lights, dash, bars, mirrors, lines
+    scr_m = m("screen", "39405a", gloss=1.4, rim=1.4)
+    SCR = [(-0.66, 0.975, 1.0, 0.12), (-0.58, 0.99, 1.08, 0.15), (-0.49, 0.99, 1.135, 0.16), (-0.43, 0.985, 1.12, 0.15)]
     if not wrecked:
-        P.append(K.body(name + "_screen", [(-0.64, 1.0), (-0.48, 1.14), (-0.37, 1.12), (-0.47, 1.03)], 0.27, m("screen", "39405a", gloss=1.4, rim=1.4), rnd=0.02, smooth=2))
-        for sx in (-1, 1):
-            hl = K.body(f"{name}_hl{sx}", [(-0.84, 0.835), (-0.75, 0.895), (-0.725, 0.88), (-0.815, 0.818)], 0.03,
-                        m("headlight", "f4f6ff", emit=1.0, rim=0), rnd=0.005, smooth=1, x0=sx * 0.072)
+        P.append(K.loft(name + "_screen", SCR, scr_m, ang=(18, 162), thick=0.004, e=2.2))
+        hl_m = m("headlight", "f4f6ff", emit=1.0, rim=0)
+        for sx, ang in ((1, (4, 34)), (-1, (146, 176))):
+            hl = K.loft(f"{name}_hl{sx}", [(-0.865, 0.75, 0.9, 0.083), (-0.83, 0.73, 0.93, 0.115), (-0.79, 0.712, 0.952, 0.143)], hl_m,
+                        ang=ang, grow=0.012, e=2.4, steps=1)
             hl["no_outline"] = True
             P.append(hl)
-            front_mirror = mirror(f"{name}_mir{sx}", (sx * 0.17, -0.56, 0.99), (sx * 0.1, 0.0, 0.04), black, m("mirror_glass", "9fb6c8", gloss=1.4, rim=1.2))
-            P += front_mirror
+            P += mirror(f"{name}_mir{sx}", (sx * 0.2, -0.6, 1.0), (sx * 0.08, 0.0, 0.035), black, m("mirror_glass", "9fb6c8", gloss=1.4, rim=1.2))
+        intake = K.loft(name + "_intake", [(-0.915, 0.785, 0.825, 0.024), (-0.88, 0.765, 0.86, 0.06), (-0.84, 0.745, 0.9, 0.095)], m("ink_dark", "0d0c10", rim=0),
+                        ang=(205, 335), grow=0.002, e=2.4, steps=1)
+        intake["no_outline"] = True
+        P.append(intake)
     else:
-        P.append(K.body(name + "_screen", [(-0.5, 1.05), (-0.46, 1.13), (-0.38, 1.11), (-0.44, 1.06), (-0.47, 1.08)], 0.26, m("screen", "39405a", gloss=1.4, rim=1.4), rnd=0.01, smooth=0))
-        P += mirror(f"{name}_mir1", (0.17, -0.56, 0.99), (0.1, 0.0, 0.04), black, m("mirror_glass", "9fb6c8", gloss=1.4, rim=1.2))
-        # snapped mirror dangling on its cable
-        P.append(K.tube(name + "_cable", [(-0.17, -0.56, 0.99), (-0.22, -0.6, 0.86), (-0.24, -0.58, 0.74)], 0.004, black, res=4, ow=0.5))
-        P.append(T.prim("sphere", name + "_mirdang", black, loc=(-0.25, -0.58, 0.72), scale=(0.06, 0.02, 0.035), rot=(0, D(70), 0), sub=1))
+        P.append(K.loft(name + "_screen", SCR[2:], scr_m, ang=(18, 100), thick=0.004, e=2.2))  # half the screen left
+        P += mirror(f"{name}_mir1", (0.2, -0.6, 1.0), (0.08, 0.0, 0.035), black, m("mirror_glass", "9fb6c8", gloss=1.4, rim=1.2))
+        P.append(K.tube(name + "_cable", [(-0.2, -0.6, 1.0), (-0.24, -0.62, 0.86), (-0.25, -0.6, 0.74)], 0.004, black, res=4, ow=0.5))
+        P.append(T.prim("sphere", name + "_mirdang", black, loc=(-0.26, -0.6, 0.72), scale=(0.06, 0.02, 0.035), rot=(0, D(70), 0), sub=1))
+    # dash: TFT in a hooded housing, tilted to the rider (graphic only, no numbers)
+    gpath = K.gauge_texture("tft")
+    dash = [T.prim("cube", name + "_dashbox", black, loc=(0, -0.485, 1.085), scale=(0.1, 0.02, 0.055), rot=(D(-58), 0, 0), bevel=0.012)]
+    scr = T.prim("plane", name + "_tft", T.image_mat("gauge_tft", gpath), loc=(0, -0.47, 1.097), scale=(0.088, 0.044, 1), rot=(D(-58), 0, D(180)))
+    scr["no_outline"] = True
+    dash.append(scr)
+    dash.append(K.lathe(name + "_ign", [(0.0, 0.0), (0.02, 0.0), (0.02, 0.012), (0.0, 0.014)], (0, -0.42, 1.0), alu, segs=16, axis='Z'))
+    for sx in (-0.085, 0.085):  # fork caps with preload adjusters
+        cp = Vector(top) + Vector((sx, 0, 0))
+        dash.append(K.lathe(f"{name}_fcap{sx}", [(0.0, 0.0), (0.03, 0.0), (0.03, 0.014), (0.012, 0.016), (0.012, 0.03), (0.0, 0.03)], tuple(cp), gold, segs=18, axis='Z'))
+    hose_m = m("hose", "1a1a1f", rim=0.4)
+    for sx in (-1, 1):  # front brake lines: master cylinder -> both calipers
+        cal = (sx * 0.075, yF + 0.165 * 0.2, R + 0.165 * 0.82 + 0.02)
+        dash.append(K.hose(f"{name}_bline{sx}", [(0.16, -0.4, 0.99), (sx * 0.05, -0.5, 0.93), (sx * 0.1, -0.57, 0.75), (sx * 0.1, yF + 0.12, 0.6), cal], hose_m))
+    dash.append(K.hose(name + "_clutch_c", [(-0.16, -0.4, 0.99), (-0.1, -0.46, 0.95), (-0.12, -0.44, 0.8)], hose_m))
+    front += dash
+    front.append(K.arc_lathe(name + "_ffender", K.fender_prof(R, 0.02, 0.05, crown=0.018), (0, yF, R), redm, 42, 108))
     steer = []
     for sx in (-1, 1):
         g = (sx * 0.25, -0.37, 0.97)
@@ -350,7 +390,6 @@ def superbike(name="superbike", wrecked=False, color="c8202c", sticker_level=Non
         steer.append(K.tube(f"{name}_bar{sx}", [(sx * 0.09, -0.4, 0.985), g], 0.014, black, res=2, ow=0.6))
         steer += lever_set(f"{name}_lv{sx}", g, sx > 0, alu, chrome)
     front += steer
-    front.append(K.lathe(name + "_dash", [(0.0, 0.0), (0.06, 0.0), (0.065, 0.02), (0.0, 0.025)], (0, -0.47, 1.02), black, segs=6, axis='Z'))
     P += front
     # ---------- sticker (she puts it on his tank)
     if sticker_level is not None:
@@ -448,8 +487,8 @@ def bobber(name="bobber", wear=0.05):
         P.append(K.tube(f"{name}_gaiter{sx}", [a.lerp(t, 0.25), a.lerp(t, 0.42)], [0.024, 0.026], m("rubber", "1b1a1d", rim=0.4), res=2, ow=0.6))
     # hardtail frame (twin tubes) + backbone
     for sx in (-0.07, 0.07):
-        P.append(K.tube(f"{name}_frame{sx}", [(sx, -0.42, 0.95), (sx, -0.1, 0.86), (sx, 0.22, 0.7), (sx, 0.45, 0.42), (sx, yR, R)], 0.018, blk, res=3, ow=0.7))
-        P.append(K.tube(f"{name}_down{sx}", [(sx, -0.42, 0.92), (sx, -0.38, 0.3), (sx, 0.05, 0.2), (sx, 0.4, 0.26), (sx, yR, R)], 0.018, blk, res=3, ow=0.7))
+        P.append(K.tube(f"{name}_frame{sx}", [(sx, -0.42, 0.95), (sx, -0.1, 0.86), (sx, 0.22, 0.7), (sx, 0.45, 0.42), (sx, yR, R)], 0.022, blk, res=3, ow=0.7))
+        P.append(K.tube(f"{name}_down{sx}", [(sx, -0.42, 0.92), (sx, -0.38, 0.3), (sx, 0.05, 0.2), (sx, 0.4, 0.26), (sx, yR, R)], 0.022, blk, res=3, ow=0.7))
     P.append(K.cyls(name + "_neck", [((0, -0.43, 0.94), 0.035, 0.06, 'Z')], blk))
     # parallel twin: round cases (both sides), finned barrels + heads, carbs
     P.append(K.body(name + "_crank", [(-0.3, 0.42), (-0.22, 0.28), (0.0, 0.24), (0.14, 0.3), (0.16, 0.44), (-0.02, 0.5), (-0.26, 0.5)], 0.24, eng, rnd=0.03))
@@ -480,7 +519,7 @@ def bobber(name="bobber", wear=0.05):
     P.append(K.lathe(name + "_oil", [(0.0, -0.08), (0.06, -0.08), (0.065, -0.07), (0.065, 0.07), (0.06, 0.08), (0.0, 0.08)], (0, 0.3, 0.52), blk, segs=24))
     P.append(T.prim("cube", name + "_batt", blk, loc=(0, 0.2, 0.36), scale=(0.07, 0.06, 0.06), bevel=0.012))
     # tank + cap
-    tank = K.body(name + "_tank", tk, tkw, paint, rnd=0.06)
+    tank = K.loft(name + "_tank", [(-0.47, 0.9, 0.96, 0.07), (-0.4, 0.87, 1.05, 0.11), (-0.26, 0.86, 1.1, 0.13), (-0.1, 0.86, 1.08, 0.125), (0.0, 0.87, 1.02, 0.1), (0.04, 0.89, 0.95, 0.07)], paint, e=2.4)
     P.append(tank)
     P.append(K.lathe(name + "_cap", [(0.0, 0.0), (0.028, 0.0), (0.028, 0.014), (0.0, 0.016)], (0.0, -0.2, 1.09), chrome, segs=20, axis='Z'))
     # sprung solo seat
@@ -490,10 +529,17 @@ def bobber(name="bobber", wear=0.05):
     for sx in (-0.07, 0.07):
         P.append(K.spring(f"{name}_spring{sx}", (sx, 0.27, 0.62), (sx, 0.27, 0.77), 0.017, 6, 0.004, chrome))
     # bobbed rear fender + struts + tail light
-    P.append(T.extrude_profile(name + "_fender", fender_pts, 0.2, paint, bevel=0.012, segs=2))
+    P.append(K.arc_lathe(name + "_fender", K.fender_prof(R, 0.035, 0.11, crown=0.03, skirt=0.035, t=0.006), (0, yR, R), paint, 22, 168, segs=44))
+    P.append(K.arc_lathe(name + "_ffender", K.fender_prof(R, 0.03, 0.075, crown=0.02, skirt=0.02, t=0.005), (0, yF, R), blk, 52, 128, segs=30))
+    hose_m = m("hose", "1a1a1f", rim=0.4)
+    P.append(K.hose(name + "_bline", [(0.28, -0.38, 1.05), (0.1, -0.47, 0.98), (-0.09, -0.56, 0.75), (-0.1, yF + 0.08, 0.5), (-0.1, yF + 0.02, R + 0.1)], hose_m))
+    P.append(K.hose(name + "_clutch_c", [(-0.28, -0.38, 1.05), (-0.12, -0.46, 0.96), (-0.08, -0.4, 0.75), (-0.12, -0.2, 0.45)], hose_m))
+    P.append(K.hose(name + "_throttle", [(0.33, -0.34, 1.05), (0.15, -0.44, 0.98), (0.06, -0.2, 0.75), (0.06, 0.0, 0.66)], hose_m, r=0.0035))
+    for sx in (-1, 1):  # headlamp ears on the fork
+        P.append(K.tube(f"{name}_ear{sx}", [(sx * 0.075, yF + 0.27, 0.93), (sx * 0.06, yF + 0.2, 0.9)], 0.008, blk, res=2, ow=0.5))
     for sx in (-0.1, 0.1):
-        P.append(K.tube(f"{name}_strut{sx}", [(sx * 1.05, yR, R), (sx * 1.05, yR + 0.08, R + 0.37)], 0.009, blk, res=2, ow=0.6))
-    P.append(K.lathe(name + "_tail", [(0.0, 0.0), (0.024, 0.0), (0.02, 0.025), (0.0, 0.028)], (0, yR + 0.37, 0.6), m("taillight", "ff2a3a", emit=1.0, rim=0), segs=16, axis='Y'))
+        P.append(K.tube(f"{name}_strut{sx}", [(sx * 1.05, yR, R), (sx * 1.05, yR + 0.1, R + 0.3)], 0.009, blk, res=2, ow=0.6))
+    P.append(K.lathe(name + "_tail", [(0.0, 0.0), (0.024, 0.0), (0.02, 0.025), (0.0, 0.028)], (0, yR + 0.29, 0.585), m("taillight", "ff2a3a", emit=1.0, rim=0), segs=16, axis='Y'))
     P += plate(name + "_plate", yR + 0.25, 0.42, blk, tilt=0)
     # headlight, drag bars, levers, small speedo, mirror
     P += lamp(name + "_hl", (0, yF + 0.17, 0.88), 0.075, 0.09, chrome)
@@ -502,6 +548,9 @@ def bobber(name="bobber", wear=0.05):
         P += lever_set(f"{name}_lv{sx}", (sx * 0.35, -0.36, 1.05), False, chrome, chrome)
         P.append(K.lathe(f"{name}_peg{sx}", [(0.0, 0.0), (0.013, 0.0), (0.014, sx * 0.07), (0.0, sx * 0.072)], (sx * 0.15, -0.02, 0.33), m("rubber", "1b1a1d", rim=0.4), segs=10))
     P.append(K.lathe(name + "_speedo", [(0.0, 0.0), (0.035, 0.0), (0.035, 0.03), (0.0, 0.03)], (0.0, -0.44, 1.05), chrome, segs=20, axis='Z'))
+    dial = T.prim("plane", name + "_dial", T.image_mat("gauge_dial", K.gauge_texture("dial")), loc=(0, -0.44, 1.0815), scale=(0.032, 0.032, 1), rot=(D(-20), 0, D(180)))
+    dial["no_outline"] = True
+    P.append(dial)
     P += mirror(name + "_mir", (-0.24, -0.4, 1.05), (-0.03, 0.02, 0.16), blk, m("mirror_glass", "9fb6c8", gloss=1.4, rim=1.2), r=(0.035, 0.035))
     # exhaust: two upswept peashooters, both on the left (+X); chain on the show side
     for k, z in enumerate((0.3, 0.24)):
@@ -524,17 +573,22 @@ def cruiser(name="cruiser", sticker_level=3):
     olive tins, V-twin, bedroll on the rack: built for distance."""
     P = []
     R = 0.33
-    yF, yR = -0.95, 0.72
+    yF, yR = -0.9, 0.695  # 1595 mm wheelbase (Director's spec for the classic cruiser)
     M = mats(tire="171518", rim="17161b", hub="2a2a30")
     blk = m("cr_black", "17161b", gloss=0.5)
     chrome = M["chrome"]
     eng = m("engine_silver", "a7a9b0", gloss=0.7)
     # olive tins livery: cream pinstripe, chips, road grime
-    rf = [(0.3, 0.62), (0.55, 0.76), (0.85, 0.76), (1.1, 0.52), (1.13, 0.4), (1.0, 0.44), (0.8, 0.64), (0.55, 0.67), (0.32, 0.56)]
-    ff = [(yF - 0.3, 0.42), (yF - 0.15, 0.6), (yF + 0.15, 0.63), (yF + 0.3, 0.46), (yF + 0.22, 0.44), (yF, 0.56), (yF - 0.22, 0.4)]
+    def ring(yc, r0, r1, a0, a1, n=24):  # fender skirt silhouette in side view (angles: 0 = front, 90 = top)
+        o = [(yc - math.cos(D(a0 + (a1 - a0) * k / n)) * r1, R + math.sin(D(a0 + (a1 - a0) * k / n)) * r1) for k in range(n + 1)]
+        i = [(yc - math.cos(D(a0 + (a1 - a0) * k / n)) * r0, R + math.sin(D(a0 + (a1 - a0) * k / n)) * r0) for k in range(n, -1, -1)]
+        return o + i
+    RFA, FFA = (18, 178), (28, 152)
+    rf = ring(yR, R - 0.03, R + 0.08, *RFA)
+    ff = ring(yF, R - 0.02, R + 0.06, *FFA)
     Lo = {k: K.Mask(BOX) for k in ("cream", "wear", "grime")}
-    Lo["cream"].line([(0.36, 0.6), (0.56, 0.715), (0.84, 0.715), (1.06, 0.5)], 0.005, smooth=2)
-    Lo["cream"].line([(yF - 0.2, 0.47), (yF - 0.1, 0.585), (yF + 0.14, 0.6), (yF + 0.24, 0.49)], 0.005, smooth=2)
+    Lo["cream"].line(ring(yR, R + 0.012, R + 0.012, 24, 172)[:25], 0.005)
+    Lo["cream"].line(ring(yF, R + 0.012, R + 0.012, 34, 146)[:25], 0.005)
     Lo["wear"].wear([rf, ff], 0.45, seed=8, scratches=20)
     Lo["grime"].wear([rf, ff], 0.0, seed=9)
     Lo["grime"].poly([(1.0, 0.38), (1.15, 0.38), (1.15, 0.5), (0.95, 0.48)])
@@ -543,7 +597,7 @@ def cruiser(name="cruiser", sticker_level=3):
                                                     (Lo["grime"].save(f"{name}_grime"), C("8a7f72"), 'MULTIPLY')], BOX, gloss=0.35)
     # the old tank: superbike scheme moved to the cruiser's tank seat, heavily worn + the crash gouge
     dy, dz = -0.13, -0.02
-    tk, tkw = tank_prof(dy, dz)
+    tk = [(y + dy, z + dz) for y, z in [(-0.43, 0.95), (-0.35, 1.06), (-0.2, 1.1), (-0.04, 1.08), (0.08, 1.01), (0.14, 0.92), (0.0, 0.86), (-0.3, 0.87)]]
     Lt = {k: K.Mask(BOX) for k in ("white", "gold", "black", "seam", "wear")}
     paint_tank(Lt, dy, dz)
     Lt["wear"].wear([tk], 0.6, seed=12, scratches=26)
@@ -552,13 +606,20 @@ def cruiser(name="cruiser", sticker_level=3):
     red = K.livery(f"{name}_tank", C("b81e2a"), [(Lt["gold"].save(f"{name}_tgold"), C("d9a03a"), 'MIX'), (Lt["black"].save(f"{name}_tblack"), C("16151a"), 'MIX'),
                                                    (Lt["seam"].save(f"{name}_tseam"), C("4a0a12"), 'MIX'), (Lt["wear"].save(f"{name}_twear"), C("cfc8bc"), 'MIX')], BOX, gloss=0.7)
     P += K.wheel(name + "_fw", yF, R, 0.07, "wire", M, disc_sides=(-1,), disc_r=0.14, caliper_mat=blk)
-    P += K.wheel(name + "_rw", yR, R, 0.09, "spoke10", M, disc_sides=(1,), disc_r=0.13, caliper_mat=blk)
+    P += K.wheel(name + "_rw", yR, R, 0.09, "wire", M, disc_sides=(1,), disc_r=0.13, caliper_mat=blk, tread=True)
     top = (0, yF + 0.5, 1.02)
     P += fork(name, (0, yF, R), top, 0.085, 0.024, 0.03, chrome, chrome, chrome, split=0.4, clamps=(0.72, 0.95), foot=blk)
-    # frame: double cradle
+    # frame: double cradle, rear loop over the wheel; swingarm + twin shocks (classic)
     for sx in (-0.08, 0.08):
-        P.append(K.tube(f"{name}_frame{sx}", [(sx, -0.5, 0.98), (sx, -0.05, 0.86), (sx, 0.35, 0.62), (sx, yR, R)], 0.022, blk, res=3, ow=0.7))
-        P.append(K.tube(f"{name}_down{sx}", [(sx, -0.5, 0.94), (sx, -0.44, 0.28), (sx, 0.25, 0.22), (sx, yR, R)], 0.022, blk, res=3, ow=0.7))
+        P.append(K.tube(f"{name}_frame{sx}", [(sx, -0.5, 0.98), (sx, -0.05, 0.86), (sx, 0.3, 0.66), (sx * 1.35, 0.62, 0.7), (sx * 1.35, 0.9, 0.66)], 0.022, blk, res=3, ow=0.7))
+        P.append(K.tube(f"{name}_down{sx}", [(sx, -0.5, 0.94), (sx, -0.44, 0.28), (sx, 0.1, 0.22), (sx, 0.27, 0.3), (sx, 0.3, 0.66)], 0.022, blk, res=3, ow=0.7))
+        P.append(K.tube(f"{name}_sarm{sx}", [(sx * 1.4, 0.27, 0.33), (sx * 1.45, yR, R)], 0.02, blk, res=2, ow=0.7))
+        sxx = sx * 1.7
+        P.append(K.spring(f"{name}_shk{sx}", (sxx, yR - 0.06, R + 0.06), (sxx, 0.56, 0.66), 0.03, 8, 0.0055, chrome))
+        P.append(K.tube(f"{name}_shkb{sx}", [(sxx, yR - 0.065, R + 0.04), (sxx, 0.555, 0.68)], 0.016, blk, res=2, ow=0.5))
+        for e_ in ((sxx, yR - 0.065, R + 0.04), (sxx, 0.555, 0.68)):
+            P.append(K.cyls(f"{name}_shkeye{sx}{e_[1]}", [(e_, 0.02, 0.012, 'X')], chrome, verts=12))
+    P.append(K.cyls(name + "_pivot", [((0, 0.27, 0.33), 0.022, 0.15, 'X')], chrome, verts=14))
     P.append(K.cyls(name + "_neck", [((0, -0.5, 0.96), 0.038, 0.07, 'Z')], blk))
     # V-twin: crankcase, two finned barrels at 45 deg, heads, pushrods, air cleaner
     P.append(K.body(name + "_crank", [(-0.3, 0.42), (-0.22, 0.26), (0.02, 0.22), (0.16, 0.28), (0.18, 0.42), (-0.02, 0.48), (-0.24, 0.48)], 0.24, eng, rnd=0.03))
@@ -587,7 +648,7 @@ def cruiser(name="cruiser", sticker_level=3):
     P.append(K.tube(name + "_belt", [(0.16, 0.36, 0.34), (0.16, yR, R + 0.13)], 0.012, m("belt", "1b1a1e", rim=0.3), res=2, ow=0.5))
     P.append(K.lathe(name + "_pulley", K.rounded_rect_prof(0.02, 0.15, -0.012, 0.012, 0.3), (0.16, yR, R), chrome, segs=40))
     # the old red tank
-    tank = K.body(name + "_tankbody", tk, tkw, red, rnd=0.06)
+    tank = tank_loft(name + "_tankbody", red, dy, dz)
     P.append(tank)
     P.append(K.lathe(name + "_cap", [(0.0, 0.0), (0.035, 0.0), (0.035, 0.012), (0.0, 0.014)], (0, -0.27, 1.075), m("alu", "a3a6ae", gloss=0.8), segs=24, axis='Z'))
     st = tank_sticker(tank, dy, dz, level=sticker_level) if sticker_level is not None else None
@@ -607,16 +668,22 @@ def cruiser(name="cruiser", sticker_level=3):
         P.append(K.lathe(f"{name}_strap{sx}", K.rounded_rect_prof(0.093, 0.1, sx - 0.012, sx + 0.012, 0.3), (0, 0.72, 0.95), m("strap", "3a2a1e", rim=0.4), segs=28))
         P[-1]["no_outline"] = True
     # fenders, oil tank, footboards, bars, lights
-    P.append(K.body(name + "_fender", rf, 0.27, olive, rnd=0.06))
-    P.append(K.body(name + "_ffender", ff, 0.18, olive, rnd=0.04))
+    P.append(K.arc_lathe(name + "_fender", K.fender_prof(R, 0.045, 0.135, crown=0.035, skirt=0.07, t=0.007), (0, yR, R), olive, *RFA, segs=48))
+    P.append(K.arc_lathe(name + "_ffender", K.fender_prof(R, 0.035, 0.09, crown=0.025, skirt=0.05, t=0.006), (0, yF, R), olive, *FFA, segs=40))
+    for sx in (-1, 1):  # fender rails + front fender stays
+        P.append(K.tube(f"{name}_frail{sx}", [(sx * 0.15, yR - 0.15, 0.66), (sx * 0.15, yR + 0.25, 0.62), (sx * 0.15, yR + 0.36, 0.44)], 0.008, chrome, res=3, ow=0.5))
+    hose_m = m("hose", "1a1a1f", rim=0.4)
+    P.append(K.hose(name + "_bline", [(0.33, -0.42, 1.1), (0.15, -0.52, 1.02), (-0.08, -0.62, 0.8), (-0.1, yF + 0.1, 0.55), (-0.1, yF + 0.03, R + 0.14)], hose_m))
+    P.append(K.hose(name + "_clutch_c", [(-0.33, -0.42, 1.1), (-0.15, -0.5, 1.0), (-0.1, -0.45, 0.75), (-0.12, -0.2, 0.42)], hose_m))
+    P.append(K.hose(name + "_throttle", [(0.4, -0.37, 1.1), (0.2, -0.47, 1.02), (0.06, -0.3, 0.8), (0.0, -0.05, 0.62)], hose_m, r=0.0035))
     P.append(K.lathe(name + "_oil", [(0.0, -0.09), (0.07, -0.09), (0.075, -0.08), (0.075, 0.08), (0.07, 0.09), (0.0, 0.09)], (0, 0.32, 0.5), olive, segs=24))
     for sx in (-1, 1):
         P.append(K.body(f"{name}_board{sx}", [(-0.56, 0.31), (-0.28, 0.31), (-0.27, 0.33), (-0.55, 0.335)], 0.12, blk, rnd=0.006, smooth=1, x0=sx * 0.26))
         P.append(K.boxes(f"{name}_ribs{sx}", [((sx * 0.26, -0.42 + 0.0, 0.337), (0.055, 0.004, 0.003), (0, 0, 0))] +
                          [((sx * 0.26, -0.52 + k * 0.03, 0.337), (0.055, 0.004, 0.003), (0, 0, 0)) for k in range(8)], m("rubber", "1b1a1d", rim=0.4)))
         P[-1]["no_outline"] = True
-        P.append(K.tube(f"{name}_bar{sx}", [(sx * 0.03, -0.6, 1.06), (sx * 0.25, -0.6, 1.14), (sx * 0.34, -0.42, 1.1)], 0.014, chrome, res=3, ow=0.7))
-        P += lever_set(f"{name}_lv{sx}", (sx * 0.37, -0.38, 1.1), False, chrome, chrome)
+        P.append(K.tube(f"{name}_bar{sx}", [(sx * 0.03, -0.6, 1.06), (sx * 0.27, -0.6, 1.14), (sx * 0.38, -0.42, 1.1)], 0.014, chrome, res=3, ow=0.7))
+        P += lever_set(f"{name}_lv{sx}", (sx * 0.41, -0.38, 1.1), False, chrome, chrome)
         P += mirror(f"{name}_mir{sx}", (sx * 0.28, -0.52, 1.12), (sx * 0.06, 0.03, 0.12), chrome, m("mirror_glass", "9fb6c8", gloss=1.4, rim=1.2), r=(0.04, 0.04))
         P += blinker(f"{name}_blf{sx}", (sx * 0.14, -0.74, 0.86), chrome)
         P += blinker(f"{name}_blr{sx}", (sx * 0.15, 1.0, 0.6), chrome)
@@ -625,7 +692,10 @@ def cruiser(name="cruiser", sticker_level=3):
     for sx in (-0.1, 0.1):
         P.append(K.tube(f"{name}_hlbr{sx}", [(sx, -0.6, 0.86), (sx, -0.52, 0.86)], 0.008, chrome, res=2, ow=0.5))
     P.append(K.lathe(name + "_speedo", [(0.0, 0.0), (0.05, 0.0), (0.05, 0.035), (0.0, 0.035)], (0.0, -0.6, 1.08), chrome, segs=24, axis='Z'))
-    P.append(K.lathe(name + "_tail", [(0.0, 0.0), (0.035, 0.0), (0.03, 0.03), (0.0, 0.034)], (0, 1.09, 0.56), m("taillight", "ff2a3a", emit=1.0, rim=0), segs=16, axis='Y'))
+    dial = T.prim("plane", name + "_dial", T.image_mat("gauge_dial", K.gauge_texture("dial")), loc=(0, -0.6, 1.1165), scale=(0.046, 0.046, 1), rot=(D(-20), 0, D(180)))
+    dial["no_outline"] = True
+    P.append(dial)
+    P.append(K.lathe(name + "_tail", [(0.0, 0.0), (0.035, 0.0), (0.03, 0.03), (0.0, 0.034)], (0, 1.035, 0.61), m("taillight", "ff2a3a", emit=1.0, rim=0), segs=16, axis='Y'))
     P += plate(name + "_plate", 1.08, 0.44, blk, tilt=10)
     # twin staggered pipes on the show side, with heat shields
     for k in range(2):
@@ -635,7 +705,7 @@ def cruiser(name="cruiser", sticker_level=3):
         P.append(K.cyls(f"{name}_ptip{k}", [((-0.2, 0.96, 0.34 - k * 0.07), 0.024, 0.01, 'Y')], m("ink_dark", "0d0c10", rim=0)))
         P[-1]["no_outline"] = True
     root = _root(name, P)
-    mounts = dict(seat=Vector((0, 0.08, 0.76)), grips=Vector((0.37, -0.38, 1.1)), pegs=Vector((0.26, -0.42, 0.33)), pose="ride_cruiser")
+    mounts = dict(seat=Vector((0, 0.08, 0.76)), grips=Vector((0.41, -0.38, 1.1)), pegs=Vector((0.26, -0.42, 0.33)), pose="ride_cruiser")
     return root, mounts
 
 

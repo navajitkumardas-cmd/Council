@@ -64,7 +64,7 @@ def sticker_tank(level=0):
     lay = [(L["gold"].save(f"tank{level}_gold"), C("f2b33c" if not worn else "d9a03a"), 'MIX'), (L["black"].save(f"tank{level}_black"), C("16151a"), 'MIX'),
            (L["seam"].save(f"tank{level}_seam"), C("4a0a12"), 'MIX'), (L["wear"].save(f"tank{level}_wear"), C("cfc8bc"), 'MIX')]
     paint = K.livery(f"tank{level}_paint", C("c8202c" if not worn else "b81e2a"), lay, (-0.6, 0.4, -0.1, 0.4), gloss=0.9 if not worn else 0.7)
-    t = K.body("tank", tk, tkw, paint, rnd=0.06)
+    t = Bk.tank_loft("tank", paint, 0, dz)
     parts = [t, K.lathe("tank_cap", [(0.0, 0.0), (0.035, 0.0), (0.035, 0.012), (0.0, 0.014)], (0, -0.14, 1.095 + dz), m("alu", "a3a6ae", gloss=0.8), segs=24, axis='Z')]
     st = Bk.tank_sticker(t, 0, dz, level=level)
     if st:
@@ -636,6 +636,23 @@ def moth_small():
     return _root("moth_small", ps)
 
 
+def gauge_cluster(kind="tft"):
+    """Dash for the POV shots (S03, S04, S33, S36): hooded housing + glowing face.
+    Graphic only, no numbers or text. kind 'tft' (superbike) or 'dial' (cruiser)."""
+    path = K.gauge_texture(kind)
+    blk = m("dash_black", "121116", gloss=0.3)
+    if kind == "tft":
+        ps = [T.prim("cube", "dash_box", blk, loc=(0, 0, 0.05), scale=(0.1, 0.03, 0.055), bevel=0.012),
+              T.prim("cube", "dash_hood", blk, loc=(0, -0.02, 0.112), scale=(0.105, 0.035, 0.006), rot=(D(-12), 0, 0), bevel=0.004)]
+        sc = T.prim("plane", "dash_face", T.image_mat("gauge_tft_prop", path), loc=(0, 0.031, 0.05), scale=(0.088, 0.044, 1), rot=(D(90), 0, D(180)))
+    else:
+        ps = [K.lathe("dash_cup", [(0.0, -0.05), (0.055, -0.05), (0.06, 0.0), (0.064, 0.008), (0.0, 0.008)], (0, 0, 0.06), m("chrome", "d4d8de", gloss=1.1), segs=36, axis='Y')]
+        sc = T.prim("plane", "dash_face", T.image_mat("gauge_dial_prop", path), loc=(0, 0.009, 0.06), scale=(0.055, 0.055, 1), rot=(D(90), 0, D(180)))
+    sc["no_outline"] = True
+    ps.append(sc)
+    return _root("gauge_cluster", ps)
+
+
 PROPS = {
     "helmet_him_full": lambda: helmet("him", "full"), "helmet_her_full": lambda: helmet("her", "full"),
     "helmet_him_open": lambda: helmet("him", "open"),
@@ -646,4 +663,5 @@ PROPS = {
     "guardrail": guardrail, "guardrail_bent": lambda: guardrail(bent=0.6), "traffic_cone": traffic_cone, "road_flare": road_flare,
     "lifeguard_tower": lifeguard_tower, "toolbox": toolbox, "jerry_can": jerry_can, "road_sign": road_sign,
     "chainlink_fence": chainlink_fence, "dumpster": dumpster, "sticker_loose": sticker_loose, "moth_small": moth_small,
+    "gauge_cluster": gauge_cluster, "gauge_dial": lambda: gauge_cluster("dial"),
 }
