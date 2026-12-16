@@ -349,3 +349,9 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 - **Moth man:** face hidden by **moth silk / a dusty cocoon hood** instead of medical bandages.
 - **S50:** arm sling + a small dressing on the brow, no face wrap.
 - **S55 (V11):** in the mirror his **reflection still wears the full-face helmet, visor down**; he reaches up and lifts the helmet off his reflection, and his own face is underneath. It keeps the face rule and rhyme E (the visor), and it's ours.
+
+### Round 13 — drawn-anime-shot skill + S06 drawn test
+- New project skill `.claude/skills/drawn-anime-shot` (from `reports/Claude hand drawn 2D animation.md`): timesheet-driven, Grease Pencil ink, per-drawing boil, smear on ones, QA of drawing boundaries.
+- S06 drawn test: 36 drawings (3D proxy posed per drawing, flat colour, Line Art ink with its own boil seed) + 1 multiples smear on the glance, exposed by `timesheet.csv`. QA passed: 72 frames, 37 drawings, every drawing changes exactly at its timesheet boundary (`tests/s06_drawn/qa_report.json`). Clips: `tests/s06_world/s06_world_drawn_test.mp4`, `s06_compare_3d_vs_drawn.mp4`.
+- Found and fixed: Blender 5.3 Grease Pencil materials start with `show_stroke = False`, so Line Art lines rendered invisible. Also, ink radius doesn't map linearly to pixels; 0.010 at ortho 3.1 / 1600 px reads as anime line weight.
+- Honest limit: the construction is still the 3D proxy (a trace, close to rotoscoping), so the drawing quality is capped by the 3D model (still behind A1). The ink, boil, timing and smear are the drawn layer on top.
