@@ -50,6 +50,7 @@ def vendor(rel):
 
 # ------------------------------------------------------------------ materials
 def textured_toon(name, col, img_rel, scale=(1, 1), mix=0.55, **kw):
+    kw.setdefault("rim", 0.25)  # flat ground surfaces: keep the rim light off the kerb edges
     """Toon material whose lit/shadow colours are modulated by a CC0 albedo map
     (greyscale detail only, so the palette stays ours): breaks up flat bands."""
     mt = T.toon(name, C(col), **kw)
@@ -130,7 +131,7 @@ def window_mat(name, glass, lit_cols=("fff1c8", "9ff6ff"), lit_frac=0.3, win=(2.
     br.inputs["Scale"].default_value = 1.0
     br.inputs["Brick Width"].default_value = win[0]
     br.inputs["Row Height"].default_value = win[1]
-    br.inputs["Mortar Size"].default_value = 0.55
+    br.inputs["Mortar Size"].default_value = 0.32
     br.inputs["Color1"].default_value = (0, 0, 0, 1)
     br.inputs["Color2"].default_value = (1, 1, 1, 1)
     br.inputs["Mortar"].default_value = (0, 0, 0, 1)
@@ -146,10 +147,24 @@ def window_mat(name, glass, lit_cols=("fff1c8", "9ff6ff"), lit_frac=0.3, win=(2.
     frame.operation = 'LESS_THAN'
     frame.inputs[1].default_value = 0.5
     nt.links.new(br.outputs["Fac"], frame.inputs[0])
+    mk0 = nt.nodes.new("ShaderNodeMath")
+    mk0.operation = 'MULTIPLY'
+    nt.links.new(lit.outputs[0], mk0.inputs[0])
+    nt.links.new(frame.outputs[0], mk0.inputs[1])
+    # windows only on walls: vertical faces (|normal.z| < 0.5), roofs stay plain
+    sn = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geo.outputs["Normal"], sn.inputs[0])
+    az = nt.nodes.new("ShaderNodeMath")
+    az.operation = 'ABSOLUTE'
+    nt.links.new(sn.outputs["Z"], az.inputs[0])
+    wall = nt.nodes.new("ShaderNodeMath")
+    wall.operation = 'LESS_THAN'
+    wall.inputs[1].default_value = 0.5
+    nt.links.new(az.outputs[0], wall.inputs[0])
     mk = nt.nodes.new("ShaderNodeMath")
     mk.operation = 'MULTIPLY'
-    nt.links.new(lit.outputs[0], mk.inputs[0])
-    nt.links.new(frame.outputs[0], mk.inputs[1])
+    nt.links.new(mk0.outputs[0], mk.inputs[0])
+    nt.links.new(wall.outputs[0], mk.inputs[1])
     nz = nt.nodes.new("ShaderNodeTexNoise")
     nz.inputs["Scale"].default_value = 0.05
     nt.links.new(com.outputs[0], nz.inputs["Vector"])
@@ -487,7 +502,7 @@ def deco_block(name, x0, x1, y, h, col, rnd, neon=True):
     w = x1 - x0
     cx = (x0 + x1) / 2
     d = 14.0
-    mt = window_mat(f"deco_{name}", col, lit_cols=("ffe2a8", "fff1c8"), lit_frac=rnd.uniform(0.45, 0.65), win=(1.25, 3.3), strength=1.3, rim=0.15)
+    mt = window_mat(f"deco_{name}", col, lit_cols=("ffe2a8", "fff1c8"), lit_frac=rnd.uniform(0.35, 0.55), win=(1.6, 3.3), strength=1.3, rim=0.15)
     P = [T.prim("cube", name, mt, loc=(cx, y + d / 2, h / 2), scale=(w / 2, d / 2, h / 2))]
     led = m(f"ledge_{col}", col, rim=0.15)
     for k in range(1, int(h / 3.3)):
