@@ -201,8 +201,14 @@ def _skin(name, J, chain_edges, radii, m, scale=1.0, sub=2):
     return T.skin_body(name, verts, edges, rr, m, sub=sub, root=idx[names[0]])
 
 
+USE_HERO = True   # HIM and HER come from lib3d.hero (rigged CC0 base meshes); the moth man stays here
+
+
 def build(kind="him", outfit="him_race", pose="stand", name=None, helmet=None, ground=True, wind=0.0, loc=(0, 0, 0), heading=0):
     """Build a posed character. Returns the root empty (all parts parented)."""
+    if USE_HERO and kind in ("him", "her"):
+        from . import hero
+        return hero.build(kind, outfit, pose, name=name, helmet=helmet, ground=ground, wind=wind, loc=loc, heading=heading)
     name = name or f"{kind}_{outfit}"
     B = BODY[kind]
     s = B["h"]

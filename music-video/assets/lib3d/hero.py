@@ -303,6 +303,7 @@ def _finger_curls(grip, sd):
     return out
 
 
+BACK_Z = [0.95, 1.38]
 HEAD_SCALE = 0.9  # the stylised base heads read young; a smaller head reads adult
 CURL_SIGN = -1   # curl toward the palm = rotation about local X, this sign (checked by render)
 
@@ -339,6 +340,9 @@ def pose(arm, pose_name, offset=Vector()):
             Rw = R[n] @ zero.get(n, Matrix.Identity(3)) @ rest.to_3x3()
         elif side and n.startswith("hand_"):
             Rw = R[f"forearm_{side}"] @ zero_hand[side] @ rest.to_3x3()
+            wf = P[side].get("wf", 0)      # wrist flex: + rolls the throttle back
+            if wf:
+                Rw = Rw @ Matrix.Rotation(D(wf) * CURL_SIGN, 3, "X")
         else:
             Rw = None
         if Rw is not None:
@@ -470,8 +474,9 @@ def eye_mat(kind):
     el = ramp.color_ramp.elements
     iris = Ch.PAL["iris_him" if kind == "him" else "iris_her"]
     el[0].position, el[0].color = 0.0, (*T.lin(Ch.PAL["sclera"]), 1)
-    el[1].position, el[1].color = 0.80, (*T.lin(iris), 1)
-    e = el.new(0.865); e.color = (*T.lin(tuple(c * 1.35 for c in iris)), 1)   # lighter lower iris ring
+    k0 = 0.84 if kind == "him" else 0.80
+    el[1].position, el[1].color = k0, (*T.lin(iris), 1)
+    e = el.new(k0 + 0.06); e.color = (*T.lin(tuple(c * 1.35 for c in iris)), 1)   # lighter lower iris ring
     e = el.new(0.955); e.color = (*T.lin(Ch.PAL["pupil"]), 1)
     nt.links.new(neg.outputs[0], ramp.inputs[0])
     # the upper lid shades the top of the eye
@@ -662,6 +667,21 @@ def regions(body, J):
     hairline = (top - 0.075) * (1 - f) + (top - 0.215) * f
     temple = (np.abs(x) > 0.075) & (z > top - 0.15) & (y > yf + 0.02)
     R["haircap"] = hs & ((z > hairline) | temple)
+    nrm = np.array([p.normal[:] for p in body.data.polygons])
+    stripe = np.zeros(len(fs), bool)
+    for sd, a, b, c2 in (("l", "sho_l", "elb_l", "wri_l"), ("r", "sho_r", "elb_r", "wri_r")):
+        sg = 1 if sd == "l" else -1
+        for (p0, p1), part in (((J[a], J[b]), arm_up), ((J[b], J[c2]), arm_lo)):
+            d = (p1 - p0).normalized()
+            out_ = Vector((-d.z, 0, d.x))                        # outer side of the arm (A-pose)
+            if out_.z < 0:
+                out_ = -out_
+            out_.normalize()
+            stripe |= part & ((x > 0) == (sg > 0)) & (nrm @ np.array(out_[:]) > 0.8)
+    R["sleeve_stripe"] = stripe
+    BACK_Z[:] = [waist + 0.03, J["neck"].z - 0.06]
+    R["back"] = R["torso"] & (y > 0.02) & (z > waist + 0.03) & (z < J["neck"].z - 0.06) & (np.abs(x) < 0.17)
+    R["tee"] = isin(FS["torso"]) & (y < 0) & (np.abs(x) < 0.05 + 0.25 * np.clip(z - (J["chest"].z + 0.02), 0, 1)) & (z > waist + 0.02)
     R["x"], R["y"], R["z"] = x, y, z
     R["waist"], R["spine_z"], R["chest_z"] = waist, J["spine"].z, J["chest"].z
     return R
@@ -683,15 +703,21 @@ def outfit_layers(outfit, R):
         if O.get("collar"):
             regions_[O["collar"]] = R["neck_lo"]
         cuff = R["forearm"] & (R["t_lo"] > 0.82)
-        if O.get("stripe"):
+        if outfit == "him_race":         # A1: open biker jacket, black tee, one red stripe down each sleeve
+            regions_.pop(O.get("collar"), None)
+            regions_["red"] = R["sleeve_stripe"]
+            regions_["crop"] = R["tee"]
+        elif O.get("stripe"):
             band = (R["upper_arm"] & (np.abs(R["t_up"] - 0.62) < 0.05)) | (R["upper_arm"] & (np.abs(R["t_up"] - 0.76) < 0.03))
             regions_[O["stripe"]] = R["shoulder"] | band | cuff | regions_.get(O["stripe"], False)
         if O.get("trim"):
             regions_[O["trim"]] = zip_band | regions_.get(O["trim"], False)
         L.append(("jacket", jk, 0.011, regions_, O["torso"], R["waist"] - 0.035))
+        if outfit == "him_race":
+            L.append(("backart", R["back"], 0.0124, {}, "img:" + tiger_texture(), None))
     legs = R["pelvis_lo"] | R["thigh"] | R["shin"]
     baggy = O["legs"] == "jeans_light"
-    L.append(("jeans", legs, 0.007 if not baggy else 0.0105, {}, O["legs"], R["waist"]))
+    L.append(("jeans", legs, 0.0115 if outfit == "him_race" else (0.007 if not baggy else 0.0105), {}, O["legs"], R["waist"]))
     if O.get("belt"):
         L.append(("belt", R["pelvis_lo"] & (z > R["waist"] - 0.03), 0.013, {}, "belt", R["waist"]))
     L.append(("boots", R["boot"], 0.0135, {}, O["boots"], None))
@@ -715,7 +741,13 @@ def make_garment(body, name, mask, push, base_key, regions_, hem=None):
     me.materials.clear()
     keys = [base_key] + [k for k in regions_ if k != base_key]
     for k in keys:
-        me.materials.append(Ch.mat(k))
+        me.materials.append(back_mat(k[4:]) if k.startswith("img:") else Ch.mat(k))
+    if base_key.startswith("img:"):      # planar UVs over the back (rest pose, viewed from behind)
+        uv = me.uv_layers.active or me.uv_layers.new()
+        for p in me.polygons:
+            for li in p.loop_indices:
+                co = me.vertices[me.loops[li].vertex_index].co
+                uv.data[li].uv = (0.5 - co.x / 0.36, (co.z - BACK_Z[0]) / (BACK_Z[1] - BACK_Z[0]))
     for i, p in enumerate(me.polygons):
         mi = 0
         for j, k in enumerate(keys[1:], 1):
@@ -821,7 +853,13 @@ def build(kind="him", outfit="him_race", pose="stand", name=None, helmet=None, g
         if helmet != "open":
             head_parts += hair_strands(body, kind, c, hr, hm, wind, name)
     if helmet:
-        head_parts += Ch.helmet_parts(name, kind, c, Matrix.Identity(3), hr, helmet)
+        # sized to the real head: the base heads are larger than the old sphere skulls
+        hp = Ch.helmet_parts(name, kind, c + Vector((0, 0.004, -0.028)), Matrix.Identity(3), hr * 1.16, helmet)
+        keep = [o for o in hp if not o.name.startswith(f"{name}_hstripe")]   # A1: plain glossy black
+        for o in hp:
+            if o not in keep:
+                bpy.data.objects.remove(o, do_unlink=True)
+        head_parts += keep
     _attach(head_parts, arm, "head")
     # pose
     J = pose_character(arm, body, kind, pose, ground=ground, loc=loc, heading=heading, meshes=garments)
@@ -901,4 +939,78 @@ def hair_strands(body, kind, c, hr, m, wind, name):
             p2 += Vector((0, 0, -drop * 0.3))
             t = T.tube(f"{name}_fringe{i}", [tuple(p0), tuple(p1), tuple(p2)], [0.017, 0.014, 0.003], m, res=5)
             out.append(T.to_mesh(t))
+    return out
+
+
+def back_mat(path):
+    """Embroidered back panel: image over toon-shaded leather; transparent outside the art."""
+    name = "backart_" + os.path.basename(path)
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = T.image_mat(name, path)
+    return m
+
+
+def tiger_texture():
+    """Procedural embroidered back piece: a tiger rearing over ukiyo-e waves, in red,
+    orange and cream thread (gold is reserved for her). Cached PNG."""
+    from PIL import Image, ImageDraw, ImageFilter
+    out = os.path.join(ASSETS, "build", "tex", "tiger_back.png")
+    if os.path.exists(out):
+        return out
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    W = 1024
+    im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cream, red, orange, dark, ink = (236, 222, 196, 255), (196, 36, 40, 255), (226, 112, 46, 255), (120, 22, 28, 255), (24, 18, 20, 255)
+    # waves: stacked arcs with curling crests, lower third
+    for row in range(4):
+        y0 = 700 + row * 70
+        for k in range(-1, 6):
+            cx = k * 200 + (100 if row % 2 else 0) + 60
+            col = cream if row % 2 == 0 else red
+            d.pieslice([cx - 120, y0 - 90, cx + 120, y0 + 150], 180, 360, fill=col, outline=ink, width=6)
+            d.arc([cx - 80, y0 - 50, cx + 80, y0 + 110], 180, 360, fill=ink, width=5)
+            d.ellipse([cx + 60, y0 - 70, cx + 120, y0 - 10], fill=cream, outline=ink, width=5)   # curl
+    # spray: foam claws on the right
+    for i in range(9):
+        x, y = 760 + i * 22, 420 + (i % 3) * 30
+        d.ellipse([x, y, x + 46, y + 46], fill=cream, outline=ink, width=4)
+    # tiger body (rearing, facing left)
+    d.polygon([(300, 640), (360, 420), (470, 330), (620, 340), (700, 430), (690, 600), (600, 690), (420, 700)], fill=orange, outline=ink)
+    d.polygon([(330, 600), (420, 460), (560, 440), (610, 560), (540, 660), (400, 660)], fill=red)
+    # belly
+    d.polygon([(360, 560), (430, 470), (520, 470), (560, 560), (470, 640)], fill=cream)
+    # head
+    d.ellipse([200, 230, 420, 440], fill=orange, outline=ink, width=8)
+    d.ellipse([230, 330, 330, 430], fill=cream, outline=ink, width=5)          # muzzle
+    d.polygon([(220, 260), (250, 190), (290, 250)], fill=orange, outline=ink)    # ears
+    d.polygon([(340, 240), (390, 180), (410, 260)], fill=orange, outline=ink)
+    d.ellipse([255, 285, 290, 310], fill=(250, 220, 90, 255), outline=ink, width=4)  # eye
+    d.polygon([(232, 390), (300, 380), (285, 420)], fill=dark)                  # open mouth
+    # legs and claws
+    for (x0, y0, x1, y1) in ((300, 420, 220, 560), (380, 430, 300, 590), (600, 660, 560, 790), (680, 600, 720, 760)):
+        d.line([(x0, y0), (x1, y1)], fill=orange, width=58)
+        d.line([(x0, y0), (x1, y1)], fill=ink, width=4)
+        d.ellipse([x1 - 34, y1 - 22, x1 + 34, y1 + 26], fill=cream, outline=ink, width=5)
+    # tail
+    d.arc([620, 160, 900, 520], 200, 330, fill=orange, width=40)
+    # stripes
+    import random
+    rnd = random.Random(4)
+    for i in range(16):
+        x = 330 + i * 24 + rnd.randint(-6, 6)
+        y = 400 + rnd.randint(0, 220)
+        d.line([(x, y), (x + rnd.randint(10, 40), y + rnd.randint(40, 90))], fill=ink, width=10)
+    for i in range(5):
+        d.line([(235 + i * 30, 240), (250 + i * 30, 275)], fill=ink, width=7)
+    # thread texture: fine diagonal lines + slight blur so it reads as embroidery
+    tx = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tx)
+    for k in range(-W, W, 7):
+        td.line([(k, 0), (k + W, W)], fill=(0, 0, 0, 38), width=2)
+    a = im.split()[3]
+    im = Image.alpha_composite(im, Image.composite(tx, Image.new("RGBA", (W, W), (0, 0, 0, 0)), a))
+    im = im.filter(ImageFilter.SMOOTH)
+    im.save(out)
     return out
