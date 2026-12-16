@@ -59,8 +59,9 @@ def bike_row(bid, rider, pitch=6, views=None, spacing=2.05):
     return T.render(os.path.join(OUT, f"bike_{bid}.png"))
 
 
-BIKE_ROWS = [("superbike", ("him", "him_race", "full"), {}), ("bobber", ("her", "her_race", "full"), {}),
-             ("cruiser", ("him", "him_worn", "open"), {}),
+BIKE_ROWS = [("superbike", ("him", "him_race", "full"), {}), ("her_naked", ("her", "her_race", "full"), {}),
+             ("rebuild", ("him", "him_worn", "open"), {}),
+             ("rebuild_partial", None, dict(pitch=14, views=[(90, False), (35, False), (-140, False)], spacing=2.75)),
              ("wreck", None, dict(pitch=28, views=[(90, False), (20, False), (-130, False)], spacing=2.75)),
              ("superbike_sticker", None, dict(pitch=10, views=[(70, False), (110, False), (-60, False), (-110, False)]))]
 

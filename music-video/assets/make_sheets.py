@@ -57,10 +57,11 @@ def main():
         (f"{s}/char_her_race.png", "HER · race jacket", "Cream + orange vintage\nrace leather, gloves.\nHalf-sun patch on sleeve\n(= the sticker)."),
         (f"{s}/char_moth_man.png", "THE MOTH MAN", "Limerence. Bandaged face,\ngold eye-glints, heavy\ndusty wings, torn jacket,\nbarefoot. Zombie walk,\na frame behind the beat."),
     ], os.path.join(OUT, "sheet_characters.jpg"), sub=sub_c)
-    sheet("LAST LIGHT · BIKES v2", [
-        (f"{s}/bike_superbike.png", "SUPERBIKE (his)", "Red/white/gold livery,\npanel seams, gills, gold\nUSD fork, drilled discs,\ngold calipers, 4-into-1,\nchain + sprockets, shock.\nRider: 'ride_sport'."),
-        (f"{s}/bike_bobber.png", "BOBBER (hers)", "Gloss black hardtail,\ncream tank panel with\norange pinstripe (her\njacket). Finned twin,\nlaced wheels, block tread,\nsprung seat. 'ride_bobber'."),
-        (f"{s}/bike_cruiser.png", "CRUISER (rebuilt)", "Olive tins, cream lines,\nchips + road grime. V-twin,\nbelt drive, bedroll on the\nrack. OLD red tank: gouge,\nchips, worn sticker.\n'ride_cruiser'."),
+    sheet("LAST LIGHT · BIKES v4 (from blueprints B1/B2/B3)", [
+        (f"{s}/bike_superbike.png", "SUPERBIKE (his, B1)", "90s race replica: 2080 x\n1430 wb, seat 830. Twin\nround lamps, tall screen,\nred/white/black + tail\ntiger stripes, under-seat\ncans. No gold."),
+        (f"{s}/bike_her_naked.png", "HER NAKED BIKE (B2)", "Matte black, GOLD trellis\nframe (only gold on any\nbike), L-twin, round lamp +\nflyscreen, wide flat bar.\nOwn tank cuts, pointed\ntail, stacked side cans."),
+        (f"{s}/bike_rebuild.png", "THE REBUILD (B3)", "His own superbike stripped:\nsame frame, engine, wheels\nand red tank (scratch +\nworn sticker). One round\nlamp, flat bars on risers,\nsolo seat, one quiet can."),
+        (f"{s}/bike_rebuild_partial.png", "REBUILD · PARTIAL", "S59-S62: bare frame +\nengine on a paddock stand,\nwheels and tank on the\nfloor. Never the whole\nbike."),
         (f"{s}/bike_wreck.png", "THE WRECK", "Superbike on its side:\nnose torn, belly cracked,\nfront turned over, bent\nclip-on, snapped mirror,\ngouges, shards, glass,\nfluid stain."),
         (f"{s}/bike_superbike_sticker.png", "STICKER ON (mid-film)", "Her half-sun sticker on\nhis tank (new). Same spot\nas on the cruiser later,\nwhere it is worn to\nthe edge."),
     ], os.path.join(OUT, "sheet_bikes.jpg"), sub="side · 3/4 front · 3/4 rear · with rider   |   v2: mechanical layer + paint as material regions (livery masks)")
@@ -126,7 +127,7 @@ def compare(v1="c1407eb"):
         h = h or int(560 * (2000 - 380) / 2000)
         y = n_rows_top + i * (h + 24)
         return im.crop((380, y, 2000, y + h))
-    rows = [(row(ob, i), row(nb, i), t) for i, t in enumerate(["SUPERBIKE", "BOBBER", "CRUISER", "WRECK"])]
+    rows = [(row(ob, i), row(nb, j), t) for i, j, t in ((0, 0, "SUPERBIKE"), (1, 1, "HERS: BOBBER -> NAKED"), (2, 2, "CRUISER -> REBUILD"), (3, 4, "WRECK"))]
     tw = 1620
     H = 110 + len(rows) * (rows[0][0].height + 30)
     S = Image.new("RGB", (2 * tw + 60, H), BG)

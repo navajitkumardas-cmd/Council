@@ -30,7 +30,8 @@ CLOSE = {  # engine: 3/4 low on the show (-X) side; cockpit: the rider's eye ove
     "engine": lambda b: dict(target=(0.0, b.get("eng_y", -0.05), 0.42), pos=(-1.25, b.get("eng_y", -0.05) - 0.45, 0.62), lens=50),
     "cockpit": lambda b: dict(target=(0, b.get("dash_y", -0.5) - 0.2, b.get("dash_z", 0.98) - 0.12), pos=(0, b.get("dash_y", -0.5) + 0.42, b.get("dash_z", 0.98) + 0.32), lens=30),
 }
-CLOSE_TARGETS = {"superbike": dict(eng_y=0.0, dash_y=-0.47, dash_z=1.1), "bobber": dict(eng_y=-0.08, dash_y=-0.44, dash_z=1.06),
+CLOSE_TARGETS = {"superbike": dict(eng_y=0.0, dash_y=-0.47, dash_z=1.08), "her_naked": dict(eng_y=-0.1, dash_y=-0.45, dash_z=1.03),
+                 "rebuild": dict(eng_y=0.0, dash_y=-0.47, dash_z=1.1), "bobber": dict(eng_y=-0.08, dash_y=-0.44, dash_z=1.06),
                  "cruiser": dict(eng_y=-0.05, dash_y=-0.6, dash_z=1.1)}
 
 
@@ -90,5 +91,5 @@ def sheet(tag, bid, paths):
 
 if __name__ == "__main__":
     tag = sys.argv[1]
-    for bid in sys.argv[2:] or ["superbike", "cruiser", "bobber"]:
+    for bid in sys.argv[2:] or ["superbike", "her_naked", "rebuild"]:
         print(sheet(tag, bid, render_bike(tag, bid)))
