@@ -136,7 +136,7 @@ PAL = {
     "lip": C("b5655d"), "brow": C("2b1d18"),
     "lip_him": C("b97a66"), "lip_line": C("5a2a26"), "sclera": C("f3ece4"), "iris_him": C("4a2c1c"),
     "iris_her": C("8a5326"), "pupil": C("120b0c"), "catch": C("ffffff"), "lid": C("1c1214"),
-    "nostril": C("8c4a3e"),
+    "nostril": C("8c4a3e"), "zip": C("b8bcc6"), "tee": C("3a3940"), "lapel": C("2b2a30"), "sole": C("0e0c0d"),
 }
 
 OUTFITS = {

@@ -655,6 +655,7 @@ def regions(body, J):
     R["neck_lo"] = isin(FS["neck"]) & (z < J["neck"].z + 0.03) & (z > J["neck"].z - 0.06)
     R["thigh"], R["shin"] = isin(FS["thigh"]), isin(FS["shin"])
     ank = (J["ank_l"].z + J["ank_r"].z) / 2
+    R["ank_z"] = ank
     R["boot"] = isin(FS["ankle"], FS["foot"], FS["toes_base"], *TOE_SETS) | (isin(FS["shin"]) & (z < ank + 0.17))
     R["hand"] = isin(FS["palm"], *FINGER_SETS) | (arm_lo & (t_lo > 0.9))
     lips = isin(FS["lip_up"], FS["lip_lo"])
@@ -680,6 +681,12 @@ def regions(body, J):
             stripe |= part & ((x > 0) == (sg > 0)) & (nrm @ np.array(out_[:]) > 0.8)
     R["sleeve_stripe"] = stripe
     BACK_Z[:] = [waist + 0.03, J["neck"].z - 0.06]
+    zo = np.clip((z - (waist + 0.08)) / ((J["chest"].z + 0.1) - (waist + 0.08)), 0, 1)
+    wopen = 0.05 + 0.07 * zo
+    front = (y < 0) & (z > waist - 0.05) & (z < J["neck"].z - 0.02)
+    R["opening"] = R["torso"] & front & (np.abs(x) < wopen)
+    R["tee_under"] = R["torso"] & front & (np.abs(x) < wopen + 0.04) | (R["neck_lo"] & (y < 0))
+    R["lapel"] = R["torso"] & front & (np.abs(x) >= wopen) & (np.abs(x) < wopen + 0.04) & (z > J["chest"].z - 0.06)
     R["back"] = R["torso"] & (y > 0.02) & (z > waist + 0.03) & (z < J["neck"].z - 0.06) & (np.abs(x) < 0.17)
     R["tee"] = isin(FS["torso"]) & (y < 0) & (np.abs(x) < 0.05 + 0.25 * np.clip(z - (J["chest"].z + 0.02), 0, 1)) & (z > waist + 0.02)
     R["x"], R["y"], R["z"] = x, y, z
@@ -699,6 +706,11 @@ def outfit_layers(outfit, R):
     else:
         jk = R["torso"] | R["pelvis_hi"] | R["upper_arm"] | R["forearm"] | R["neck_lo"]
         jk &= ~(R["forearm"] & (R["t_lo"] > 0.93))
+        if outfit == "him_race":                 # A1: open front over a black tee
+            jk &= ~R["opening"] & ~(R["neck_lo"] & (R["y"] < -0.01))
+            L.append(("tee", R["tee_under"], 0.0045, {}, "tee", None))
+            L.append(("lapel", R["lapel"], 0.02, {}, "lapel", None))
+            L.append(("collar", R["neck_lo"] & (R["y"] > -0.04), 0.02, {}, O["torso"], None))
         regions_ = {}
         if O.get("collar"):
             regions_[O["collar"]] = R["neck_lo"]
@@ -706,7 +718,6 @@ def outfit_layers(outfit, R):
         if outfit == "him_race":         # A1: open biker jacket, black tee, one red stripe down each sleeve
             regions_.pop(O.get("collar"), None)
             regions_["red"] = R["sleeve_stripe"]
-            regions_["crop"] = R["tee"]
         elif O.get("stripe"):
             band = (R["upper_arm"] & (np.abs(R["t_up"] - 0.62) < 0.05)) | (R["upper_arm"] & (np.abs(R["t_up"] - 0.76) < 0.03))
             regions_[O["stripe"]] = R["shoulder"] | band | cuff | regions_.get(O["stripe"], False)
@@ -717,16 +728,26 @@ def outfit_layers(outfit, R):
             L.append(("backart", R["back"], 0.0124, {}, "img:" + tiger_texture(), None))
     legs = R["pelvis_lo"] | R["thigh"] | R["shin"]
     baggy = O["legs"] == "jeans_light"
-    L.append(("jeans", legs, 0.0115 if outfit == "him_race" else (0.007 if not baggy else 0.0105), {}, O["legs"], R["waist"]))
+    ank = R["ank_z"]
+    if outfit == "him_race":
+        legs = legs & ~(R["boot"] & (z < ank + 0.02))
+        L.append(("jeans", legs, 0.0115, {}, O["legs"], R["waist"],
+                  lambda co, a=ank: 0.016 * float(np.clip((a + 0.2 - co.z) / 0.2, 0, 1))))
+    else:
+        L.append(("jeans", legs, 0.007 if not baggy else 0.0105, {}, O["legs"], R["waist"]))
     if O.get("belt"):
         L.append(("belt", R["pelvis_lo"] & (z > R["waist"] - 0.03), 0.013, {}, "belt", R["waist"]))
-    L.append(("boots", R["boot"], 0.0135, {}, O["boots"], None))
+    if outfit == "him_race":   # chunky engineer boots: thick toe, flat sole
+        L.append(("boots", R["boot"] & (z < ank + 0.09), 0.016, {"sole": z < 0.03}, O["boots"], None,
+                  lambda co: 0.012 * float(np.clip((0.06 - co.z) / 0.06, 0, 1))))
+    else:
+        L.append(("boots", R["boot"], 0.0135, {}, O["boots"], None))
     if O["hands"] == "black_leather":
         L.append(("gloves", R["hand"], 0.0028, {}, "black_leather", None))
     return L
 
 
-def make_garment(body, name, mask, push, base_key, regions_, hem=None):
+def make_garment(body, name, mask, push, base_key, regions_, hem=None, extra=None):
     """Copy of the skinned body: keep the masked faces, push them out along the normals
     (so they keep the skin weights and bend with it), paint material regions."""
     import bmesh
@@ -764,7 +785,7 @@ def make_garment(body, name, mask, push, base_key, regions_, hem=None):
             if v.is_boundary and abs(v.co.z - hem) < 0.03:
                 v.co.z = hem
     for v in bm.verts:
-        v.co += v.normal * push
+        v.co += v.normal * (push + (extra(v.co) if extra else 0.0))
     bm.to_mesh(me)
     bm.free()
     for p in me.polygons:
@@ -834,11 +855,12 @@ def build(kind="him", outfit="him_race", pose="stand", name=None, helmet=None, g
     sub.levels = sub.render_levels = 1
     # clothes
     layers = outfit_layers(outfit, R)
-    garments = [make_garment(body, f"{name}_{ln}", mask, push, base, regs, hem) for ln, mask, push, regs, base, hem in layers]
+    garments = [make_garment(body, f"{name}_{L_[0]}", L_[1], L_[2], L_[4], L_[3], L_[5], L_[6] if len(L_) > 6 else None)
+                for L_ in layers]
     if O.get("hair") and helmet != "full":   # hair cap = the scalp, pushed out (before faces are removed)
         cap = R["haircap"]
         garments.append(make_garment(body, f"{name}_haircap", cap, 0.007 if kind == "him" else 0.009, O["hair"], {}))
-    hide_covered(body, [L[1] & ~R["neck_lo"] for L in layers if L[0] != "gloves"])
+    hide_covered(body, [L[1] & ~R["neck_lo"] for L in layers if L[0] not in ("gloves", "lapel", "collar")])
     # face
     head_parts = []
     face_visible = helmet != "full"
@@ -861,6 +883,10 @@ def build(kind="him", outfit="him_race", pose="stand", name=None, helmet=None, g
                 bpy.data.objects.remove(o, do_unlink=True)
         head_parts += keep
     _attach(head_parts, arm, "head")
+    if outfit == "him_race":
+        head_parts_zip = jacket_zips(J0, R, name)
+        for bone, objs in head_parts_zip.items():
+            _attach(objs, arm, bone)
     # pose
     J = pose_character(arm, body, kind, pose, ground=ground, loc=loc, heading=heading, meshes=garments)
     P = Ch.POSES[pose] if isinstance(pose, str) else pose
@@ -898,20 +924,30 @@ def hair_strands(body, kind, c, hr, m, wind, name):
         return p + d * lift, d
 
     if kind == "him":
-        for i in range(44):
-            th = rnd.uniform(-1.9, 1.9)
-            el = rnd.uniform(0.45, 1.25) if abs(th) < 1.0 else rnd.uniform(0.25, 0.95)
-            p0, d = surf(th, el, 0.004)
-            fwd = Vector((0, -1, 0.0))
-            flow = (fwd * (1.2 if abs(th) < 0.9 else 0.3) + d * 0.9 + Vector((math.sin(th) * 0.6, 0, 0))).normalized()
-            L = rnd.uniform(0.045, 0.075)
-            p1 = p0 + flow * L * 0.5 + d * 0.012
-            p2 = p0 + flow * L + d * (0.004 if el > 0.9 else -0.006)
-            if el > 0.9 and abs(th) < 0.8:      # front tufts drop over the forehead
-                p2 += Vector((0, -0.01, -0.03))
+        # A1: thick, flat messy mop. Clumps lie along the scalp and fall down/forward:
+        # a ragged fringe over the brow, sides over the ear tops, nape covered.
+        for i in range(70):
+            th = rnd.uniform(-3.14, 3.14)
+            el = rnd.uniform(0.55, 1.35) if abs(th) < 1.2 else rnd.uniform(0.2, 1.2)
+            p0, d = surf(th, el, 0.002)
+            down = Vector((0, 0, -1)) - d * (-d.z)          # tangent pointing down the head
+            down = down.normalized() if down.length > 1e-4 else Vector((0, -1, 0))
+            front = abs(th) < 1.0
+            flow = (down * 0.8 + Vector((0, -0.9 if front else 0, 0)) + Vector((math.sin(th) * 0.25, 0, 0))).normalized()
+            L = rnd.uniform(0.06, 0.09) if front else rnd.uniform(0.05, 0.08)
+            p1 = p0 + flow * L * 0.5 + d * 0.016
+            p2 = p0 + flow * L + d * 0.006
+            if front and el > 0.8:          # fringe tips hang over the forehead
+                p2 += Vector((0, -0.006, -0.018 * rnd.uniform(0.5, 1.2)))
             t = T.tube(f"{name}_tuft{i}", [tuple(p0), tuple(p1), tuple(p2)],
-                       [0.012, 0.010, 0.0015], m, res=5)
+                       [0.019, 0.015, 0.002], m, res=5)
             out.append(T.to_mesh(t))
+        for i in range(8):                   # a few loose strands kicked up on the crown
+            th = rnd.uniform(-1.2, 1.2)
+            p0, d = surf(th, rnd.uniform(1.0, 1.4), 0.004)
+            p2 = p0 + d * 0.03 + Vector((rnd.uniform(-0.02, 0.02), rnd.uniform(0.0, 0.02), 0))
+            out.append(T.to_mesh(T.tube(f"{name}_kick{i}", [tuple(p0), tuple(p0.lerp(p2, 0.5) + d * 0.006), tuple(p2)],
+                                        [0.008, 0.006, 0.001], m, res=4)))
     else:
         n = 64
         for i in range(n):
@@ -952,65 +988,128 @@ def back_mat(path):
 
 
 def tiger_texture():
-    """Procedural embroidered back piece: a tiger rearing over ukiyo-e waves, in red,
-    orange and cream thread (gold is reserved for her). Cached PNG."""
+    """Procedural embroidered back piece (A1): a red tiger climbing diagonally, head
+    up-left and snarling, tail curling down-right, over cream ukiyo-e wave curls.
+    Built from swept circles so the silhouette stays organic. Cached PNG."""
     from PIL import Image, ImageDraw, ImageFilter
-    out = os.path.join(ASSETS, "build", "tex", "tiger_back.png")
+    out = os.path.join(ASSETS, "build", "tex", "tiger_back2.png")
     if os.path.exists(out):
         return out
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    W = 1024
-    im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    S = 2048
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    cream, red, orange, dark, ink = (236, 222, 196, 255), (196, 36, 40, 255), (226, 112, 46, 255), (120, 22, 28, 255), (24, 18, 20, 255)
-    # waves: stacked arcs with curling crests, lower third
-    for row in range(4):
-        y0 = 700 + row * 70
-        for k in range(-1, 6):
-            cx = k * 200 + (100 if row % 2 else 0) + 60
-            col = cream if row % 2 == 0 else red
-            d.pieslice([cx - 120, y0 - 90, cx + 120, y0 + 150], 180, 360, fill=col, outline=ink, width=6)
-            d.arc([cx - 80, y0 - 50, cx + 80, y0 + 110], 180, 360, fill=ink, width=5)
-            d.ellipse([cx + 60, y0 - 70, cx + 120, y0 - 10], fill=cream, outline=ink, width=5)   # curl
-    # spray: foam claws on the right
-    for i in range(9):
-        x, y = 760 + i * 22, 420 + (i % 3) * 30
-        d.ellipse([x, y, x + 46, y + 46], fill=cream, outline=ink, width=4)
-    # tiger body (rearing, facing left)
-    d.polygon([(300, 640), (360, 420), (470, 330), (620, 340), (700, 430), (690, 600), (600, 690), (420, 700)], fill=orange, outline=ink)
-    d.polygon([(330, 600), (420, 460), (560, 440), (610, 560), (540, 660), (400, 660)], fill=red)
-    # belly
-    d.polygon([(360, 560), (430, 470), (520, 470), (560, 560), (470, 640)], fill=cream)
-    # head
-    d.ellipse([200, 230, 420, 440], fill=orange, outline=ink, width=8)
-    d.ellipse([230, 330, 330, 430], fill=cream, outline=ink, width=5)          # muzzle
-    d.polygon([(220, 260), (250, 190), (290, 250)], fill=orange, outline=ink)    # ears
-    d.polygon([(340, 240), (390, 180), (410, 260)], fill=orange, outline=ink)
-    d.ellipse([255, 285, 290, 310], fill=(250, 220, 90, 255), outline=ink, width=4)  # eye
-    d.polygon([(232, 390), (300, 380), (285, 420)], fill=dark)                  # open mouth
-    # legs and claws
-    for (x0, y0, x1, y1) in ((300, 420, 220, 560), (380, 430, 300, 590), (600, 660, 560, 790), (680, 600, 720, 760)):
-        d.line([(x0, y0), (x1, y1)], fill=orange, width=58)
-        d.line([(x0, y0), (x1, y1)], fill=ink, width=4)
-        d.ellipse([x1 - 34, y1 - 22, x1 + 34, y1 + 26], fill=cream, outline=ink, width=5)
+    RED, DRED, CREAM, INK, SEA = (196, 58, 40, 255), (140, 30, 24, 255), (236, 224, 196, 255), (20, 16, 18, 255), (120, 140, 150, 255)
+
+    def bez(P, n=60):
+        out_ = []
+        for i in range(n + 1):
+            t = i / n
+            pts = list(P)
+            while len(pts) > 1:
+                pts = [(pts[k][0] * (1 - t) + pts[k + 1][0] * t, pts[k][1] * (1 - t) + pts[k + 1][1] * t) for k in range(len(pts) - 1)]
+            out_.append(pts[0])
+        return out_
+
+    def sweep(path, r0, r1, col, edge=None):
+        n = len(path)
+        if edge:
+            for i, (x, y) in enumerate(path):
+                r = r0 + (r1 - r0) * i / (n - 1) + 10
+                d.ellipse((x - r, y - r, x + r, y + r), fill=edge)
+        for i, (x, y) in enumerate(path):
+            r = r0 + (r1 - r0) * i / (n - 1)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=col)
+
+    def stripes(path, r0, r1, every, frac=0.85, w=16):
+        n = len(path)
+        for i in range(2, n - 2, every):
+            (x0, y0), (x1, y1) = path[i - 1], path[i + 1]
+            tx, ty = x1 - x0, y1 - y0
+            L = math.hypot(tx, ty) or 1
+            nx, ny = -ty / L, tx / L
+            r = (r0 + (r1 - r0) * i / (n - 1)) * frac
+            x, y = path[i]
+            for sg in (1, -1):
+                pts = [(x + nx * r * sg, y + ny * r * sg), (x + nx * r * 0.35 * sg + tx / L * 18, y + ny * r * 0.35 * sg + ty / L * 18)]
+                d.line(pts, fill=INK, width=w)
+
+    # waves (behind): cream curls with sea-grey lines
+    for cx, cy, R in ((420, 1700, 300), (900, 1780, 260), (1420, 1720, 320), (1750, 1500, 220), (1700, 500, 230), (1880, 760, 160)):
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=CREAM)
+        for k in range(1, 5):
+            rr = R * (1 - k * 0.2)
+            d.arc((cx - rr, cy - rr, cx + rr, cy + rr), 200, 520, fill=SEA, width=14)
+        for j in range(7):                       # foam fingers
+            ang = math.radians(200 + j * 20)
+            fx, fy = cx + math.cos(ang) * R, cy + math.sin(ang) * R
+            d.ellipse((fx - 40, fy - 40, fx + 40, fy + 40), fill=CREAM, outline=SEA, width=8)
     # tail
-    d.arc([620, 160, 900, 520], 200, 330, fill=orange, width=40)
-    # stripes
-    import random
-    rnd = random.Random(4)
-    for i in range(16):
-        x = 330 + i * 24 + rnd.randint(-6, 6)
-        y = 400 + rnd.randint(0, 220)
-        d.line([(x, y), (x + rnd.randint(10, 40), y + rnd.randint(40, 90))], fill=ink, width=10)
-    for i in range(5):
-        d.line([(235 + i * 30, 240), (250 + i * 30, 275)], fill=ink, width=7)
-    # thread texture: fine diagonal lines + slight blur so it reads as embroidery
-    tx = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-    td = ImageDraw.Draw(tx)
-    for k in range(-W, W, 7):
-        td.line([(k, 0), (k + W, W)], fill=(0, 0, 0, 38), width=2)
-    a = im.split()[3]
-    im = Image.alpha_composite(im, Image.composite(tx, Image.new("RGBA", (W, W), (0, 0, 0, 0)), a))
-    im = im.filter(ImageFilter.SMOOTH)
+    tail = bez([(1320, 1350), (1600, 1450), (1700, 1250), (1560, 1080)])
+    sweep(tail, 46, 30, RED, INK)
+    stripes(tail, 46, 30, 8, 1.0, 14)
+    # legs (behind body first)
+    for P, r in (([(1250, 1250), (1350, 1450), (1300, 1620)], 70), ([(820, 800), (620, 900), (520, 1000)], 62)):
+        path = bez(P, 30); sweep(path, r, r * 0.7, DRED, INK); stripes(path, r, r * 0.7, 7, 1.0, 12)
+    # body: spine from haunch (lower right) to shoulders (upper left)
+    body = bez([(1300, 1300), (1150, 1050), (900, 950), (760, 700)], 70)
+    sweep(body, 190, 150, RED, INK)
+    stripes(body, 190, 150, 6, 0.95, 20)
+    # front legs (in front)
+    for P, r in (([(1280, 1250), (1150, 1450), (1000, 1580)], 72), ([(760, 760), (560, 640), (430, 520)], 64)):
+        path = bez(P, 30); sweep(path, r, r * 0.7, RED, INK); stripes(path, r, r * 0.7, 7, 1.0, 12)
+        x, y = path[-1]
+        d.ellipse((x - 75, y - 60, x + 75, y + 60), fill=CREAM, outline=INK, width=10)
+        for c_ in (-40, 0, 40):
+            d.line([(x + c_, y - 30), (x + c_ - 20, y - 90)], fill=INK, width=10)
+    # head: snarling, facing up-left
+    hx, hy = 640, 520
+    d.polygon([(hx - 40, hy - 170), (hx + 40, hy - 260), (hx + 90, hy - 150)], fill=RED, outline=INK, width=10)
+    d.polygon([(hx + 120, hy - 80), (hx + 250, hy - 120), (hx + 190, hy + 10)], fill=RED, outline=INK, width=10)
+    d.ellipse((hx - 190, hy - 190, hx + 190, hy + 170), fill=RED, outline=INK, width=14)
+    d.ellipse((hx - 230, hy - 20, hx - 40, hy + 140), fill=CREAM, outline=INK, width=10)      # muzzle
+    d.polygon([(hx - 260, hy + 60), (hx - 80, hy + 90), (hx - 230, hy + 210)], fill=(110, 20, 24, 255), outline=INK, width=10)  # open jaw
+    for fx in (-220, -150):
+        d.polygon([(hx + fx, hy + 70), (hx + fx + 22, hy + 70), (hx + fx + 10, hy + 130)], fill=CREAM)
+    d.ellipse((hx - 120, hy - 90, hx - 50, hy - 40), fill=(240, 200, 60, 255), outline=INK, width=10)  # eye
+    d.ellipse((hx - 95, hy - 75, hx - 75, hy - 55), fill=INK)
+    for k in range(5):                                     # head stripes
+        a0 = math.radians(-60 + k * 28)
+        d.line([(hx + math.cos(a0) * 180, hy + math.sin(a0) * 175), (hx + math.cos(a0) * 90, hy + math.sin(a0) * 80)], fill=INK, width=16)
+    d.line([(hx - 200, hy - 10), (hx - 260, hy - 40)], fill=CREAM, width=6)
+    d.line([(hx - 200, hy + 20), (hx - 270, hy + 20)], fill=CREAM, width=6)
+    im = im.filter(ImageFilter.SMOOTH_MORE).resize((1024, 1024), Image.LANCZOS)
     im.save(out)
+    return out
+
+def jacket_zips(J, R, name):
+    """A1 jacket hardware: zip along the left front edge, diagonal chest-pocket zip,
+    cuff zips. Rigid tubes, parented to the bone they ride on."""
+    zm = Ch.mat("zip")
+    out = {"spine": [], "chest": [], "forearm_l": [], "forearm_r": []}
+    waist = R["waist"]
+    pts = []
+    for k in range(7):
+        zz = waist - 0.03 + (J["chest"].z + 0.06 - (waist - 0.03)) * k / 6
+        zo = np.clip((zz - (waist + 0.08)) / ((J["chest"].z + 0.1) - (waist + 0.08)), 0, 1)
+        xx = 0.05 + 0.07 * zo + 0.006
+        # front surface depth at that height
+        sel = R["torso"] & (np.abs(R["z"] - zz) < 0.015) & (np.abs(R["x"] - xx) < 0.015) & (R["y"] < 0)
+        yy = float(R["y"][sel].min()) - 0.017 if sel.any() else -0.13
+        pts.append((xx, yy, zz))
+    out["spine"].append(T.to_mesh(T.tube(f"{name}_zip_front", pts, [0.0022] * len(pts), zm, res=4)))
+    c = J["chest"]
+    p0 = (-0.11, c.y - 0.115, c.z + 0.02)
+    p1 = (-0.05, c.y - 0.125, c.z - 0.06)
+    out["chest"].append(T.to_mesh(T.tube(f"{name}_zip_pocket", [p0, p1], [0.0022, 0.0022], zm, res=4)))
+    for sd in "lr":
+        w, e = J[f"wri_{sd}"], J[f"elb_{sd}"]
+        a = w.lerp(e, 0.05)
+        b = w.lerp(e, 0.28)
+        sg = 1 if sd == "l" else -1
+        off = Vector((sg * 0.0, 0.032, 0))      # zips on the back of the cuff
+        out[f"forearm_{sd}"].append(T.to_mesh(T.tube(f"{name}_zip_cuff_{sd}", [tuple(a + off), tuple(b + off)], [0.002, 0.002], zm, res=4)))
+    for objs in out.values():
+        for o in objs:
+            o["no_outline"] = True
     return out
