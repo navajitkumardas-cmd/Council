@@ -403,6 +403,12 @@ def wheel(name, y, R, tw, style, M, rim_stripe=None, disc_sides=(1,), disc_r=Non
                 pm = Vector((0, y + math.cos(a + off * 0.3) * ri * 0.5, z + math.sin(a + off * 0.3) * ri * 0.5))
                 p1 = Vector((0, y + math.cos(a + off) * ri, z + math.sin(a + off) * ri))
                 P.append(tube(f"{name}_sp{i}{off}", [p0, pm, p1], [0.014, 0.01, 0.009], M["rim"], res=4, ow=0.5))
+    elif style == "five":  # five-spoke cast, spokes widening toward the rim
+        for i in range(5):
+            a = 2 * math.pi * i / 5 + D(90)
+            p0 = Vector((0, y + math.cos(a) * 0.05, z + math.sin(a) * 0.05))
+            p1 = Vector((0, y + math.cos(a + 0.05) * ri, z + math.sin(a + 0.05) * ri))
+            P.append(tube(f"{name}_sp{i}", [p0, p0.lerp(p1, 0.5), p1], [0.02, 0.016, 0.026], M["rim"], res=4, ow=0.5))
     elif style == "spoke10":
         for i in range(10):
             a = 2 * math.pi * i / 10

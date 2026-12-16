@@ -786,118 +786,121 @@ def cruiser(name="cruiser", sticker_level=3):
 
 # ------------------------------------------------------------------ her naked bike (B2)
 def her_naked(name="her_naked", wear=0.04):
-    """Her edgy naked superbike, from blueprint B2 / detail B2d: 2110 long,
-    1480 wheelbase, 1080 tall, seat 810, 800 wide bars, 17-inch wheels.
-    Matte black, GOLD TRELLIS FRAME (the only gold on any bike), L-twin, round
-    headlamp with flyscreen, wide flat bar. To stay our own design (B2 caution):
-    faceted tank with a raised spine and cut panels, a short pointed tail cowl,
-    and twin stacked side cans instead of under-tail pipes. No logos."""
+    """Her naked superbike, from blueprint B2 / detail B2d: 2110 long, 1480
+    wheelbase, 1080 tall, seat 810, 800 wide bars, 17-inch five-spoke wheels.
+    Short and muscular: big high rounded tank with knee cut-outs right behind the
+    round headlamp, seat stepping up into a short upswept tail that ends over
+    the rear axle, twin under-tail cans. Matte black, a GOLD TRELLIS (the only
+    gold on any bike) wrapping the L-twin, single-sided swingarm. No logos."""
     P = []
     R = 0.31
     yF, yR = -0.74, 0.74
     M = mats(tire="151417", rim="141317", hub="1d1c22")
-    gold = m("trellis_gold", "d6a23a", gloss=0.9)
-    matte = m("her_matte", "141317", gloss=0.12, rim=0.7)
-    blk = m("her_gloss", "0c0b0f", gloss=0.8)
+    gold = m("trellis_gold", "d6a23a", gloss=0.6)
+    matte = m("her_matte", "141317", gloss=0.1, rim=0.7)
+    blk = m("her_satin", "0c0b0f", gloss=0.25)
     dark = m("engine_dark", "2a2a31", gloss=0.4)
+    fins = m("her_fins", "8a8d95", gloss=0.5)
     alu = m("alu", "a3a6ae", gloss=0.8)
     chrome = M["chrome"]
-    # tank livery: matte base, gloss-black cut panels, a thin grey cut line
+    # tank livery: matte black, knee cut-outs as darker satin panels, a grey cut line
     L = {k: K.Mask(BOX) for k in ("panel", "seam", "wear")}
-    L["panel"].poly([(-0.36, 0.9), (-0.12, 0.88), (0.02, 0.93), (-0.1, 0.98), (-0.3, 0.97)])
-    L["seam"].line([(-0.42, 0.95), (-0.2, 0.995), (0.05, 0.975)], 0.003)
-    L["seam"].line([(-0.36, 0.9), (-0.12, 0.88), (0.02, 0.93)], 0.003)
-    L["wear"].wear([[(-0.45, 0.9), (0.1, 0.86), (0.1, 1.0), (-0.45, 1.0)]], wear, seed=31, scratches=4)
-    paint = K.livery(name + "_paint", C("141317"), [(L["panel"].save(name + "_panel"), C("050507"), 'MIX'),
-                                                    (L["seam"].save(name + "_seam"), C("6a6870"), 'MIX'),
-                                                    (L["wear"].save(name + "_wear"), C("5a5860"), 'MIX')], BOX, gloss=0.15)
-    # wheels (5-spoke cast look), USD fork, brakes
-    P += K.wheel(name + "_rw", yR, R, 0.08, "spoke10", M, disc_sides=(1,), disc_r=0.11, caliper_mat=dark)
-    fw = K.wheel(name + "_fw", yF, R, 0.06, "spoke10", M, disc_sides=(-1, 1), disc_r=0.16, caliper_mat=dark)
+    L["panel"].poly([(-0.2, 0.84), (0.06, 0.83), (0.1, 0.9), (-0.02, 0.95), (-0.16, 0.93)], smooth=2)
+    L["seam"].line([(-0.47, 0.96), (-0.26, 1.04), (0.04, 1.0)], 0.003, smooth=1)
+    L["wear"].wear([[(-0.5, 0.86), (0.12, 0.83), (0.12, 1.08), (-0.5, 1.08)]], wear, seed=31, scratches=4)
+    paint = K.livery(name + "_paint", C("17161a"), [(L["panel"].save(name + "_panel"), C("08080a"), 'MIX'),
+                                                    (L["seam"].save(name + "_seam"), C("5a5860"), 'MIX'),
+                                                    (L["wear"].save(name + "_wear"), C("5a5860"), 'MIX')], BOX, gloss=0.06)
+    # running gear: five-spoke wheels, USD fork + twin discs, single-sided swingarm
+    P += K.wheel(name + "_rw", yR, R, 0.08, "five", M, disc_sides=(1,), disc_r=0.11, caliper_mat=dark)
+    P += K.wheel(name + "_fw", yF, R, 0.06, "five", M, disc_sides=(-1, 1), disc_r=0.16, caliper_mat=dark)
     top = (0, yF + 0.33, 0.93)
-    P += fw + fork(name, (0, yF, R), top, 0.08, 0.02, 0.031, dark, blk, dark, foot=blk)
+    P += fork(name, (0, yF, R), top, 0.08, 0.02, 0.031, dark, blk, dark, foot=blk)
     P.append(K.arc_lathe(name + "_ffender", K.fender_prof(R, 0.02, 0.055, crown=0.016), (0, yF, R), matte, 40, 112))
-    # the gold trellis: two side ladders of straight tubes + cross members
-    tr = lambda a, b, r=0.014, nm="tr": K.tube(nm, [a, b], r, gold, res=2, ow=0.6)
-    hd_top, hd_bot = (yF + 0.36, 0.9), (yF + 0.4, 0.72)
-    topn = [hd_top, (-0.2, 0.86), (0.02, 0.84), (0.2, 0.8)]
-    lown = [hd_bot, (-0.24, 0.6), (-0.02, 0.56), (0.2, 0.42)]
-    for sx in (-0.11, 0.11):
-        for i, (a, b) in enumerate(zip(topn[:-1], topn[1:])):
-            P.append(tr((sx, *a), (sx, *b), nm=f"{name}_tt{sx}{i}"))
-        for i, (a, b) in enumerate(zip(lown[:-1], lown[1:])):
-            P.append(tr((sx, *a), (sx, *b), nm=f"{name}_lt{sx}{i}"))
-        for i in range(1, 4):  # diagonals make the triangles
-            P.append(tr((sx, *topn[i]), (sx, *lown[i - 1]), nm=f"{name}_dg{sx}{i}"))
-            P.append(tr((sx, *topn[i]), (sx, *lown[i]), r=0.012, nm=f"{name}_vt{sx}{i}"))
-        P.append(tr((sx, *topn[-1]), (sx * 0.8, 0.62, 0.86), r=0.011, nm=f"{name}_sub{sx}"))
-        P.append(tr((sx, 0.2, 0.62), (sx * 0.8, 0.62, 0.86), r=0.011, nm=f"{name}_sub2{sx}"))
-    for (y, z) in topn[1:] + lown[1:]:
-        P.append(K.tube(f"{name}_x{y}{z}", [(-0.11, y, z), (0.11, y, z)], 0.011, gold, res=2, ow=0.5))
-    # L-twin: cases, horizontal front cylinder, upright rear cylinder, belt covers
-    P.append(K.body(name + "_case", [(-0.3, 0.36), (-0.2, 0.24), (0.08, 0.22), (0.2, 0.32), (0.18, 0.48), (-0.04, 0.52), (-0.26, 0.48)], 0.26, dark, rnd=0.03))
+    P.append(K.body(name + "_ssa", [(0.14, 0.5), (0.3, 0.5), (0.72, 0.38), (0.78, 0.33), (0.78, 0.27), (0.7, 0.25), (0.3, 0.36), (0.14, 0.4)],
+                    0.06, alu, rnd=0.016, x0=-0.13))  # single-sided: only on the show side, the right of the wheel stays open
+    P.append(K.lathe(name + "_hubcarrier", [(0.0, -0.06), (0.09, -0.06), (0.09, 0.0), (0.0, 0.0)], (-0.1, yR, R), alu, segs=24))
+    P.append(K.spring(name + "_spring", (0, 0.22, 0.47), (0, 0.3, 0.68), 0.028, 7, 0.006, m("her_spring", "1d1c22", gloss=0.6)))
+    P += K.sprocket(name + "_spf", 0.1, 0.36, 0.045, 15, 0.15, dark)
+    P += K.sprocket(name + "_spr", yR, R, 0.11, 42, 0.15, alu)
+    P += K.chain(name + "_chain", (0.1, 0.36, 0.05), (yR, R, 0.115), 0.15, m("chain", "4a4a52", gloss=0.6))
+    # L-twin: cases; front cylinder nearly horizontal, rear one near vertical; light fins read through the trellis
+    P.append(K.body(name + "_case", [(-0.3, 0.36), (-0.2, 0.24), (0.08, 0.22), (0.18, 0.3), (0.16, 0.46), (-0.04, 0.5), (-0.26, 0.47)], 0.25, dark, rnd=0.03))
     fin = []
-    for k in range(11):
-        a = k * 0.014
-        fin += [(0.07, a), (0.092, a + 0.003), (0.092, a + 0.009), (0.07, a + 0.011)]
+    for k in range(10):
+        a = k * 0.016
+        fin += [(0.066, a), (0.094, a + 0.003), (0.094, a + 0.01), (0.066, a + 0.013)]
     fin = [(0.0, 0.0)] + fin + [(0.0, fin[-1][1])]
-    for k, (ang, loc) in enumerate(((-70, (0, -0.28, 0.44)), (-8, (0, 0.04, 0.5)))):
-        b = K.lathe(f"{name}_cyl{k}", fin, (0, 0, 0), m("her_eng", "3a3a42", gloss=0.6), segs=24, axis='Z')
+    for k, (ang, loc, hd) in enumerate(((-74, (0, -0.22, 0.42), (0, -0.42, 0.47)), (-10, (0, 0.02, 0.48), (0, 0.05, 0.68)))):
+        b = K.lathe(f"{name}_cyl{k}", fin, (0, 0, 0), fins, segs=24, axis='Z')
         b.location = loc
         b.rotation_euler = (D(ang), 0, 0)
-        b["ow"] = 0.6
+        b["ow"] = 0.5
         P.append(b)
-    P.append(T.prim("cube", name + "_head0", dark, loc=(0, -0.46, 0.5), scale=(0.08, 0.05, 0.08), rot=(D(-70), 0, 0), bevel=0.02))
-    P.append(T.prim("cube", name + "_head1", dark, loc=(0, 0.06, 0.7), scale=(0.08, 0.08, 0.05), rot=(D(-8), 0, 0), bevel=0.02))
-    P.append(K.body(name + "_belts", [(-0.42, 0.52), (-0.3, 0.4), (0.02, 0.5), (0.06, 0.72), (-0.02, 0.74), (-0.3, 0.56)], 0.02, m("belt_cover", "1a1a1f", gloss=0.6),
-                    rnd=0.008, x0=-0.12))
-    P.append(K.lathe(name + "_clutch", [(0.0, 0.0), (0.075, 0.0), (0.08, -0.012), (0.065, -0.028), (0.0, -0.03)], (-0.14, 0.02, 0.36), alu, segs=36))
-    P.append(T.prim("cube", name + "_rad", m("radiator", "1d1d22"), loc=(0, -0.42, 0.62), scale=(0.15, 0.02, 0.1), rot=(D(-12), 0, 0), bevel=0.01))
-    # swingarm, shock, chain
-    for sx in (-1, 1):
-        P.append(K.body(f"{name}_sw{sx}", [(0.16, 0.48), (0.3, 0.47), (0.75, 0.35), (0.77, 0.29), (0.72, 0.26), (0.3, 0.38), (0.16, 0.4)],
-                        0.04, alu, rnd=0.012, x0=sx * 0.12))
-    P.append(K.spring(name + "_spring", (0, 0.24, 0.46), (0, 0.32, 0.7), 0.028, 7, 0.006, m("her_spring", "1d1c22", gloss=0.6)))
-    P += K.sprocket(name + "_spf", 0.1, 0.36, 0.045, 15, -0.16, dark)
-    P += K.sprocket(name + "_spr", yR, R, 0.11, 42, -0.16, alu)
-    P += K.chain(name + "_chain", (0.1, 0.36, 0.05), (yR, R, 0.115), -0.16, m("chain", "4a4a52", gloss=0.6))
-    # tank (faceted, with a raised spine), seat, short pointed tail cowl
-    tank = K.loft(name + "_tank", [(-0.48, 0.88, 0.95, 0.09), (-0.4, 0.84, 1.03, 0.16), (-0.22, 0.82, 1.06, 0.185), (-0.02, 0.82, 1.02, 0.17),
-                                   (0.1, 0.82, 0.92, 0.12)], paint, e=3.4)
+        P.append(T.prim("cube", f"{name}_head{k}", dark, loc=hd, scale=(0.085, 0.06, 0.06), rot=(D(ang), 0, 0), bevel=0.02))
+        P.append(T.prim("cube", f"{name}_cam{k}", m("her_camcover", "c8a040", gloss=0.4) if False else blk, loc=Vector(hd) + Vector((-0.09, 0, 0)),
+                        scale=(0.008, 0.05, 0.05), rot=(D(ang), 0, 0), bevel=0.006))
+    P.append(K.lathe(name + "_clutch", [(0.0, 0.0), (0.075, 0.0), (0.08, -0.012), (0.065, -0.028), (0.0, -0.03)], (-0.13, 0.02, 0.34), alu, segs=36))
+    P.append(K.bolts(name + "_clb", (-0.16, 0.02, 0.34), 0.065, 6, 0.005, chrome))
+    P.append(T.prim("cube", name + "_rad", m("radiator", "1d1d22"), loc=(0, -0.42, 0.66), scale=(0.13, 0.02, 0.08), rot=(D(-12), 0, 0), bevel=0.01))
+    # the gold trellis: two rails per side hugging the engine, many small triangles, thin tube
+    up = [(-0.39, 0.9), (-0.28, 0.875), (-0.16, 0.85), (-0.04, 0.82), (0.06, 0.79), (0.13, 0.72), (0.18, 0.62), (0.2, 0.52)]
+    lo = [(-0.35, 0.73), (-0.3, 0.64), (-0.21, 0.6), (-0.1, 0.6), (0.0, 0.6), (0.06, 0.56), (0.1, 0.5), (0.14, 0.44)]
+    rt = 0.011
+    for sx in (-0.105, 0.105):
+        for i in range(len(up) - 1):
+            P.append(K.tube(f"{name}_u{sx}{i}", [(sx, *up[i]), (sx, *up[i + 1])], rt, gold, res=2, ow=0.45))
+            P.append(K.tube(f"{name}_l{sx}{i}", [(sx, *lo[i]), (sx, *lo[i + 1])], rt, gold, res=2, ow=0.45))
+            P.append(K.tube(f"{name}_d{sx}{i}", [(sx, *lo[i]), (sx, *up[i + 1])], rt * 0.9, gold, res=2, ow=0.45))
+        for i in range(len(up)):
+            P.append(K.tube(f"{name}_v{sx}{i}", [(sx, *up[i]), (sx, *lo[i])], rt * 0.9, gold, res=2, ow=0.45))
+        # rear subframe trellis up to the tail
+        sub = [(0.06, 0.79), (0.3, 0.8), (0.52, 0.85)]
+        for i in range(len(sub) - 1):
+            P.append(K.tube(f"{name}_s{sx}{i}", [(sx * 0.85, *sub[i]), (sx * 0.8, *sub[i + 1])], rt * 0.85, gold, res=2, ow=0.45))
+        P.append(K.tube(f"{name}_sd{sx}", [(sx, *up[5]), (sx * 0.8, 0.3, 0.8)], rt * 0.85, gold, res=2, ow=0.45))
+        P.append(K.tube(f"{name}_sd2{sx}", [(sx, *up[6]), (sx * 0.8, 0.52, 0.85)], rt * 0.85, gold, res=2, ow=0.45))
+    for i in range(0, len(up), 2):
+        P.append(K.tube(f"{name}_xu{i}", [(-0.105, *up[i]), (0.105, *up[i])], rt * 0.9, gold, res=2, ow=0.4))
+    P.append(K.cyls(name + "_head_tube", [((0, -0.37, 0.82), 0.03, 0.1, 'Z')], gold, verts=14))
+    # tank (big, high, rounded, right behind the lamp), seat, short upswept tail
+    tank = K.loft(name + "_tank", [(-0.52, 0.86, 0.97, 0.1), (-0.44, 0.83, 1.07, 0.175), (-0.28, 0.82, 1.11, 0.205), (-0.1, 0.82, 1.095, 0.195),
+                                   (0.04, 0.82, 1.01, 0.16), (0.1, 0.83, 0.91, 0.11)], paint, e=2.6)
     P.append(tank)
-    P.append(K.loft(name + "_spine", [(-0.44, 0.99, 1.0, 0.02), (-0.24, 1.055, 1.075, 0.025), (0.0, 1.015, 1.03, 0.02)], blk, e=2.0))
-    P.append(K.lathe(name + "_cap", [(0.0, 0.0), (0.03, 0.0), (0.03, 0.01), (0.0, 0.012)], (0, -0.12, 1.035), alu, segs=20, axis='Z'))
-    P.append(K.loft(name + "_seat", [(0.08, 0.78, 0.8, 0.1), (0.16, 0.785, 0.815, 0.13), (0.32, 0.79, 0.82, 0.115), (0.42, 0.8, 0.83, 0.09)],
-                    m("her_seat", "1a181c", gloss=0.2, rim=0.5), e=3.4))
-    P.append(K.loft(name + "_tail", [(0.36, 0.76, 0.84, 0.1), (0.5, 0.79, 0.88, 0.085), (0.64, 0.84, 0.92, 0.05), (0.72, 0.89, 0.93, 0.012)], matte, e=2.4))
-    led = K.loft(name + "_led", [(0.6, 0.836, 0.846, 0.05), (0.7, 0.875, 0.885, 0.02)], m("taillight", "ff2a3a", emit=1.0, rim=0), e=2.2, steps=1)
+    P.append(K.lathe(name + "_cap", [(0.0, 0.0), (0.032, 0.0), (0.032, 0.01), (0.0, 0.012)], (0, -0.2, 1.105), alu, segs=20, axis='Z'))
+    P.append(K.loft(name + "_seat", [(0.08, 0.79, 0.81, 0.1), (0.16, 0.792, 0.82, 0.13), (0.3, 0.8, 0.83, 0.115), (0.4, 0.82, 0.85, 0.09)],
+                    m("her_seat", "1a181c", gloss=0.15, rim=0.5), e=3.4))
+    P.append(K.loft(name + "_tail", [(0.32, 0.78, 0.86, 0.105), (0.46, 0.81, 0.93, 0.09), (0.62, 0.87, 0.98, 0.06), (0.73, 0.92, 0.98, 0.02)], matte, e=2.6))
+    led = K.loft(name + "_led", [(0.66, 0.9, 0.915, 0.04), (0.735, 0.93, 0.945, 0.015)], m("taillight", "ff2a3a", emit=1.0, rim=0), e=2.2, steps=1)
     led["no_outline"] = True
     P.append(led)
     P.append(K.arc_lathe(name + "_hugger", K.fender_prof(R, 0.03, 0.065, crown=0.016), (0, yR, R), matte, 70, 150))
-    P += plate(name + "_plate", 0.86, 0.6, blk, tilt=-25)
-    # exhaust: twin stacked short cans on the show side (not under the tail)
+    P += plate(name + "_plate", 0.9, 0.62, blk, tilt=-25)
+    # twin under-tail cans (B2): short, faceted, exiting under the tail
     pipe = m("pipe", "5b5d66", gloss=0.7)
-    P.append(K.tube(name + "_hdr", [(0, -0.42, 0.42), (-0.06, -0.36, 0.22), (-0.12, 0.0, 0.18), (-0.16, 0.22, 0.24)], 0.028, pipe, res=5, ow=0.7))
-    for k, dz in enumerate((0.0, 0.09)):
-        a0, a1 = Vector((-0.17, 0.24, 0.27 + dz)), Vector((-0.2, 0.56, 0.4 + dz))
-        P.append(K.tube(f"{name}_can{k}", [a0, a0.lerp(a1, 0.5), a1], [0.04, 0.043, 0.04], m("her_can", "1d1c22", gloss=0.5), res=6))
-        P.append(K.cyls(f"{name}_tip{k}", [(a1 + (a1 - a0).normalized() * 0.01, 0.026, 0.01, 'Y')], m("ink_dark", "0d0c10", rim=0), verts=14))
+    P.append(K.tube(name + "_hdr0", [(0, -0.48, 0.42), (-0.05, -0.4, 0.22), (-0.04, 0.0, 0.18), (0.0, 0.24, 0.3), (0.0, 0.34, 0.6)], 0.026, pipe, res=6, ow=0.6))
+    P.append(K.tube(name + "_hdr1", [(0, 0.08, 0.74), (0.03, 0.2, 0.7), (0.0, 0.34, 0.62)], 0.026, pipe, res=4, ow=0.6))
+    for sx in (-1, 1):
+        a0, a1 = Vector((sx * 0.07, 0.38, 0.68)), Vector((sx * 0.085, 0.7, 0.85))
+        P.append(K.loft(f"{name}_can{sx}", [(a0.y, a0.z - 0.04, a0.z + 0.04, 0.04, a0.x), (a1.y, a1.z - 0.045, a1.z + 0.045, 0.045, a1.x)],
+                        m("her_can", "1d1c22", gloss=0.35), e=3.0, steps=1))
+        P.append(K.cyls(f"{name}_tip{sx}", [(a1 + Vector((0, 0.005, 0)), 0.025, 0.006, 'Y')], m("ink_dark", "0d0c10", rim=0), verts=14))
         P[-1]["no_outline"] = True
     # cockpit: round headlamp + flyscreen, wide flat bar, round instrument, mirrors
-    P += lamp(name + "_hl", (0, yF + 0.2, 0.86), 0.09, 0.1, matte)
-    P.append(K.loft(name + "_fly", [(yF + 0.2, 0.92, 1.03, 0.09), (yF + 0.26, 0.95, 1.06, 0.1)], m("screen", "39405a", gloss=1.4, rim=1.4),
+    P += lamp(name + "_hl", (0, yF + 0.2, 0.88), 0.09, 0.1, matte)
+    P.append(K.loft(name + "_fly", [(yF + 0.19, 0.94, 1.05, 0.09), (yF + 0.25, 0.97, 1.08, 0.1)], m("screen", "39405a", gloss=1.4, rim=1.4),
                     ang=(20, 160), thick=0.004, e=2.2, steps=1))
-    P.append(K.tube(name + "_bar", [(-0.4, -0.38, 1.0), (-0.2, -0.41, 1.0), (0.2, -0.41, 1.0), (0.4, -0.38, 1.0)], 0.0115, blk, res=4, ow=0.6))
+    P.append(K.tube(name + "_bar", [(-0.4, -0.38, 1.02), (-0.2, -0.41, 1.02), (0.2, -0.41, 1.02), (0.4, -0.38, 1.02)], 0.0115, blk, res=4, ow=0.6))
     for sx in (-1, 1):
-        P += lever_set(f"{name}_lv{sx}", (sx * 0.42, -0.37, 1.0), sx > 0, alu, chrome)
-        P += mirror(f"{name}_mir{sx}", (sx * 0.28, -0.4, 1.01), (sx * 0.06, 0.02, 0.14), blk, m("mirror_glass", "9fb6c8", gloss=1.4, rim=1.2), r=(0.05, 0.035))
+        P += lever_set(f"{name}_lv{sx}", (sx * 0.42, -0.37, 1.02), sx > 0, alu, chrome)
+        P += mirror(f"{name}_mir{sx}", (sx * 0.28, -0.4, 1.03), (sx * 0.06, 0.02, 0.14), blk, m("mirror_glass", "9fb6c8", gloss=1.4, rim=1.2), r=(0.05, 0.035))
         P.append(K.lathe(f"{name}_peg{sx}", [(0.0, 0.0), (0.012, 0.0), (0.013, sx * 0.06), (0.0, sx * 0.062)], (sx * 0.15, 0.18, 0.38), alu, segs=10))
-    dial = T.prim("plane", name + "_dial", T.image_mat("gauge_dial", K.gauge_texture("dial")), loc=(0, -0.45, 1.03), scale=(0.04, 0.04, 1), rot=(D(-35), 0, D(180)))
+    dial = T.prim("plane", name + "_dial", T.image_mat("gauge_dial", K.gauge_texture("dial")), loc=(0, -0.46, 1.05), scale=(0.04, 0.04, 1), rot=(D(-35), 0, D(180)))
     dial["no_outline"] = True
     P.append(dial)
-    P.append(K.lathe(name + "_dialcup", [(0.0, -0.02), (0.045, -0.02), (0.048, 0.004), (0.0, 0.004)], (0, -0.45, 1.026), blk, segs=24, axis='Z'))
+    P.append(K.lathe(name + "_dialcup", [(0.0, -0.02), (0.045, -0.02), (0.048, 0.004), (0.0, 0.004)], (0, -0.46, 1.046), blk, segs=24, axis='Z'))
     root = _root(name, P)
-    mounts = dict(seat=Vector((0, 0.16, 0.81)), grips=Vector((0.42, -0.37, 1.0)), pegs=Vector((0.15, 0.18, 0.38)), pose="ride_bobber")
+    mounts = dict(seat=Vector((0, 0.16, 0.81)), grips=Vector((0.42, -0.37, 1.02)), pegs=Vector((0.15, 0.18, 0.38)), pose="ride_bobber")
     return root, mounts
 
 
