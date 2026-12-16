@@ -53,7 +53,7 @@ def pose_at(t):
     P["hpitch"] += a["hpitch"]
     P["hyaw"] += a["hyaw"]
     P["twist"] += a["twist"]
-    P["r"]["hb"] = P["r"].get("hb", 0) + a["wrist"]
+    P["r"]["wf"] = P["r"].get("wf", 0) + a["wrist"]  # wrist flex (hero rig); "hb" is hip abduction
     return P, a
 
 

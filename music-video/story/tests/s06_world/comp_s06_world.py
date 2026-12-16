@@ -82,6 +82,22 @@ def main():
     ch = 430
     scale = ch / cel.size[1]
     cel = cel.resize((int(cel.size[0] * scale), ch), Image.LANCZOS)
+    drawings = None
+    if len(sys.argv) > 3:  # a folder of rendered 3D drawings (render_rider.py): use them on twos instead of the R1 cel
+        import json
+        cdir = sys.argv[3]
+        meta = json.load(open(os.path.join(cdir, "wheels.json")))
+        ims = [Image.open(os.path.join(cdir, n)).convert("RGBA") for n in sorted(os.listdir(cdir)) if n.endswith(".png")]
+        bbs = [im.getbbox() for im in ims]
+        box = (min(b[0] for b in bbs), min(b[1] for b in bbs), max(b[2] for b in bbs), max(b[3] for b in bbs))
+        ds = ch / (box[3] - box[1])
+        drawings = []
+        for im in ims:
+            c = im.crop(box)
+            for (x, y, r) in meta["axles"].values():
+                c = M.spin_blur(c, x - box[0], y - box[1], r * 0.98)
+            drawings.append(c.resize((int(c.size[0] * ds), ch), Image.LANCZOS))
+        cel = drawings[0]
     hem = [((h_[0] - ox) * scale, (h_[1] - oy) * scale, h_[2] * scale, h_[3]) for h_ in M.HEM]
     rx0 = int(W * 0.47 - cel.size[0] / 2)
     ry0 = GROUND - ch
@@ -112,8 +128,11 @@ def main():
         bump = 1.6 * math.exp(-((tk % 1.3) * 9))
         pitch = 0.5 * math.sin(tk * 5.1) + 0.35 * math.sin(tk * 11.3) - 0.6 * bump
         jy = int(round(2 * math.sin(tk * 7.7) + 3 * bump + random.Random(fk).uniform(-1, 1)))
-        pose = M.flutter(cel, tk, hem)
-        pose = pose.rotate(pitch, resample=Image.BICUBIC, center=(pose.size[0] * 0.5, pose.size[1] * 0.95))
+        if drawings:
+            pose = drawings[min(fk, len(drawings) - 1)]  # the 3D performance already carries the motion
+        else:
+            pose = M.flutter(cel, tk, hem)
+            pose = pose.rotate(pitch, resample=Image.BICUBIC, center=(pose.size[0] * 0.5, pose.size[1] * 0.95))
         pose = sweep(pose, rx0, lamps, (f * SPEED) % sw, sw)
         frame.alpha_composite(pose, (rx0, ry0 + jy))
         glow = Image.new("RGB", (W, H), (0, 0, 0))
@@ -145,8 +164,8 @@ def main():
         od.rectangle([0, H - M.BAR_TOP, W, H], fill=(0, 0, 0))
         out.save(os.path.join(out_dir, f"f{f:04d}.jpg"), quality=92)
         if f == nframes // 2:
-            out.save(os.path.join(HERE, "s06_world_still.jpg"), quality=90)
-    mp4 = os.path.join(HERE, "s06_world_test.mp4")
+            out.save(os.path.join(HERE, "s06_world_3d_still.jpg" if drawings else "s06_world_still.jpg"), quality=90)
+    mp4 = os.path.join(HERE, "s06_world_3d_test.mp4" if drawings else "s06_world_test.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(out_dir, "f%04d.jpg"),
                     "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], check=True)
     print(mp4, "lamps:", lamps)
