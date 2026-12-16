@@ -129,7 +129,10 @@ def main():
         pitch = 0.5 * math.sin(tk * 5.1) + 0.35 * math.sin(tk * 11.3) - 0.6 * bump
         jy = int(round(2 * math.sin(tk * 7.7) + 3 * bump + random.Random(fk).uniform(-1, 1)))
         if drawings:
-            pose = drawings[min(fk, len(drawings) - 1)]  # the 3D performance already carries the motion
+            # a folder with one image per frame (timesheet-exposed) is used frame by frame;
+            # otherwise drawings are shown on twos
+            idx = f if len(drawings) >= nframes else fk
+            pose = drawings[min(idx, len(drawings) - 1)]
         else:
             pose = M.flutter(cel, tk, hem)
             pose = pose.rotate(pitch, resample=Image.BICUBIC, center=(pose.size[0] * 0.5, pose.size[1] * 0.95))
@@ -164,8 +167,9 @@ def main():
         od.rectangle([0, H - M.BAR_TOP, W, H], fill=(0, 0, 0))
         out.save(os.path.join(out_dir, f"f{f:04d}.jpg"), quality=92)
         if f == nframes // 2:
-            out.save(os.path.join(HERE, "s06_world_3d_still.jpg" if drawings else "s06_world_still.jpg"), quality=90)
-    mp4 = os.path.join(HERE, "s06_world_3d_test.mp4" if drawings else "s06_world_test.mp4")
+            out.save(os.path.join(HERE, f"s06_world_{os.environ.get('TAG', '3d')}_still.jpg" if drawings else "s06_world_still.jpg"), quality=90)
+    tag = os.environ.get("TAG", "3d")
+    mp4 = os.path.join(HERE, f"s06_world_{tag}_test.mp4" if drawings else "s06_world_test.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(out_dir, "f%04d.jpg"),
                     "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], check=True)
     print(mp4, "lamps:", lamps)
