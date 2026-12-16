@@ -50,7 +50,7 @@ def vendor(rel):
 
 # ------------------------------------------------------------------ materials
 def textured_toon(name, col, img_rel, scale=(1, 1), mix=0.55, **kw):
-    kw.setdefault("rim", 0.25)  # flat ground surfaces: keep the rim light off the kerb edges
+    kw.setdefault("rim", 0.0)  # flat ground surfaces: keep the rim light off the kerb edges
     """Toon material whose lit/shadow colours are modulated by a CC0 albedo map
     (greyscale detail only, so the palette stays ours): breaks up flat bands."""
     mt = T.toon(name, C(col), **kw)
@@ -445,9 +445,9 @@ def ocean_road(P=96.0, palm_every=12.0, lamp_every=24.0, seed=11):
     x0, x1 = -0.1 * P, 1.1 * P
     L["road"].append(T.prim("cube", "road", asph, loc=(P / 2, road_w / 2, -0.05), scale=((x1 - x0) / 2, road_w / 2, 0.05)))
     L["road"].append(T.prim("cube", "sidewalk_near", walk, loc=(P / 2, -ROAD["sidewalk"] / 2, 0.075), scale=((x1 - x0) / 2, ROAD["sidewalk"] / 2, 0.075)))
-    L["road"].append(T.prim("cube", "verge_near", m("verge", "23202e"), loc=(P / 2, -ROAD["sidewalk"] - 6, 0.06), scale=((x1 - x0) / 2, 6, 0.06)))
-    paint_w = m("line_white", "e8e4d8", rim=0.3)
-    paint_y = m("line_yellow", "e8b84a", rim=0.3)
+    L["road"].append(T.prim("cube", "verge_near", m("verge", "23202e", rim=0.0), loc=(P / 2, -ROAD["sidewalk"] - 6, 0.06), scale=((x1 - x0) / 2, 6, 0.06)))
+    paint_w = m("line_white", "e8e4d8", rim=0.0)
+    paint_y = m("line_yellow", "e8b84a", rim=0.0)
     for yy in (0.25, road_w - 0.25):  # edge lines
         L["road"].append(T.prim("cube", f"edge{yy}", paint_w, loc=(P / 2, yy, 0.004), scale=((x1 - x0) / 2, 0.08, 0.004)))
     for yy in (road_w / 2 - 0.12, road_w / 2 + 0.12):  # double yellow centre line
@@ -546,14 +546,14 @@ def boulevard(P=96.0, seed=21):
     far0 = med1 + 2 * lane
     L["road"].append(T.prim("cube", "road", asph, loc=(P / 2, far0 / 2, -0.05), scale=((x1 - x0) / 2, far0 / 2, 0.05)))
     L["road"].append(T.prim("cube", "sidewalk_near", walk, loc=(P / 2, -1.5, 0.075), scale=((x1 - x0) / 2, 1.5, 0.075)))
-    L["road"].append(T.prim("cube", "verge_near", m("verge", "23202e"), loc=(P / 2, -9, 0.06), scale=((x1 - x0) / 2, 6, 0.06)))
-    pw, py = m("line_white", "e8e4d8", rim=0.3), m("line_yellow", "e8b84a", rim=0.3)
+    L["road"].append(T.prim("cube", "verge_near", m("verge", "23202e", rim=0.0), loc=(P / 2, -9, 0.06), scale=((x1 - x0) / 2, 6, 0.06)))
+    pw, py = m("line_white", "e8e4d8", rim=0.0), m("line_yellow", "e8b84a", rim=0.0)
     for yy in (0.25, med0 - 0.2, med1 + 0.2, far0 - 0.25):
         L["road"].append(T.prim("cube", f"edge{yy}", pw if yy in (0.25, far0 - 0.25) else py, loc=(P / 2, yy, 0.004), scale=((x1 - x0) / 2, 0.08, 0.004)))
     for yy in (lane, med1 + lane):  # dashed lane dividers
         for k in range(int(P / 12) + 2):
             L["road"].append(T.prim("cube", f"dash{yy}_{k}", pw, loc=(k * 12.0 - 6, yy, 0.004), scale=(1.5, 0.07, 0.004)))
-    L["road"].append(T.prim("cube", "median", m("median", "4a5a4a"), loc=(P / 2, (med0 + med1) / 2, 0.1), scale=((x1 - x0) / 2, 1.2, 0.1)))
+    L["road"].append(T.prim("cube", "median", m("median", "4a5a4a", rim=0.0), loc=(P / 2, (med0 + med1) / 2, 0.1), scale=((x1 - x0) / 2, 1.2, 0.1)))
     for o in L["road"]:
         o["ow"] = 0.6
     for k in range(int(P / 12)):
