@@ -320,3 +320,10 @@ Likely best: (a) for most shots, (b) only for 4–6 hero shots.
 - **The method works.** The rider really moves: he sits up, glances toward the sea, drops back into a tuck and rides over bumps, every drawing different. That is what v2 could not do.
 - **The models are not good enough yet.** The 3D rider is still the v1 tube body with an oversized helmet, nothing like A1; the bike is the code-built superbike, not B1. The lamp light also washes him too brown.
 - **Next:** rebuild HIM in 3D to match A1 (character session: base mesh + rig + anime face and hair), and the superbike from B1/B1d (environment session). Then re-run this same test unchanged. Until then the drawn frames stay the quality target.
+
+### Round 11 — S06 v3: the rider in the real 3D world
+The environment session delivered the S06 ocean road (`claude/environments` 7dd4077, `render_world.py s06`): a real-scale 3D world rendered toon-style as tileable strips. It has the sea wall, palms, sodium lamps with light pools on the road, a varied skyline with reflections in the bay, rooftop light bands for the audio, a painted sky, a Poly Haven CC0 HDRI and textures. Kenney stayed blocked even after the host change, so no Kenney kit is used.
+
+`tests/s06_world/s06_world_test.mp4`: R1 with the v2 performance in this world. The lamp light on the rider is synced to the real lamp positions (found from the pools on the road), and the rooftop bands pulse on the beat.
+
+**Verdict:** the world now looks natural and the hybrid holds together. Remaining weak points: the rider cel itself (one drawing; R1's bike isn't B1) and the far skyline's flat window grids. The next real upgrade is the 3D rider (paused) or more drawn poses.
