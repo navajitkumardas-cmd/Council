@@ -36,12 +36,15 @@ def out_dir(name):
     return p
 
 
-def far_layer(o, P=1200.0, samples=24):
+def far_layer(o, P=1200.0, samples=24, water=True, y0=1100.0):
     T.new_scene((SW, SH), samples=samples)
     Wd.reset()
     Wd.night_light(hdri_strength=0.25, moon=0.5)
-    Wd.skyline(P)
-    Wd.bay(-0.2 * P, 1.2 * P, 4.0, 2600.0)
+    Wd.skyline(P, y0=y0)
+    if water:
+        Wd.bay(-0.2 * P, 1.2 * P, 4.0, 2600.0)
+    else:  # city ground under the towers (the boulevard blocks hide it)
+        T.prim("plane", "ground", Wd.m("cityground", "14121e"), loc=(P / 2, 1400, 0), scale=(P, 1500, 1))
     pitch = 2.0
     Wd.ortho_strip(P, SW, SH, pitch, P / 2, 0.0, 1150.0 * math.tan(D(pitch)) + 0.0)
     T.render(os.path.join(o, "_far_on.png"))
@@ -56,14 +59,16 @@ def far_layer(o, P=1200.0, samples=24):
     Image.fromarray(np.dstack([np.clip(diff * 255 / np.maximum(a[..., None], 1), 0, 255), a]).astype(np.uint8), "RGBA").save(os.path.join(o, "far_bands.png"))
 
 
-def near_layers(o, P=96.0, samples=20):
+def near_layers(o, P=96.0, samples=20, kind="s06"):
     T.new_scene((SW, SH), samples=samples)
     Wd.reset()
     Wd.night_light(hdri_strength=0.3, moon=0.9)  # first: T.lights() deletes every light in the scene
-    L = Wd.ocean_road(P)
+    L = Wd.ocean_road(P) if kind == "s06" else Wd.boulevard(P)
     T.outline_all(0.03)
-    # camera: 40 px/m, pitch 21 deg; road front edge ~y 880 px, sea-wall top ~700
-    Wd.ortho_strip(P, SW, SH, 21.0, P / 2, -30.0, 20.6)
+    if kind == "s06":  # 40 px/m, pitch 21 deg; road front edge ~y 880 px, sea-wall top ~700
+        Wd.ortho_strip(P, SW, SH, 21.0, P / 2, -30.0, 20.6)
+    else:  # boulevard: pitch 12 deg so the 4-storey fronts fit; road front ~y 900
+        Wd.ortho_strip(P, SW, SH, 12.0, P / 2, -40.0, 17.7)
     mid = [o2 for o2 in bpy.context.scene.objects if o2.type == 'MESH' and not _in_road(o2, L)]
     road = [o2 for o2 in bpy.context.scene.objects if o2.type == 'MESH' and _in_road(o2, L)]
     for ob in road:
@@ -144,8 +149,8 @@ if __name__ == "__main__":
     if part in ("sky", "all"):
         sky_layer(o)
     if part in ("far", "all"):
-        far_layer(o)
+        far_layer(o, water=(which == "s06"), y0=1100.0 if which == "s06" else 500.0)
     if part in ("mid", "all"):
-        near_layers(o)
+        near_layers(o, kind="s06" if which == "s06" else "boulevard")
     preview(o)
     print(o)

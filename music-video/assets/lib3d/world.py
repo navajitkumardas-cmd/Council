@@ -474,3 +474,100 @@ def ortho_strip(P, px_w, px_h, pitch, cx, cy, cz):
     c.rotation_euler = (D(90 - pitch), 0, 0)
     sc.camera = c
     return c
+
+
+# ------------------------------------------------------------------ boulevard (S04/S28/S30/S33/S46)
+NEON = ["ff3c6a", "3cf0d8", "ffd45a", "ff5fd0", "7a7aff", "ff9a3c"]
+
+
+def deco_block(name, x0, x1, y, h, col, rnd, neon=True):
+    """3-4 storey Miami art-deco hotel front: pastel box, lit windows, eyebrow
+    ledges, rounded corner tower, shopfront glow, a vertical neon fin and an
+    abstract glyph sign (rings / chevrons, never letters)."""
+    w = x1 - x0
+    cx = (x0 + x1) / 2
+    d = 14.0
+    mt = window_mat(f"deco_{name}", col, lit_cols=("ffe2a8", "fff1c8"), lit_frac=rnd.uniform(0.25, 0.45), win=(1.9, 3.3), strength=1.8)
+    P = [T.prim("cube", name, mt, loc=(cx, y + d / 2, h / 2), scale=(w / 2, d / 2, h / 2))]
+    led = m(f"ledge_{col}", col)
+    for k in range(1, int(h / 3.3)):
+        P.append(T.prim("cube", f"{name}_ledge{k}", led, loc=(cx, y - 0.35, k * 3.3 + 0.9), scale=(w / 2 + 0.25, 0.35, 0.12)))
+    # stepped parapet + corner drum
+    P.append(T.prim("cube", f"{name}_par", led, loc=(cx, y + 0.6, h + 1.0), scale=(w * 0.18, 0.6, 1.0)))
+    P.append(K.lathe(f"{name}_drum", [(0.0, 0.0), (2.2, 0.0), (2.2, h + 2.5), (1.6, h + 3.2), (0.0, h + 3.2)], (x0 + 2.2, y + 2.2, 0), m(f"drum_{col}", col), segs=24, axis='Z'))
+    # shopfront glow + dark frame
+    sh = emit_mat(f"shop_{name}", rnd.choice(["ffcf8a", "9ff6ff", "ff9ac8", "fff1c8"]), 1.6)
+    P.append(T.prim("cube", f"{name}_shop", sh, loc=(cx, y - 0.05, 1.6), scale=(w / 2 - 1.0, 0.05, 1.3)))
+    P.append(T.prim("cube", f"{name}_awn", m(f"awn{rnd.randint(0, 2)}", rnd.choice(["c23a5a", "2a8a8a", "d08a2a"])), loc=(cx, y - 0.9, 3.15),
+                    scale=(w / 2 - 0.6, 0.9, 0.08), rot=(D(-14), 0, 0)))
+    if neon:
+        c = rnd.choice(NEON)
+        nm = emit_mat(f"neon_{name}", c, 5.0)
+        fx = x0 + w * rnd.uniform(0.55, 0.8)
+        P.append(T.prim("cube", f"{name}_fin", m("fin_dark", "1a1a24"), loc=(fx, y - 0.6, h * 0.55), scale=(0.25, 0.6, h * 0.35)))
+        P.append(T.prim("cube", f"{name}_finneon", nm, loc=(fx, y - 1.22, h * 0.55), scale=(0.08, 0.03, h * 0.33)))
+        for k in range(3):  # glyphs on the fin: rings and crosses
+            z = h * 0.3 + k * h * 0.17
+            if (k + rnd.randint(0, 1)) % 2:
+                P.append(K.lathe(f"{name}_ring{k}", K.rounded_rect_prof(0.32, 0.42, -0.04, 0.04, 0.4), (fx, y - 1.25, z), nm, segs=20, axis='Y'))
+            else:
+                P.append(T.prim("cube", f"{name}_cr{k}a", nm, loc=(fx, y - 1.25, z), scale=(0.38, 0.03, 0.05)))
+                P.append(T.prim("cube", f"{name}_cr{k}b", nm, loc=(fx, y - 1.25, z), scale=(0.05, 0.03, 0.38)))
+        # a neon band under the parapet
+        P.append(T.prim("cube", f"{name}_band", emit_mat(f"band_{name}", rnd.choice(NEON), 4.0), loc=(cx, y - 0.06, h - 0.5), scale=(w / 2 - 0.5, 0.04, 0.1)))
+    return P
+
+
+def boulevard(P=96.0, seed=21):
+    """Wide neon boulevard at night, side-on: near sidewalk | 2 lanes | palm
+    median with double-arm lamps | 2 lanes | far sidewalk | art-deco blocks."""
+    rnd = random.Random(seed)
+    asph = textured_toon("asphalt", "3a3a4a", "asphalt_02/asphalt_02_diff_1k.jpg", scale=(0.25, 0.25), mix=0.45)
+    walk = textured_toon("sidewalk", "8c889a", "brushed_concrete/brushed_concrete_diff_1k.jpg", scale=(0.4, 0.4), mix=0.3)
+    L = dict(road=[], mid=[], lights=[])
+    x0, x1 = -0.1 * P, 1.1 * P
+    lane = ROAD["lane"]
+    med0, med1 = 2 * lane, 2 * lane + 2.4
+    far0 = med1 + 2 * lane
+    L["road"].append(T.prim("cube", "road", asph, loc=(P / 2, far0 / 2, -0.05), scale=((x1 - x0) / 2, far0 / 2, 0.05)))
+    L["road"].append(T.prim("cube", "sidewalk_near", walk, loc=(P / 2, -1.5, 0.075), scale=((x1 - x0) / 2, 1.5, 0.075)))
+    L["road"].append(T.prim("cube", "verge_near", m("verge", "23202e"), loc=(P / 2, -9, 0.06), scale=((x1 - x0) / 2, 6, 0.06)))
+    pw, py = m("line_white", "e8e4d8", rim=0.3), m("line_yellow", "e8b84a", rim=0.3)
+    for yy in (0.25, med0 - 0.2, med1 + 0.2, far0 - 0.25):
+        L["road"].append(T.prim("cube", f"edge{yy}", pw if yy in (0.25, far0 - 0.25) else py, loc=(P / 2, yy, 0.004), scale=((x1 - x0) / 2, 0.08, 0.004)))
+    for yy in (lane, med1 + lane):  # dashed lane dividers
+        for k in range(int(P / 12) + 2):
+            L["road"].append(T.prim("cube", f"dash{yy}_{k}", pw, loc=(k * 12.0 - 6, yy, 0.004), scale=(1.5, 0.07, 0.004)))
+    L["road"].append(T.prim("cube", "median", m("median", "4a5a4a"), loc=(P / 2, (med0 + med1) / 2, 0.1), scale=((x1 - x0) / 2, 1.2, 0.1)))
+    for o in L["road"]:
+        o["ow"] = 0.6
+    for k in range(int(P / 12)):
+        x = 12.0 * (k + 0.5)
+        for dx in (0.0, -P, P):
+            if x0 <= x + dx <= x1:
+                L["road"].append(palm_tree(f"mpalm{k}_{dx:.0f}", x + dx, (med0 + med1) / 2, h=rnd.uniform(10, 12.5), lean=rnd.uniform(-4, 4), seed=40 + k))
+    for k in range(int(P / 24)):
+        x = 24.0 * (k + 1)
+        for dx in (0.0, -P, P):
+            if x0 <= x + dx <= x1:
+                for tw in (-1, 1):
+                    parts = cobra_lamp(f"blamp{k}_{dx:.0f}_{tw}", x + dx, (med0 + med1) / 2, toward=tw, arm=2.8)
+                    L["road"] += [p for p in parts if p.type != 'LIGHT' and not (tw > 0 and p.name.endswith(("_base", "_pole")))]
+                    L["lights"] += [p for p in parts if p.type == 'LIGHT']
+    L["mid"].append(T.prim("cube", "sidewalk_far", walk, loc=(P / 2, far0 + 2.0, 0.075), scale=((x1 - x0) / 2, 2.0, 0.075)))
+    x = 0.0
+    k = 0
+    blocks = []
+    while x < P:
+        w = rnd.uniform(14, 26)
+        blocks.append((x, x + w, rnd.uniform(10.5, 14.0), DECO_PASTEL[k % len(DECO_PASTEL)]))
+        x += w + rnd.uniform(0.0, 2.5)
+        k += 1
+    scale = P / x  # stretch the row so it closes exactly on the period (tiles)
+    for k, (a, b, h, col) in enumerate(blocks):
+        for dx in (0.0, -P, P):
+            aa, bb = a * scale + dx, b * scale + dx - 0.6
+            if bb < x0 or aa > x1:
+                continue
+            L["mid"] += deco_block(f"deco{k}_{dx:.0f}", aa, bb, far0 + 4.2, h, col, random.Random(seed * 100 + k))
+    return L
