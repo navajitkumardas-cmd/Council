@@ -90,7 +90,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `garage_exterior_day` | Location | **needed** | S58 | Garage from the street, roll door half up, the sheeted wreck visible inside. |
 | `intersection_night` | Location | **needed** | S19, S20, S21 | Empty crossing at a red light, one traffic light, wet asphalt. |
 | `race_strip_night` | Location | **needed** | S29 | Street-race strip under a freeway overpass by the port: sodium lights, chain fence, smoke. |
-| `bike_key` | Prop | **needed** | S18, S19, S33, S58, S64, S65 | His plain bike key, the same key in the superbike and in the rebuilt bike. |
+| `bike_key` | Prop | **needed** | S00, S18, S19, S33, S58, S64, S65 | His plain bike key, the same key in the superbike and in the rebuilt bike. |
 | `bike_parts` | Prop | **needed** | S59, S62 | Bolts, frame tube, rag, stand: garage insert dressing. |
 | `billboards` | Prop | **needed** | S30 | Abstract billboards: gold visor glint, half-sun shapes. NO text, NO logos. |
 | `cig_pack_ashtray` | Prop | **needed** | S51 | Unbranded crushed pack + full ashtray + bin. |
@@ -99,7 +99,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `headphones_her` | Prop | **needed** | S15 | Her headphones worn round the neck (ref 21). Unbranded. |
 | `key_charm_0` | Prop | **needed** | S18, S19, S33 | THE KEY CHARM (user, round 10), state 1 PRISTINE: a small cheap enamel charm in the half-sun-over-waves shape (from K18), gold enamel, on a ring clipped to his bike key. Ordinary, like something from a gift shop. From S18 until the crash. |
 | `key_charm_2` | Prop | **needed** | S58 | State 2 BURNED BUT SAVED: enamel blistered and blackened on one side by the crash fire, the shape still readable. |
-| `key_charm_3` | Prop | **needed** | S64, S65, S67, S68 | State 3 HALF GONE: the burnt half of the enamel has chipped away, the top half of the gold sun remains, faded. Never removed. |
+| `key_charm_3` | Prop | **needed** | S00, S64, S65, S67, S68 | State 3 HALF GONE: the burnt half of the enamel has chipped away, the top half of the gold sun remains, faded. Never removed. |
 | `moth_small` | Prop | **needed** | S68, S69 | One small real moth (V13), dusty grey-brown. |
 | `traffic_light` | Prop | **needed** | S19 | Single traffic light (red). |
 | `wall_clock` | Prop | **needed** | S54 | Plain wall clock (its tick draws the 2nd ember bar). |
@@ -117,7 +117,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `bike:wreck` | Bike | exists | S48 | Wrecked superbike. |
 | `bike:wreck_sheeted` | Bike | exists | S52, S58 | Wreck under the dust sheet (props.sheet_over_bike), slipped corner shows the tank. |
 | `causeway_night` | Location | exists | S07, S08, S09, S11 | Causeway at night over black water. |
-| `freeway_dawn` | Location | exists | S67, S68, S69, S70 | Empty freeway to the horizon, first edge of the sun = the charm's curve. |
+| `freeway_dawn` | Location | exists | S00, S67, S68, S69, S70 | Empty freeway to the horizon, first edge of the sun = the charm's curve. |
 | `garage` | Location | exists | S52, S59, S60, S61, S62 | His garage interior, one bulb. |
 | `hospital_room` | Location | exists | S50 | White hospital room. |
 | `moth_lot` | Location | exists | S27, S47 | Empty lot, giant flame (flagged weak — upgrade the flame). |
@@ -149,7 +149,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `fx:comet` | FX | **needed** | S05 | V1 light streak writing the melody across the skyline. |
 | `fx:ember_bars` | FX | **needed** | S54, S55, S56, S59, S60, S61, S62, S65 | Small ember-orange bars born from his sounds (breath, clock, rain, heartbeat). |
 | `fx:eq_city` | FX | **needed** | S01, S03, S04, S05, S06, S16 | Buildings as EQ bars driven by audio. |
-| `fx:flat_line` | FX | **needed** | S49, S51, S53, S71 | The dead visualiser: one flat line. |
+| `fx:flat_line` | FX | **needed** | S49, S51, S53 | The dead visualiser: one flat line. |
 | `fx:glass_shards` | FX | **needed** | S48 | Crash: glass and neon shards hanging like a galaxy. |
 | `fx:glitch_clip` | FX | **needed** | S26, S29, S30, S32, S41, S46 | Red-pink clipping, glitch tearing, off-beat strobes (flash-safe). |
 | `fx:gold_flowers` | FX | **needed** | S22 | V4 flowers blooming on the visor, scattering petals. |
@@ -166,12 +166,13 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `fx:sun_matchcut` | FX | **needed** | S68, S69 | Charm curve -> sun edge match cut (same curve, same screen position). |
 | `fx:waveform_road` | FX | **needed** | S02, S12, S13, S20, S37 | Lane lines as a scrolling waveform (one wave, or two syncing). |
 | `visor_insert` | Location | **needed** | S03, S10, S22, S32 | Inside / on his visor: a curved reflection plate used for every visor ECU. |
-| `void_black` | Location | exists | S49, S71 | Pure black frame. |
+| `void_black` | Location | exists | S49 | Pure black frame. |
 
 ## Per shot
 
 | Shot | Location | Characters: outfit / pose | Bike state | Props | FX |
 |---|---|---|---|---|---|
+| S00 | freeway_dawn (exists) | — | — | key_charm_3 (**needed**)<br>bike_key (**needed**) | — |
 | S01 | city_night_aerial (needed (variant)) | — | — | — | eq_city (**needed**)<br>letterbox (**needed**) |
 | S02 | ocean_road_night (exists) | HIM: him_race (exists) / ride_arm_out (**needed**) | superbike (exists) | helmet_full_him (exists)<br>palm (exists) | waveform_road (**needed**)<br>lens_fisheye (**needed**) |
 | S03 | visor_insert (**needed**) | HIM: him_race (exists) / ride_sport (exists) | — | helmet_full_him (exists)<br>gauge_cluster (**needed**) | eq_city (**needed**) |
@@ -239,10 +240,9 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | S65 | garage_dawn (needed (variant)) | HIM: him_worn (exists) / ride_rebuild (needed (variant)) | rebuild (**needed**) | key_charm_3 (**needed**)<br>bike_key (**needed**)<br>exhaust_quiet (exists)<br>helmet_open_him (exists) | ember_bars (**needed**) |
 | S66 | causeway_dawn (needed (variant)) | HIM: him_worn (exists) / ride_rebuild (needed (variant)) | rebuild (**needed**) | lamp_post_bent (exists)<br>helmet_open_him (exists) | — |
 | S67 | freeway_dawn (exists) | HIM: him_worn (exists) / ride_rebuild (needed (variant)) | rebuild (**needed**) | helmet_open_him (exists)<br>key_charm_3 (**needed**) | — |
+| S70 | freeway_dawn (exists) | HIM: him_worn (exists) / ride_rebuild (needed (variant)) | rebuild (**needed**) | helmet_open_him (exists) | lens_fisheye (**needed**) |
 | S68 **V13** | freeway_dawn (exists) | HIM: him_worn (exists) / ride_rebuild (needed (variant)) | rebuild (**needed**) | key_charm_3 (**needed**)<br>moth_small (**needed**) | sun_matchcut (**needed**) |
 | S69 | freeway_dawn (exists) | HIM: him_worn (exists) / ride_rebuild (needed (variant)) | rebuild (**needed**) | moth_small (**needed**) | sun_matchcut (**needed**) |
-| S70 | freeway_dawn (exists) | HIM: him_worn (exists) / ride_rebuild (needed (variant)) | rebuild (**needed**) | helmet_open_him (exists) | lens_fisheye (**needed**) |
-| S71 | void_black (exists) | — | — | — | flat_line (**needed**) |
 
 ## Exists but not used by any shot
 

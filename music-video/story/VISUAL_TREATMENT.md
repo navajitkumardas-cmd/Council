@@ -27,7 +27,7 @@ See [moodboard/MOODBOARD.md](moodboard/MOODBOARD.md) for the user's references. 
 |---|---|---|
 | Vibing | Electric cyan and magenta neon, chrome highlights | Fast, free, loud |
 | Her / together | **Gold** enters, and peach and warm violet over the sea. The pillion ride (S14) is the one **golden-hour** shot: low sun half-hidden behind the skyline, riders rim-lit, sun flare in the lens | Wonder, warmth |
-| Limerence / fall | **Crimson and toxic pink** neon, deep black, white strobes | Fever, obsession |
+| Limerence / fall | **Hot magenta-pink** neon (not crimson: see the Weeknd study), deep black, white strobes (flash-safe) | Fever, obsession |
 | Hug | Warm gold, underwater teal | 3s of peace |
 | Lowest | Hospital white-grey, cold blue | Empty |
 | Rise | Grey slowly taking **ember orange** | Coming back |
@@ -69,6 +69,8 @@ Rules:
 - **The flame:** her gold, but **distorted**: too bright, flickering, tinged with crimson. It is not her; it is his fantasy of her.
 
 ## 4. Camera language
+
+> Round 12: pacing in bars, per-act grade, one key light per shot and the film-finish recipe now live in `SHOTLIST.md` (from `reports/Weeknd top videos visual study.md`).
 - **Story shots:**
   - Smooth and sliding. Low tracking alongside the bikes, wide drone-like moves over the skyline and sea, and slow push-ins on faces.
   - Handheld only in the fall.

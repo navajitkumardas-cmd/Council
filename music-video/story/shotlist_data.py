@@ -499,3 +499,121 @@ shot("S70", "A11", .5, "MCU · stick-cam front · fish-eye, slow push (ref 16, c
 shot("S71", "A11", .5, "Full frame · one clean line",
      "One clean ember line on his tempo. Title.", "void_black", fx=["fx:flat_line"],
      note="Only on-screen text: the title card.", sb="bg('black'); hline(.5,EMBER,clean=1)")
+
+
+# =====================================================================================
+# Round 12 — pacing, camera and grade from the Weeknd video study
+# (reports/Weeknd top videos visual study.md). Song not chosen yet: the section map is
+# provisional and is retimed once the track exists.
+# =====================================================================================
+ACT_INFO = {
+    # act: (song section, pacing rule, camera rule, grade)
+    "A1": ("Cold open + intro", "Open on the aftermath: one held image 1 bar, no music. Then intro rides of 1–1.5 bars.",
+           "Locked or very slow push for the cold open; smooth side tracking after.",
+           "Night. Black point ~3% soft toe; shadows cool (hue ~200°, chroma 3–5%); accents cyan/magenta city + his ember tail-light; halation 0.25."),
+    "A2": ("Verse 1", "2–4 bars per shot where possible; the drop-out (S08–S10) is the exception.",
+           "Smooth tracking beside the rider; one long ride shot (S07, 2 bars).",
+           "Night, deeper blacks (~2%); her gold is the ONLY warm saturated hue; halation 0.2."),
+    "A3": ("Chorus 1 (joy)", "½–1 bar montage, ~1 s per ride shot; vignette V3 may hold 1.5.",
+           "Parallax and slight shake; alternate low/high angles; first drop = hard size change ECU→wide (S11→S12).",
+           "Warmest act: gold + peach; golden hour in S14 (lift +0.03, softer highlights, bloom 0.3)."),
+    "A4": ("Pre-chorus", "1–2 bars; framing tightens shot by shot.",
+           "Slow push-ins (S19–S21); the eyes-only ECU reflects the key.",
+           "Half the layers; near-black with one gold point per frame; halation 0.15."),
+    "A5": ("Chorus 2 (the same chorus, now obsession)", "½–1 bar; vignette S27 may hold 2.",
+           "Least comfortable camera so far: handheld, low/high alternation, parallax; drop = ECU phone → WS petrol station on the downbeat.",
+           "Counterfeit hue = HOT MAGENTA-PINK (~330°), never his signature red; blacks crushed to ~2%; halation 0.35; gold leaks into lights."),
+    "A6": ("Verse 2", "One long side-ride (S34, 2 bars), then ½–1 bar cuts.",
+           "Long smooth tracking, then handheld when he cuts across her.",
+           "Night; her gold desaturates (−30%) in S37 and stays cooled."),
+    "A7": ("Pre-chorus 2 → drop-out", "1-bar shots; the hug is a held drop-out (~3 s of silence).",
+           "Locked off; profile and over-shoulder; no shake.",
+           "Blue hour: lift +0.04, low contrast; the hug = warm gold wash; no hard key except his headlight."),
+    "A8": ("Bridge → THE EVENT", "¼–½ bar flurry (S46–S47), then THE EVENT held 2 bars (S48), then black.",
+           "Least stable camera in the film; one slowed 'hallucination' beat; matte flickers 2.39↔16:9; the event is wide, locked and still.",
+           "Magenta-pink clipping into white (never gold, never ember); flash-safe: ≤3 full-screen flashes per second."),
+    "A9": ("Breakdown (silence)", "Holds of 1–2 bars, locked off.",
+           "Locked off, symmetric, no camera move at all.",
+           "The film's ONE near-monochrome turn: grey-blue, saturation −70%, lifted milky blacks (+0.05)."),
+    "A10": ("Build", "1–2 bars; inserts of 1 bar; each fix adds a bar of colour.",
+            "Locked inserts; slow push on the last bolt.",
+            "Colour returns bar by bar: ember amber only, from grey; blacks deepen back to ~3%."),
+    "A11": ("Final chorus → Outro", "Final chorus 1-bar rides, then ONE outro hold of 4 bars to the last note (S69).",
+            "Clean tracking; symmetric hero frame for the outro and title.",
+            "Dawn: pale blue → peach; the only gold is the sun's edge; soft highlight roll-off; halation 0.2; grain stays."),
+}
+
+# Lighting rule: each shot has one motivated hard key from an object in the story (report).
+KEY_LIGHT = {
+    "S00": "low dawn sun catching the half charm", "S01": "the single headlight on the ocean road; city glow",
+    "S02": "overhead sodium lamps sweeping past; cyan city rim", "S03": "the city's neon in his visor",
+    "S04": "red tail-lights ahead; dash glow from below", "S05": "the comet streak itself",
+    "S06": "his ember tail-light; lamps sweeping across", "S07": "the causeway lamp row",
+    "S08": "her gold tail-light in the mirror (only key)", "S09": "the one gold droplet; all else dim",
+    "S10": "the gold line across his visor", "S11": "her gold tail-light, pushed into ECU",
+    "S12": "her dash glow; city in her gold visor", "S13": "their two tail-lights, ember and gold",
+    "S14": "low sun behind the skyline (backlight)", "S15": "canopy fluorescent overhead",
+    "S16": "neon signs smearing past", "S17": "the sea of light below them",
+    "S18": "warm streetlight from the left on the charm", "S19": "the red traffic light on the charm",
+    "S20": "a gold shop sign sliding past", "S21": "a warm stripe through the visor gap",
+    "S22": "the gold flowers' own glow", "S23": "the phone's gold under-glow (only light)",
+    "S24": "canopy fluorescent; she alone in its pool", "S25": "his headlight on the dark causeway",
+    "S26": "club star flares; gold glow where her face is", "S27": "the flame (only light)",
+    "S28": "cigarette tip + magenta neon", "S29": "overpass sodium lamps + cigarette tip",
+    "S30": "gold billboards", "S31": "magenta blind-bars from the window; smoke glows gold",
+    "S32": "glitch light in the visor", "S33": "the tacho glow from below",
+    "S34": "passing lamps; the cigarette tip", "S35": "the cigarette tip in her gold visor",
+    "S36": "his headlight; the stranger's red tail-light ahead", "S37": "her own headlight, cooling",
+    "S38": "low dusk sun in the heat shimmer", "S39": "his idling headlight on the sea wall",
+    "S40": "his headlight bouncing up onto her", "S41": "engine/dash glow + glitch spike",
+    "S42": "warm gold wash with no source (the silence)", "S43": "light from the surface above",
+    "S44": "the gold wash fading", "S45": "her tail-light receding; one night flash",
+    "S46": "passing lamps strobing (flash-safe)", "S47": "the flame taking the wings",
+    "S48": "glints in the frozen shards", "S49": "none (black)",
+    "S50": "cold overcast window", "S51": "grey window, rain", "S52": "street light shrinking under the door",
+    "S53": "the flat line itself", "S54": "grey window; the ember bars", "S55": "the bare bulb above the mirror",
+    "S56": "low new-season sun", "S57": "hard sun casting his shadow", "S58": "daylight into the garage; the scorched charm catches it",
+    "S59": "the bare bulb in the mirror", "S60": "work lamp", "S61": "work lamp", "S62": "the ember bars + bulb",
+    "S63": "dawn through the open door", "S64": "a dawn beam on the charm", "S65": "his own headlamp switching on",
+    "S66": "low dawn sun", "S67": "dawn sun ahead", "S70": "dawn sun on his face", "S68": "the sun's first edge (on the charm)",
+    "S69": "the sun's edge (the only gold)",
+}
+
+CAM_OVERRIDE = {
+    "S01": "EWS · high · very slow push (intro begins on the downbeat)",
+    "S07": "WS · eye level · smooth side tracking with him (verse long shot)",
+    "S11": "MWS · low, behind her · slow push that ENDS on an ECU of her gold tail-light",
+    "S12": "DROP — hard size change to the wide dash-cam on the downbeat · 360 fish-eye on HER dash",
+    "S19": "CU · ignition · static, very slow push-in", "S20": "POV MWS · slow push-in", "S21": "ECU · eyes in the helmet aperture · slow push-in (ref 20)",
+    "S23": "ECU · static (the last held frame before chorus 2)",
+    "S24": "DROP — hard cut ECU → WS on the downbeat · locked off · same frame as S15",
+    "S26": "MS · LOW angle · handheld flash, smeared crowd (ref 13)", "S28": "MS · LOW angle · tracking · FULL FRAME",
+    "S29": "WS · HIGH angle · handheld", "S30": "WS · LOW angle · handheld · fast push", "S31": "MS · HIGH angle · static · silhouette",
+    "S33": "ECU · LOW angle · handheld · the tacho glow reflected in the charm",
+    "S34": "MS two-shot · long smooth side tracking (verse 2 long take)",
+    "S46": "MS · handheld Dutch · one SLOWED hallucination beat (sound slowed too) · matte flickers 2.39↔16:9",
+    "S48": "THE EVENT — WS · locked, wide, still · time frozen · he does not react",
+    "S69": "EWS · locked · symmetric hero frame · OUTRO HOLD to the last note · title fades in over the last bar",
+}
+
+BARS_OVERRIDE = {"S01": 1, "S07": 2, "S10": .5, "S11": 1, "S34": 2, "S35": .5, "S37": .5,
+                 "S48": 2, "S49": .5, "S51": 1.5, "S53": 1,
+                 "S54": 1, "S55": 1, "S56": 1.5, "S62": 1, "S69": 4}
+
+# cold open: aftermath first (The Hills never shows the crash, only what follows)
+shot("S00", "A1", 1, "ECU · locked · silent (COLD OPEN: the aftermath first)",
+     "Before any music: a half-gone gold charm swings on a key in dawn light. No context. Cut to black; the music starts.",
+     "freeway_dawn", props=["key_charm_3", "bike_key"],
+     note="Flash-forward to S64/S68. Plants the ending without explaining it.", sb="bg('dawn'); charm(.5,.55,3,2.4); tag('cold open')")
+S.insert(0, S.pop())
+S[:] = [s for s in S if s["id"] != "S71"]           # the outro hold on the sunrise carries the title and the clean line
+_s70 = next(s for s in S if s["id"] == "S70")      # his face before the charm → sun match cut
+S.remove(_s70)
+S.insert(next(i for i, s in enumerate(S) if s["id"] == "S68"), _s70)
+for s in S:
+    s["bars"] = BARS_OVERRIDE.get(s["id"], s["bars"])
+    s["cam"] = CAM_OVERRIDE.get(s["id"], s["cam"])
+    s["key"] = KEY_LIGHT.get(s["id"], "")
+_s69 = next(s for s in S if s["id"] == "S69")
+_s69["action"] += " Hold on the empty freeway and the gold edge: the horizon is the one clean line. Title over the last bar."
+_s69["note"] = "Outro hold (report: single hold of 4+ bars to the last note). Replaces the old S71 title card."

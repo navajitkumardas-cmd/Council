@@ -327,3 +327,25 @@ The environment session delivered the S06 ocean road (`claude/environments` 7dd4
 `tests/s06_world/s06_world_test.mp4`: R1 with the v2 performance in this world. The lamp light on the rider is synced to the real lamp positions (found from the pools on the road), and the rooftop bands pulse on the beat.
 
 **Verdict:** the world now looks natural and the hybrid holds together. Remaining weak points: the rider cel itself (one drawing; R1's bike isn't B1) and the far skyline's flat window grids. The next real upgrade is the 3D rider (paused) or more drawn poses.
+
+---
+
+## Round 12 — The Weeknd study applied to the shot list (Director)
+Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Save Your Tears, The Hills, Can't Feel My Face, I Feel It Coming).
+
+**Applied (still 71 shots, 78 bars):**
+1. **Song sections** per act (provisional until the track is chosen). Chorus 1 plays over the joy of the shared road (A3); chorus 2 plays the same music over the obsession (A5). The repeat is a visual rhyme.
+2. **Pacing:**
+   - **Cold open S00:** the aftermath first, the half charm swinging in dawn light, no music (The Hills never shows the crash).
+   - **Verses:** longer shots (S07 and S34 are 2-bar long rides).
+   - **Drops:** a hard ECU→wide size change on each downbeat (S11→S12, S23→S24).
+   - **The event:** the frozen crash S48 is held 2 bars, wide and still.
+   - **Outro:** a 4-bar hold on the sunrise (S69) with the title in the last bar. The old S71 title card is gone, because the horizon is the clean line. S70 (his face) moved before the charm→sun match cut.
+3. **Camera:** pre-chorus push-ins (S19–S21); low/high alternation through chorus 2; one slowed "hallucination" beat with the matte flickering 2.39↔16:9 (S46); a symmetric hero frame for the outro.
+4. **Lighting:** every shot names its **one motivated key light from a story object** (new *Key light* column). No fill; a travelling tight beam; lamp sweeps.
+5. **Colour:** a per-act grade plus the global **film-finish recipe** in SHOTLIST.md (black point, halation, bloom, anamorphic streaks, print tone map, grain on every frame). The counterfeit hue moves from "toxic red-pink" to **hot magenta-pink**, away from his signature red. Act 9 is the film's one near-monochrome turn.
+
+**Flag for the user (must-not-imitate):** the study lists "any bloodied, bandaged or surgically swollen face" as identifying. Ours: the moth man's wrapped face (S27, S47), the real head bandages (S50), the unwrapping (S55, approved K55). Proposed swaps, pending your decision:
+- **Moth man:** face hidden by **moth silk / a dusty cocoon hood** instead of medical bandages.
+- **S50:** arm sling + a small dressing on the brow, no face wrap.
+- **S55 (V11):** in the mirror his **reflection still wears the full-face helmet, visor down**; he reaches up and lifts the helmet off his reflection, and his own face is underneath. It keeps the face rule and rhyme E (the visor), and it's ours.
