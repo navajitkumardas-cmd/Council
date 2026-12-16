@@ -107,10 +107,10 @@ def refresh_textured():
                 nt.nodes[node + "_BASE"].outputs[0].default_value = nt.nodes[node].inputs["Color"].default_value[:]
 
 
-def window_mat(name, glass, lit_cols=("fff1c8", "9ff6ff"), lit_frac=0.3, win=(2.2, 3.4), strength=2.2, bias=0.0):
+def window_mat(name, glass, lit_cols=("fff1c8", "9ff6ff"), lit_frac=0.3, win=(2.2, 3.4), strength=2.2, bias=0.0, rim=0.6):
     """Facade material: toon glass/wall + a procedural grid of windows, a random
     share of them lit (emission). Grid in object X (along the facade) and Z."""
-    mt = T.toon(name, C(glass), gloss=0.4, rim=0.6)
+    mt = T.toon(name, C(glass), gloss=0.4, rim=rim)
     nt = mt.node_tree
     out = nt.nodes["Material Output"] if "Material Output" in nt.nodes else [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'][0]
     surf = out.inputs["Surface"].links[0].from_socket
@@ -487,16 +487,16 @@ def deco_block(name, x0, x1, y, h, col, rnd, neon=True):
     w = x1 - x0
     cx = (x0 + x1) / 2
     d = 14.0
-    mt = window_mat(f"deco_{name}", col, lit_cols=("ffe2a8", "fff1c8"), lit_frac=rnd.uniform(0.25, 0.45), win=(1.9, 3.3), strength=1.8)
+    mt = window_mat(f"deco_{name}", col, lit_cols=("ffe2a8", "fff1c8"), lit_frac=rnd.uniform(0.45, 0.65), win=(1.25, 3.3), strength=1.3, rim=0.15)
     P = [T.prim("cube", name, mt, loc=(cx, y + d / 2, h / 2), scale=(w / 2, d / 2, h / 2))]
-    led = m(f"ledge_{col}", col)
+    led = m(f"ledge_{col}", col, rim=0.15)
     for k in range(1, int(h / 3.3)):
         P.append(T.prim("cube", f"{name}_ledge{k}", led, loc=(cx, y - 0.35, k * 3.3 + 0.9), scale=(w / 2 + 0.25, 0.35, 0.12)))
     # stepped parapet + corner drum
     P.append(T.prim("cube", f"{name}_par", led, loc=(cx, y + 0.6, h + 1.0), scale=(w * 0.18, 0.6, 1.0)))
     P.append(K.lathe(f"{name}_drum", [(0.0, 0.0), (2.2, 0.0), (2.2, h + 2.5), (1.6, h + 3.2), (0.0, h + 3.2)], (x0 + 2.2, y + 2.2, 0), m(f"drum_{col}", col), segs=24, axis='Z'))
     # shopfront glow + dark frame
-    sh = emit_mat(f"shop_{name}", rnd.choice(["ffcf8a", "9ff6ff", "ff9ac8", "fff1c8"]), 1.6)
+    sh = emit_mat(f"shop_{name}", rnd.choice(["ffcf8a", "9ff6ff", "ff9ac8", "fff1c8"]), 0.55)
     P.append(T.prim("cube", f"{name}_shop", sh, loc=(cx, y - 0.05, 1.6), scale=(w / 2 - 1.0, 0.05, 1.3)))
     P.append(T.prim("cube", f"{name}_awn", m(f"awn{rnd.randint(0, 2)}", rnd.choice(["c23a5a", "2a8a8a", "d08a2a"])), loc=(cx, y - 0.9, 3.15),
                     scale=(w / 2 - 0.6, 0.9, 0.08), rot=(D(-14), 0, 0)))
