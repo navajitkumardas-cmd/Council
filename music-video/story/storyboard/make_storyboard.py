@@ -512,25 +512,30 @@ def build_ns(p):
             d.ellipse([x0 - R * .7, y0, x0 + R * .7, y0 + R * 1.1], fill=col)
         p.light(x0, y0, int(160 * s), (255, 160, 60), .9)
 
+    def spot(y, s):
+        """Round 14: the moth man's light, a pale beam from off frame left at head height."""
+        y0 = Y(y)
+        for k in range(6):
+            w = int((30 + 26 * k) * s)
+            p.light(int(X(.05 + .12 * k)), y0, w, (235, 235, 228), .55 - .07 * k)
+
     def mothman(x, y, s, burn=0):
         x0, y0 = X(x), Y(y)
-        wc = (90, 76, 60) if not burn else (255, 120, 40)
+        wc = (110, 200, 100) if not burn else (150, 90, 40)   # luna green; scorched brown
         for sgn in (-1, 1):
             d.polygon([(x0, y0 - 110 * s), (x0 + sgn * 120 * s, y0 - 170 * s), (x0 + sgn * 100 * s, y0 - 60 * s)], fill=wc)
             d.ellipse([x0 + sgn * 70 * s - 8 * s, y0 - 130 * s, x0 + sgn * 70 * s + 8 * s, y0 - 114 * s], fill=(30, 20, 10))
         if burn:
-            p.light(x0, int(y0 - 120 * s), int(110 * s), (255, 90, 30))
-        d.polygon([(x0 - 16 * s, y0 - 50 * s), (x0 + 16 * s, y0 - 50 * s), (x0 + 13 * s, y0 - 120 * s), (x0 - 13 * s, y0 - 120 * s)], fill=(30, 28, 34))
-        d.line([(x0 - 8 * s, y0 - 50 * s), (x0 - 12 * s, y0)], fill=(30, 28, 34), width=int(8 * s) + 1)
-        d.line([(x0 + 8 * s, y0 - 50 * s), (x0 + 12 * s, y0)], fill=(30, 28, 34), width=int(8 * s) + 1)
-        d.line([(x0 - 12 * s, y0 - 116 * s), (x0 - 20 * s, y0 - 70 * s), (x0 - 14 * s, y0 - 60 * s)], fill=(30, 28, 34), width=int(6 * s) + 1)
-        d.line([(x0 + 12 * s, y0 - 116 * s), (x0 + 26 * s, y0 - 120 * s), (x0 + 36 * s, y0 - 110 * s)], fill=(30, 28, 34), width=int(6 * s) + 1)
+            p.light(x0, int(y0 - 120 * s), int(110 * s), (255, 250, 235))
+        d.polygon([(x0 - 16 * s, y0 - 50 * s), (x0 + 16 * s, y0 - 50 * s), (x0 + 13 * s, y0 - 120 * s), (x0 - 13 * s, y0 - 120 * s)], outline=(236, 236, 230))
+        d.line([(x0 - 8 * s, y0 - 50 * s), (x0 - 12 * s, y0)], fill=(236, 236, 230), width=max(1, int(3 * s)))
+        d.line([(x0 + 8 * s, y0 - 50 * s), (x0 + 12 * s, y0)], fill=(236, 236, 230), width=max(1, int(3 * s)))
+        d.line([(x0 - 12 * s, y0 - 116 * s), (x0 - 20 * s, y0 - 70 * s), (x0 - 14 * s, y0 - 60 * s)], fill=(236, 236, 230), width=max(1, int(3 * s)))
+        d.line([(x0 + 12 * s, y0 - 116 * s), (x0 + 26 * s, y0 - 120 * s), (x0 + 36 * s, y0 - 110 * s)], fill=(236, 236, 230), width=max(1, int(3 * s)))
         hx, hy = x0, y0 - 136 * s
         d.ellipse([hx - 15 * s, hy - 17 * s, hx + 15 * s, hy + 17 * s], fill=(230, 222, 204))
         for k in range(4):
             d.line([(hx - 15 * s, hy - 10 * s + k * 7 * s), (hx + 15 * s, hy - 6 * s + k * 7 * s)], fill=(180, 170, 150), width=1)
-        for ex in (-6, 6):
-            d.ellipse([hx + ex * s - 2, hy - 3 * s - 2, hx + ex * s + 2, hy - 3 * s + 2], fill=GOLD)
 
     def ash(n):
         for _ in range(n):

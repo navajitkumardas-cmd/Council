@@ -120,7 +120,7 @@ Owners: **CHAR** = characters session (`lib3d/hero.py`, `characters.py`: outfits
 | `freeway_dawn` | Location | exists | S00, S67, S68, S69, S70 | Empty freeway to the horizon, first edge of the sun = the charm's curve. |
 | `garage` | Location | exists | S52, S59, S60, S61, S62 | His garage interior, one bulb. |
 | `hospital_room` | Location | exists | S50 | White hospital room. |
-| `moth_lot` | Location | exists | S27, S47 | Empty lot, giant flame (flagged weak — upgrade the flame). |
+| `moth_lot` | Location | exists | S27, S47 | Dark empty lot; ONE pale spotlight raking in from off frame left at head height (round 14: the flame is gone). |
 | `neon_street` | Location | exists | S16 | Neon pedestrian street (flagged weak in ASSETS.md — upgrade). |
 | `ocean_road_night` | Location | exists | S02, S06, S12, S13, S34, S35, S36, S37 | Palm-lined ocean road, skyline, waveform lane lines. |
 | `petrol_station_3am` | Location | exists | S15, S24 | Petrol station canopy at 3am. |

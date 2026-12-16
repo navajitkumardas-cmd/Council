@@ -1,0 +1,11 @@
+layers/
+frames/
+*.mp4
+*.jpg
+*.png
+hifi/draw/
+hifi/out/
+hifi/tex/
+hifi/frames/
+hifi/*.log
+__pycache__/

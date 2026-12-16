@@ -100,7 +100,7 @@
 | S24 | 1 | 27.5 | DROP — hard cut ECU → WS on the downbeat · locked off · same frame as S15 | 3am petrol station: her naked bike alone, an empty space beside it. She waits, helmet on her knee, then puts it on. | canopy fluorescent; she alone in its pool | petrol_station_3am | HER · her_race · sit_bike_waiting | her_naked | petrol_pump, helmet_gold_her |  | What his absence costs her. |
 | S25 | 0.5 | 28.5 | EWS · top-down | At the causeway fork he swings onto the other road, away from the ocean road. | his headlight on the dark causeway | causeway_fork_high | HIM · him_race · ride_sport | superbike | — |  |  |
 | S26 | 0.5 | 29 | MS · LOW angle · handheld flash, smeared crowd (ref 13) | A loud club, blue haze and star flares. In the blur a woman turns to look: for one frame she has a gold visor, then she is a stranger. He turns the music in his head up. | club star flares; gold glow where her face is | club_night | HIM · him_race · stand<br>X · club_crowd · stand | — | — |  | Flash test. She is everywhere (limerence). |
-| S27 | 2 | 29.5 | WS · straight on · centred · FULL FRAME | V5 THE MOTH MAN. Face wrapped in bandages, two faint gold glints for eyes, heavy dusty wings. He shuffles stiffly, a frame behind the beat, toward a giant pulsing flame. Behind him, more of him. Moth dust falls like ash. | the flame (only light) | moth_lot | MOTH · moth · zombie<br>MOTH · moth_crowd · zombie | — | — | **V5** | Never a red suit; bandages are loose cloth, not a costume (see risks). |
+| S27 | 2 | 29.5 | WS · straight on · centred · FULL FRAME | V5 THE MOTH MAN (the user's own design). A body drawn only in white line, the head wrapped in a pale cocoon, huge luna-green wings closed upright over his back. One spotlight rakes in from off frame left at his height and lands on him; he reaches both arms straight back up the beam, shuffling a frame behind the beat. Behind him, more of him, smaller, reaching for the same light. Moth dust falls; ash glows only inside the beam. | one pale spotlight from frame left at head height (only light) | moth_lot | MOTH · moth · zombie<br>MOTH · moth_crowd · zombie | — | — | **V5** | Round 14: user's painting adopted (cocoon head replaces bandages; no gold eye glints). Test: tests/v5_moth/hifi. |
 | S28 | 1 | 31.5 | MS · LOW angle · tracking · FULL FRAME | V6 SMOKE SNAKES. Smoke from his cigarette curls into snakes that wrap his arms and the bars and pull him faster. | cigarette tip + magenta neon | boulevard_night | HIM · him_race · ride_sport | superbike | cigarette | **V6** |  |
 | S29 | 1 | 32.5 | WS · HIGH angle · handheld | Street-race start under the overpass. Faceless strangers rev. He lights a cigarette under his open visor. | overpass sodium lamps + cigarette tip | race_strip_night | HIM · him_race · smoke<br>X · racers · ride_sport | superbike, racer_bikes | cigarette |  | Flash test. |
 | S30 | 1 | 33.5 | WS · LOW angle · handheld · fast push | The boulevard, but every billboard shows a gold visor glint or a half-sun; every tail-light is gold. She is everywhere. | gold billboards | boulevard_night | HIM · him_race · ride_sport | superbike, traffic | billboards |  |  |
@@ -156,7 +156,7 @@
 | # | Bars | @bar | Camera (size · angle · move) | Action | Key light | Location | Characters (outfit · pose) | Bike | Props | V | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | S46 | 0.5 | 48 | MS · handheld Dutch · one SLOWED hallucination beat (sound slowed too) · matte flickers 2.39↔16:9 | He rides angry. The visualiser clips everywhere: toxic red-pink burning out to white. | passing lamps strobing (flash-safe) | boulevard_night | HIM · him_race · ride_sport_angry | superbike | — |  | Flash test. No saturated red flashing. |
-| S47 | 1 | 48.5 | MS → CU · straight on · FULL FRAME | V9 THE WINGS BURN. The moth man reaches the flame. His wings catch fire and he falls backwards… | the flame taking the wings | moth_lot | MOTH · moth_burning · wings_burn_fall | — | — | **V9** | Match-cut on his fall into S48. |
+| S47 | 1 | 48.5 | MS → CU · straight on · FULL FRAME | V9 THE WINGS BURN. The moth man reaches the light. It flares white-hot; his wings scorch brown from the edges in, crumble to dust, and he falls backwards… | the spotlight flaring white, scorching the wings | moth_lot | MOTH · moth_burning · wings_burn_fall | — | — | **V9** | Match-cut on his fall into S48. |
 | S48 | 2 | 49.5 | THE EVENT — WS · locked, wide, still · time frozen · he does not react | …into the real crash: glass and neon shards hang in the air like a galaxy around his thrown body, then white. | glints in the frozen shards | crash_site_night | HIM · him_race · crash_tumble | wreck | — |  |  |
 | S49 | 0.5 | 51.5 | Black · one flat line | Hard cut to silence. Black. One flat line. | none (black) | void_black | — | — | — |  |  |
 
@@ -251,7 +251,7 @@ From `reports/Weeknd top videos visual study.md`. Starting values for a scene-li
 | V2 | S09 | 1.5 | V2 FROZEN SPRAY |  |
 | V3 | S17 | 1.5 | V3 ROAD TO THE SKY |  |
 | V4 | S22 | 2 | V4 HELMET GARDEN |  |
-| V5 | S27 | 2 | V5 THE MOTH MAN | moth born |
+| V5 | S27 | 2 | V5 THE MOTH MAN (the user's own design) | moth born |
 | V6 | S28 | 1 | V6 SMOKE SNAKES |  |
 | V7 | S38 | 1 | V7 MIRAGE |  |
 | V8 | S43 | 1 | V8 UNDERWATER |  |
