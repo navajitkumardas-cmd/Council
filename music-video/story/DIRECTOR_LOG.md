@@ -367,3 +367,16 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
   - `comp_hifi.py`: horizontal spotlight, the wings' own green glow, two faint copies further back (out of step), moth dust on ones, film finish.
 - **Found:** Grease Pencil ink under Cycles is shaded by the scene light, so white ink rendered at about 25% grey. Fix: render the ink alone and colour it from its alpha in the composite.
 - **Still private:** the user's painting and every render stay gitignored until the user says the public repo may show them. Only scripts are committed.
+
+### Round 16 — Act 1 on Kling (website, free credits)
+- The API key works, but the API account has no balance (error 1102), so nothing was charged. The user made Act 1 on the Kling website instead, from my 10-second, 4-clip prompt. The free web tier ran Kling 4.5 Preview at 848×480 with a "KlingAI 4.5 Preview" and "AI" watermark.
+- **Result `tests/kling_a1/out/act1_web_v1.mp4`** (local, gitignored): the cuts land exactly on the prompt's timing (2.0 / 4.5 / 7.0 s), so the beat grid holds. Shot by shot:
+  - S00 cold-open charm at dawn: works.
+  - S02 arm out on the stick cam: very close to K02.
+  - S04 POV through tail-lights on a neon boulevard: strong.
+  - S06 side profile: the best shot, and the frame to lock for RHYME A.
+- **Fixes for a v2:**
+  - The charm came out as a sculpted shell, not a flat rounded-square enamel tag, and it doesn't swing.
+  - The tiger embroidery is barely visible.
+  - The free-tier watermark rules this out as final footage; it's a pacing and mood draft.
+  - Kling also generated audio, which gets replaced by the song.
