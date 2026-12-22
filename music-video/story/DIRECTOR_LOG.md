@@ -402,3 +402,10 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 - Found: parallel renders overwrote each other's textures (grey jacket). `paint.py` now writes one texture folder per process.
 - `ride.py` re-run with the new hair: both still seat; riding stills don't use the physics yet.
 - Open: a thin nose shadow patch when a face turns towards the light; HIM's back hair stands off the nape in profile; HER hair is a little shorter than A3; jacket cloth doesn't move yet; plus the Round 18 list.
+
+### Round 20 — hair rejected, rebuilt from artist-made locks
+- User: "the hair styles are outright bad". Correct: the generated hair (Round 19) read as a cap with needles (HIM) and a helmet (HER). Lesson: don't generate hairstyles from formulas; start from artist-made locks and reshape.
+- `donor_extract.py` pulls every lock out of a CC0 VRoid sample as clean rings; `graft.py` trims, bends and places them. HIM = Sakurada Fumiriya locks (fringe shortened, tips flicked, 10 swept tufts added). HER = AvatarSample_F fringe opened at a part + Sendagaya Shino side/back locks cut to the collar with a loose wave.
+- `hair.Physics` now carries the artist's cross-sections; same demo passes (stretch 0, no blow-ups).
+- To rebuild: `python3 donor_extract.py FILE.vrm fumiriya|avf|shino` writes `src/*.npz` (gitignored).
+- Open: HER hair is a little longer and smoother than A3; HIM fringe is chunkier than A1; faces still younger/rounder than the drawings; riding stills not re-rendered with this hair.

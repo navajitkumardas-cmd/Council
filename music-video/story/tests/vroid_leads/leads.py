@@ -4,7 +4,7 @@ import sys, os, math, bpy, bmesh, numpy as np
 from PIL import Image
 from mathutils import Vector, Matrix, Quaternion
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.environ.get('VRM_ADDON', '/home/user/saturday06/VRM-Addon-for-Blender/src')]
-import paint as P, polish as Q, hair as Hr
+import paint as P, polish as Q, hair as Hr, graft as Gr
 R = math.radians
 def ss(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def imp(f):
@@ -202,12 +202,12 @@ def build(who):
         if k.name.endswith('MTH_Fun'): k.value = .62 if who == 'him' else .2
     bv = Q.world_bvh(body); ex_ = []; hs_ = .95 if who == 'him' else .98
     cols = [(38, 29, 27), (24, 18, 18), (104, 84, 74)] if who == 'him' else [(66, 45, 37), (44, 30, 26), (134, 101, 82)]
-    cm = toon('locks', P.save(Hr.texture(cols), who + '_locks'), (.50, .46, .54), -.02)
+    cm = toon('locks', P.save(Gr.texture(cols), who + '_locks'), (.50, .46, .54), -.02)
     for h_ in hair: bpy.data.objects.remove(h_)
     import mathutils.bvhtree; vv, ff = [], []
     for o_ in (face, body):
         b_ = len(vv); vv += [o_.matrix_world @ v.co for v in o_.data.vertices]; ff += [[b_ + i for i in p.vertices] for p in o_.data.polygons if o_.data.materials[p.material_index].name in ('face', 'skin')]
-    hd, hh, cp = getattr(Hr, who)(mathutils.bvhtree.BVHTree.FromPolygons(vv, ff), cm); Q.hang(hh, arm, 'J_Bip_C_Head'); Q.hang(cp, arm, 'J_Bip_C_Head'); hair = [hh, cp]
+    hd, hh, cp = getattr(Gr, who)(mathutils.bvhtree.BVHTree.FromPolygons(vv, ff), cm, np.array(arm.matrix_world @ arm.data.bones['J_Bip_C_Head'].head_local)); Q.hang(hh, arm, 'J_Bip_C_Head'); Q.hang(cp, arm, 'J_Bip_C_Head'); hair = [hh, cp]
     leather = toon('lapel', P.save(np.full((8, 8, 3), (40, 40, 46), np.uint8), 'lapel') if who == 'him' else col, cl, -.05); steel = toon('steel', P.save(np.full((8, 8, 3), (176, 178, 184), np.uint8), 'steel'), (.5, .5, .6), .2); boot = toon('boot', P.save(np.full((8, 8, 3), (44, 39, 38), np.uint8), who + '_boot'), (.45, .45, .5), .15); sole = toon('sole', P.save(np.full((8, 8, 3), (22, 20, 21), np.uint8), 'sole'), (.6, .6, .6), .1)
     inkp = toon('inkp', P.save(np.full((8, 8, 3), (12, 10, 11), np.uint8), 'inkp'), (1, 1, 1), -2); D_ = Q.drape
     def lay(n_, poly, bv_, m_, off): ex_.append(D_('collarink' if n_ == 'collarpt' else 'lapelink', Q.grow(poly, .0032), bv_, inkp, off - .0035)); return D_(n_, poly, bv_, m_, off)
@@ -249,10 +249,11 @@ def stand(arm):
         aim(arm, f'J_Bip_{s}_Shoulder', (k, 0, -.12)); aim(arm, f'J_Bip_{s}_UpperArm', (k * .30, .02, -1)); aim(arm, f'J_Bip_{s}_LowerArm', (k * .13, -.16, -1)); aim(arm, f'J_Bip_{s}_Hand', (k * .05, -.2, -1)); aim(arm, f'J_Bip_{s}_UpperLeg', (k * .07, 0, -1)); aim(arm, f'J_Bip_{s}_LowerLeg', (k * .05, .03, -1))
         for f in ('Index', 'Middle', 'Ring', 'Little'):
             for j in (1, 2, 3): pb = arm.pose.bones[f'J_Bip_{s}_{f}{j}']; pb.rotation_mode = 'XYZ'
-def shots(out, px=560):
+def shots(out, px=560, only='f q p bf bq bb'):
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 16; sc.cycles.transparent_max_bounces = 40; sc.view_settings.view_transform = 'Standard'; sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (.89, .82, .69, 1)
     cd = bpy.data.cameras.new('c'); cd.type = 'ORTHO'; c = bpy.data.objects.new('c', cd); sc.collection.objects.link(c); sc.camera = c
     for n, z, s, yaw, r in (('f', 1.60, .50, 0, (px, px)), ('q', 1.60, .50, 35, (px, px)), ('p', 1.60, .5, 90, (px, px)), ('bf', .92, 1.95, 0, (px // 2, px)), ('bq', .92, 1.95, 40, (px // 2, px)), ('bb', .92, 1.95, 180, (px // 2, px))):
+        if n not in only.split(): continue
         a = R(yaw); c.location = (6 * math.sin(a), -6 * math.cos(a), z); c.rotation_euler = (math.pi / 2, 0, a); cd.ortho_scale = s; sc.render.resolution_x, sc.render.resolution_y = r; sc.render.filepath = f'{out}_{n}.png'; bpy.ops.render.render(write_still=True)
 if __name__ == '__main__':
-    L = build(sys.argv[1]); stand(L['arm']); shots(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 560)
+    L = build(sys.argv[1]); stand(L['arm']); shots(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 560, sys.argv[4] if len(sys.argv) > 4 else 'f q p bf bq bb')

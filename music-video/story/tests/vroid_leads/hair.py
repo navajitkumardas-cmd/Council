@@ -2,7 +2,7 @@
 import math, numpy as np, bpy
 from mathutils import Vector
 import polish as Q
-R = math.radians; DATA = {}
+R = math.radians; DATA = {}; RINGS = {}
 class Head:
     def __init__(s, C, rad, whorl, bvh, tuck=0., side=0.):
         s.side = side
@@ -22,6 +22,10 @@ class Head:
             p = q; out.append(p)
             if p[2] <= zend: break
         return np.array(out)
+    def hug(s, p, gap):
+        """Lay a point on the skin itself (the scalp cap must not stand off the nape)."""
+        v = p - s.C; u = v / np.linalg.norm(v); h = s.bvh.ray_cast(Vector(s.C), Vector(u))[0]
+        return s.C + u * ((np.array(h) - s.C).dot(u) + gap) if h else p
     def gap(s, p):
         """Clearance this point already has from the skin, kept between 1 and 7 mm."""
         for g in (.007, .005, .003):
@@ -56,7 +60,7 @@ def cap(hd, line, mat):
     vs, fs, uv = [], [], []; A, S = 72, 22
     for i in range(A):
         P = hd.path(-180 + 360 * i / A, line(-180 + 360 * i / A))
-        for j in range(S + 1): p = P[int(j / S * (len(P) - 1))]; p = hd.clear(p + hd.nrm(p) * .002, .0025); v = p - hd.C; vs.append(p); uv.append((.5, .30))
+        for j in range(S + 1): p = P[int(j / S * (len(P) - 1))]; p = hd.hug(p, .004); v = p - hd.C; vs.append(p); uv.append((.5, .30))
     for i in range(A):
         for j in range(S): a, b = i * (S + 1) + j, ((i + 1) % A) * (S + 1) + j; fs.append((a, b, b + 1, a + 1))
     o = Q.obj('cap', vs, fs, mat, uv); import bmesh; bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0004); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); return o
@@ -141,9 +145,11 @@ class Physics:
         y = tf(np.linalg.inv(M1), s.x); fr = np.where((s.free > 0) & (y[:, 2] > 1.54))[0]
         for i in fr: y[i] = s.hd.clear(y[i], s.gap[i])
         s.write(y)
+    def frames(s, pts):
+        T = np.empty_like(pts)
+        for i in range(len(s.W)): a, b = s.st[i], s.st[i + 1]; T[a:b] = np.gradient(pts[a:b], axis=0)
+        T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9; n = (pts - s.hd.C) / s.hd.r ** 2; n -= T * (n * T).sum(1)[:, None]; n /= np.linalg.norm(n, axis=1)[:, None] + 1e-9; return np.stack([T, n, np.cross(T, n)], 1)
     def write(s, pts):
-        out = np.empty((len(pts) * s.K, 3), np.float32); ca, sa = np.cos(2 * np.pi * np.arange(s.K) / s.K), np.sin(2 * np.pi * np.arange(s.K) / s.K); sa = np.where(sa > 0, .42, .12) * sa
-        for i, W in enumerate(s.W):
-            a, b = s.st[i], s.st[i + 1]; P = pts[a:b]; t = s.t[a:b]; T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9; n = (P - s.hd.C) / s.hd.r ** 2; n -= T * (n * T).sum(1)[:, None]; n /= np.linalg.norm(n, axis=1)[:, None] + 1e-9; S = np.cross(T, n)
-            w = W * np.minimum(1, .55 + 1.9 * t) * np.maximum(0, 1 - t ** 2.6) ** .9 + .00015; out[a * s.K:b * s.K] = (P[:, None] + S[:, None] * (w[:, None] * ca)[..., None] + n[:, None] * (w[:, None] * sa)[..., None]).reshape(-1, 3)
-        s.o.data.vertices.foreach_set('co', out.ravel()); s.o.data.update()
+        """Carry every ring of the artist's lock with its centreline."""
+        if not hasattr(s, 'off'): s.off = np.einsum('pij,pkj->pki', s.frames(s.rest), RINGS[s.who] - s.rest[:, None])
+        s.o.data.vertices.foreach_set('co', (pts[:, None] + np.einsum('pki,pij->pkj', s.off, s.frames(pts))).astype(np.float32).ravel()); s.o.data.update()
