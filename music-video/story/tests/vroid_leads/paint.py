@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__)); KEY = os.path.join(H, '..', '..', 'keyframes')
 def lum(a): return (a[..., :3].astype(np.float32) @ np.array([.3, .59, .11], np.float32)) / 255
 def save(a, n):
-    os.makedirs(H + '/tex', exist_ok=True); p = f'{H}/tex/{n}.png'; Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(p); return p
+    d = f'{H}/tex/{os.getpid()}'; os.makedirs(d, exist_ok=True); p = f'{d}/{n}.png'; Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(p); return p      # one folder per process: parallel renders must not overwrite each other
 def ramp(L, stops):
     xs = [s[0] for s in stops]; return np.stack([np.interp(L, xs, [s[1][c] for s in stops]) for c in range(3)], -1)
 def jacket(a, who):

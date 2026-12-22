@@ -394,3 +394,11 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 - `ride.py` seats either lead on any bike with two-bone IK to the bike's grip and peg mounts. HIM on the superbike and HER on her naked bike both hold.
 - Bike faults seen in these renders (environments session): mudguards and small panels float free of the frame on both bikes; her engine, radiator box and frame do not connect.
 - Leads still open: helmets, HER hands need gloves for riding, tighter rider tuck, expressions, hug, walk.
+
+### Round 19 — new hair, and hair physics
+- User: "make it more better, specially the hair", "can add hair physics". The VRoid hair is gone. `hair.py` grows sculpted locks from the whorl over a scalp cap: HIM spiky with a broken fringe, HER layered bob with curtain bangs, streaky painted shine.
+- `hair.Physics`: each lock is a simulated chain of points (roots held by the head, fixed length, bending smoothed along the lock, collides with the skull and real face surface). Call `.step((x, y, z) wind in m/s)` once per frame at 24 fps and render on twos.
+- `hairtest.py`: 5 s demo (rest, head turn both ways, 11 m/s gust). Lock stretch 0, no blow-ups, hair settles back to its shape.
+- Found: parallel renders overwrote each other's textures (grey jacket). `paint.py` now writes one texture folder per process.
+- `ride.py` re-run with the new hair: both still seat; riding stills don't use the physics yet.
+- Open: a thin nose shadow patch when a face turns towards the light; HIM's back hair stands off the nape in profile; HER hair is a little shorter than A3; jacket cloth doesn't move yet; plus the Round 18 list.

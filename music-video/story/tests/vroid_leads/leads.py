@@ -4,7 +4,7 @@ import sys, os, math, bpy, bmesh, numpy as np
 from PIL import Image
 from mathutils import Vector, Matrix, Quaternion
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.environ.get('VRM_ADDON', '/home/user/saturday06/VRM-Addon-for-Blender/src')]
-import paint as P, polish as Q
+import paint as P, polish as Q, hair as Hr
 R = math.radians
 def ss(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def imp(f):
@@ -28,7 +28,7 @@ def warp_all(objs, arm, fn):
         bpy.ops.object.mode_set(mode='OBJECT')
 def head_warp(who, ez, ex, chin):
     """Age the face: longer, squarer jaw, shorter eye openings, lower brows."""
-    lid, jaw, wid = (.66, 1.20, .10) if who == 'him' else (.66, 1.09, 0)
+    lid, jaw, wid = (.66, 1.20, .10) if who == 'him' else (.66, 1.17, .02)
     def f(p):
         p = p.copy(); x, y, z = p.T; front = 1 - ss(y, -.045, .01); low = ss(ez - .012 - z, 0, .05) * front
         z2 = z - low * (jaw - 1) * (ez - z); x2 = x * (1 + wid * low * (1 - ss(ez - z, .085, .13) * .3))
@@ -49,12 +49,14 @@ def body_warp(who):
         return np.stack([x2 + h * (0 - x2) * (1 - hs), y2 + h * (c[1] - y2) * (1 - hs), z2 + h * (c[2] - z2) * (1 - hs)], -1)
     return f
 KEYL = Vector((-.55, -.62, .56)).normalized()
-def toon(name, path, shade, bias=0., alpha=False, soft=.03):
+def toon(name, path, shade, bias=0., alpha=False, soft=.03, occl=None):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new
     t = N('ShaderNodeTexImage'); t.image = bpy.data.images.load(path); g = N('ShaderNodeNewGeometry'); d = N('ShaderNodeVectorMath'); d.operation = 'DOT_PRODUCT'; d.inputs[1].default_value = KEYL
     r = N('ShaderNodeMapRange'); r.inputs[1].default_value = bias - soft; r.inputs[2].default_value = bias + soft; L(g.outputs['Normal'], d.inputs[0]); L(d.outputs['Value'], r.inputs[0])
     mul = N('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1; mul.inputs[7].default_value = (*shade, 1); L(t.outputs[0], mul.inputs[6])
-    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(r.outputs[0], mx.inputs[0]); L(mul.outputs[2], mx.inputs[6]); L(t.outputs[0], mx.inputs[7])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; src_ = r.outputs[0]
+    if occl: at = N('ShaderNodeAttribute'); at.attribute_name = occl; ml = N('ShaderNodeMath'); ml.operation = 'MULTIPLY'; st = N('ShaderNodeMapRange'); st.inputs[1].default_value = -.0015; st.inputs[2].default_value = .0015; L(at.outputs['Fac'], st.inputs[0]); L(st.outputs[0], ml.inputs[0]); L(r.outputs[0], ml.inputs[1]); src_ = ml.outputs[0]
+    L(src_, mx.inputs[0]); L(mul.outputs[2], mx.inputs[6]); L(t.outputs[0], mx.inputs[7])
     e = N('ShaderNodeEmission'); L(mx.outputs[2], e.inputs[0]); o = N('ShaderNodeOutputMaterial')
     if alpha: tr = N('ShaderNodeBsdfTransparent'); x = N('ShaderNodeMixShader'); L(t.outputs[1], x.inputs[0]); L(tr.outputs[0], x.inputs[1]); L(e.outputs[0], x.inputs[2]); L(x.outputs[0], o.inputs[0])
     else: L(e.outputs[0], o.inputs[0])
@@ -155,7 +157,9 @@ def build(who):
     for i in sorted({v for p in body.data.polygons if p.material_index == shi for v in p.vertices}): c = body.data.vertices[i].co; cx = math.copysign(.049, c.x); c.x = cx + (c.x - cx) * 1.14; c.z *= 1.22
     skin = np.array([226, 172, 132]) if who == 'him' else np.array([246, 212, 184]); b = np.asarray(im['Body'].convert('RGB')).astype(np.float32); bs = P.save(skin * np.clip(b / np.array([249, 232, 214]), 0, 1.03), who + '_skin')
     sk = (.72, .50, .44); cl = (.50, .50, .62) if who == 'him' else (.66, .55, .52); jp = P.jacket(im['Tops'], who)
-    M = {'Body': toon('skin', bs, sk, .12), 'Tops': toon('jacket', jp, cl, .1), 'Bottoms': toon('pants', P.pants(im['Bottoms'], who), (.52, .52, .66), .1), 'Shoes': toon('shoes', P.recolor(im['Shoes'], who + '_shoes', (60, 52, 50), 1.6, .5), (.5, .5, .55), .1)}
+    M = {'Body': toon('skin', bs, sk, .12, occl='chin'), 'Tops': toon('jacket', jp, cl, .1), 'Bottoms': toon('pants', P.pants(im['Bottoms'], who), (.52, .52, .66), .1), 'Shoes': toon('shoes', P.recolor(im['Shoes'], who + '_shoes', (60, 52, 50), 1.6, .5), (.5, .5, .55), .1)}
+    at_ = body.data.attributes.new('chin', 'FLOAT', 'POINT'); wm_ = body.matrix_world
+    for i, v in enumerate(body.data.vertices): c = wm_ @ v.co; at_.data[i].value = (1.462 + 2.6 * c.x * c.x * 3 - .10 * c.x) - c.z if abs(c.x) < .14 and c.z > 1.3 else 1
     for s in body.material_slots: s.material = M[s.material.name.split('_')[3]]
     if who == 'him':
         body.data.materials.append(toon('glove', P.save(np.full((8, 8, 3), (38, 36, 40), np.uint8), 'glove'), cl, .15)); q = len(body.data.materials) - 1
@@ -195,11 +199,15 @@ def build(who):
             c[ii] = q
         kb.foreach_set('co', c.ravel())
     for k in face.data.shape_keys.key_blocks:
-        if k.name.endswith('MTH_Fun'): k.value = .4 if who == 'him' else .22
+        if k.name.endswith('MTH_Fun'): k.value = .62 if who == 'him' else .2
     bv = Q.world_bvh(body); ex_ = []; hs_ = .95 if who == 'him' else .98
-    grad = np.linspace(0, 1, 128)[:, None, None]; g3 = np.array([[(26, 19, 18), (38, 28, 25), (92, 72, 60)], [(46, 31, 26), (64, 43, 35), (112, 82, 66)]][who == 'her'], float)
-    tx = np.where(grad < .30, g3[1], np.where(grad < .40, g3[2], g3[1])); tx = np.where(grad > .8, g3[0], tx); cm = toon('clump', P.save(np.broadcast_to(tx, (128, 16, 3)), who + '_clump'), (.55, .5, .56), .02)
-    hh = (Q.him_hair if who == 'him' else Q.her_hair)(cm, [Q.world_bvh(face)]); Q.hang(hh, arm, 'J_Bip_C_Head'); hair.append(hh)
+    cols = [(38, 29, 27), (24, 18, 18), (104, 84, 74)] if who == 'him' else [(66, 45, 37), (44, 30, 26), (134, 101, 82)]
+    cm = toon('locks', P.save(Hr.texture(cols), who + '_locks'), (.50, .46, .54), -.02)
+    for h_ in hair: bpy.data.objects.remove(h_)
+    import mathutils.bvhtree; vv, ff = [], []
+    for o_ in (face, body):
+        b_ = len(vv); vv += [o_.matrix_world @ v.co for v in o_.data.vertices]; ff += [[b_ + i for i in p.vertices] for p in o_.data.polygons if o_.data.materials[p.material_index].name in ('face', 'skin')]
+    hd, hh, cp = getattr(Hr, who)(mathutils.bvhtree.BVHTree.FromPolygons(vv, ff), cm); Q.hang(hh, arm, 'J_Bip_C_Head'); Q.hang(cp, arm, 'J_Bip_C_Head'); hair = [hh, cp]
     leather = toon('lapel', P.save(np.full((8, 8, 3), (40, 40, 46), np.uint8), 'lapel') if who == 'him' else col, cl, -.05); steel = toon('steel', P.save(np.full((8, 8, 3), (176, 178, 184), np.uint8), 'steel'), (.5, .5, .6), .2); boot = toon('boot', P.save(np.full((8, 8, 3), (44, 39, 38), np.uint8), who + '_boot'), (.45, .45, .5), .15); sole = toon('sole', P.save(np.full((8, 8, 3), (22, 20, 21), np.uint8), 'sole'), (.6, .6, .6), .1)
     inkp = toon('inkp', P.save(np.full((8, 8, 3), (12, 10, 11), np.uint8), 'inkp'), (1, 1, 1), -2); D_ = Q.drape
     def lay(n_, poly, bv_, m_, off): ex_.append(D_('collarink' if n_ == 'collarpt' else 'lapelink', Q.grow(poly, .0032), bv_, inkp, off - .0035)); return D_(n_, poly, bv_, m_, off)
@@ -219,8 +227,9 @@ def build(who):
     if who == 'her':
         band = [(.075 * math.sin(R(a)), .012 - .080 * math.cos(R(a)) if False else .012 + .078 * math.cos(R(a)), 1.452 - .034 * (abs(a) / 125) ** 2) for a in range(-125, 126, 12)]; b_ = Q.ring(band, .0085, sole, 'band'); Q.hang(b_, arm, 'J_Bip_C_UpperChest'); ex_.append(b_)
     ik = ink()
-    for o, w in ((body, .0032), (co, .003)) + tuple((e, .0022) for e in ex_ if 'ink' not in e.name) + tuple((h, .0016) for h in hair):
+    for o, w in ((body, .0032), (co, .003)) + tuple((e, .0022) for e in ex_ if 'ink' not in e.name) + ((hh, .0021), (cp, .0012)):
         o.data.materials.append(ik); md = o.modifiers.new('ink', 'SOLIDIFY'); md.thickness = w; md.offset = 1; md.use_flip_normals = True; md.use_rim = False; md.material_offset = 99
+        if o is hh: md.vertex_group = 'inkw'; md.thickness_vertex_group = .12
     f2 = split(face, lambda i: 'face' in (face.material_slots[i].material.name if False else face.data.materials[i].name) and face.data.materials[i].name == 'face') if False else None
     # face hull: only the skin gets a line
     si = next(i for i, s in enumerate(face.material_slots) if s.material.name == 'face'); vg = face.vertex_groups.new(name='inkface'); vg.add(sorted({v for p in face.data.polygons if p.material_index == si for v in p.vertices}), 1, 'REPLACE')
