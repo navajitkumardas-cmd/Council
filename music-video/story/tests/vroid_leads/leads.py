@@ -4,7 +4,7 @@ import sys, os, math, bpy, bmesh, numpy as np
 from PIL import Image
 from mathutils import Vector, Matrix, Quaternion
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.environ.get('VRM_ADDON', '/home/user/saturday06/VRM-Addon-for-Blender/src')]
-import paint as P
+import paint as P, polish as Q
 R = math.radians
 def ss(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def imp(f):
@@ -28,7 +28,7 @@ def warp_all(objs, arm, fn):
         bpy.ops.object.mode_set(mode='OBJECT')
 def head_warp(who, ez, ex, chin):
     """Age the face: longer, squarer jaw, shorter eye openings, lower brows."""
-    lid, jaw, wid = (.66, 1.20, .10) if who == 'him' else (.74, 1.09, 0)
+    lid, jaw, wid = (.66, 1.20, .10) if who == 'him' else (.66, 1.09, 0)
     def f(p):
         p = p.copy(); x, y, z = p.T; front = 1 - ss(y, -.045, .01); low = ss(ez - .012 - z, 0, .05) * front
         z2 = z - low * (jaw - 1) * (ez - z); x2 = x * (1 + wid * low * (1 - ss(ez - z, .085, .13) * .3))
@@ -76,7 +76,7 @@ def collar(who, arm, mat_col, hz):
     for j, (rx, ry, z, tip) in enumerate(rows):
         for i in range(n + 1):
             a = R(-90 + 26 + (360 - 52) * i / n); e = min(i, n - i) / n; pt = max(0, 1 - e * 5)
-            vs.append((rx * w * math.cos(a) * (1 + .5 * tip * pt), .012 + ry * w * math.sin(a) * (1 + .22 * tip * pt), z - tip * pt * (.085 if him else .06) - (0 if tip else pt * .012)))
+            vs.append((rx * w * math.cos(a) * (1 + .05 * tip * pt), .012 + ry * w * math.sin(a) * (1 + .22 * tip * pt), z - tip * pt * .02 - (0 if tip else pt * .012)))
     for j in range(len(rows) - 1):
         for i in range(n): a = j * (n + 1) + i; fs.append((a, a + 1, a + n + 2, a + n + 1))
     me = bpy.data.meshes.new('collar'); me.from_pydata(vs, [], fs); o = bpy.data.objects.new('collar', me); bpy.context.scene.collection.objects.link(o)
@@ -116,11 +116,14 @@ def build(who):
         bmesh.ops.delete(bm, geom=dead, context='VERTS'); bm.to_mesh(o.data); bm.free(); return len(dead)
     if who == 'him':
         print('ahoge', islands(hair[0], lambda c, m: c[:, 2].max() > 1.795 or (np.ptp(c[:, 0]) < .1 and c[:, 2].min() > 1.74)))
+        fringe = lambda c, m: c[:, 1].max() > .085 and np.abs(c[:, 0]).max() < .105 and c[:, 2].min() < 1.70 and c[:, 1].min() > -.02
+        print('fringe', islands(hair[0], fringe))
         def crop(p):
             p = p.copy(); fr = (1 - ss(p[:, 1], -.085, -.045)); d = np.maximum(0, 1.685 - p[:, 2]); p[:, 2] += fr * d * .48; p[:, 0] += fr * d * .35 * np.sin(p[:, 0] * 60 + .8); return p
         warp_all(hair, None, crop)
     else:
         print('clip', islands(hair[0], lambda c, m: 1 in m))
+        print('fringe', islands(hair[0], lambda c, m: c[:, 1].max() > .070 and np.abs(c[:, 0]).max() < .085 and c[:, 1].min() > -.03))
         def part(p):
             p = p.copy(); x, y, z = p.T; fr = 1 - ss(y, -.075, -.03); d = np.maximum(0, 1.715 - z); s_ = np.sign(x - .006); far = np.exp(-((x - .006) / .05) ** 2)
             p[:, 0] += fr * s_ * np.minimum(d, .12) * .42 * far; p[:, 2] += fr * d * .42 * np.exp(-((x - .012) / .042) ** 2); low = np.maximum(0, 1.60 - z)
@@ -140,20 +143,23 @@ def build(who):
     for i in tv:                                        # cropped jacket, closer at the hem
         c = body.data.vertices[i].co; low = float(ss(1.2 - c.z, 0, .3))
         if abs(c.x) < .2 and c.z < 1.2: k = 1 - (.10 if who == 'him' else .02) * low; c.x *= k; c.y *= k; c.z = 1.2 - (1.2 - c.z) * cut
-    gl = body.data.materials.__len__(); hand = [p for p in body.data.polygons if p.material_index == next(i for i, s in enumerate(body.material_slots) if 'Body' in s.material.name) and min(abs(body.data.vertices[v].co.x) for v in p.vertices) > .585]
+    gl = body.data.materials.__len__(); hand = [p.index for p in body.data.polygons if p.material_index == next(i for i, s in enumerate(body.material_slots) if 'Body' in s.material.name) and min(abs(body.data.vertices[v].co.x) for v in p.vertices) > .585]
     warp_all([body, face] + hair, arm, body_warp(who))
     if who == 'her':                                   # straighter, looser jeans
         ti = next(i for i, s in enumerate(body.material_slots) if 'Bottoms' in s.material.name); vs = sorted({v for p in body.data.polygons if p.material_index == ti for v in p.vertices})
         for v in vs:
             c = body.data.vertices[v].co; cx = math.copysign(.066, c.x); k = 1 + .32 * float(ss(1.0 - c.z, .1, .35))
+            if c.z < .34: k *= .62 + .38 * float(ss(c.z, .27, .34))
             if c.z < .95: c.x = cx + (c.x - cx) * k; c.y *= k
+    shi = next(i for i, s in enumerate(body.material_slots) if 'Shoes' in s.material.name)
+    for i in sorted({v for p in body.data.polygons if p.material_index == shi for v in p.vertices}): c = body.data.vertices[i].co; cx = math.copysign(.049, c.x); c.x = cx + (c.x - cx) * 1.14; c.z *= 1.22
     skin = np.array([226, 172, 132]) if who == 'him' else np.array([246, 212, 184]); b = np.asarray(im['Body'].convert('RGB')).astype(np.float32); bs = P.save(skin * np.clip(b / np.array([249, 232, 214]), 0, 1.03), who + '_skin')
     sk = (.72, .50, .44); cl = (.50, .50, .62) if who == 'him' else (.66, .55, .52); jp = P.jacket(im['Tops'], who)
     M = {'Body': toon('skin', bs, sk, .12), 'Tops': toon('jacket', jp, cl, .1), 'Bottoms': toon('pants', P.pants(im['Bottoms'], who), (.52, .52, .66), .1), 'Shoes': toon('shoes', P.recolor(im['Shoes'], who + '_shoes', (60, 52, 50), 1.6, .5), (.5, .5, .55), .1)}
     for s in body.material_slots: s.material = M[s.material.name.split('_')[3]]
     if who == 'him':
         body.data.materials.append(toon('glove', P.save(np.full((8, 8, 3), (38, 36, 40), np.uint8), 'glove'), cl, .15)); q = len(body.data.materials) - 1
-        for p in hand: p.material_index = q
+        for p in hand: body.data.polygons[p].material_index = q
     brown = (64, 40, 28)
     for s in face.material_slots:
         n = s.material.name; k = n.split('_')[3]; i = fi[n]
@@ -168,10 +174,52 @@ def build(who):
         c = P.ramp(L, [(0, (26, 19, 18)), (.55, (36, 26, 24)), (.8, (46, 34, 30)), (.93, (88, 68, 58)), (1, (96, 74, 62))] if who == 'him' else [(0, (46, 31, 26)), (.45, (58, 39, 32)), (.8, (64, 43, 35)), (.94, (104, 75, 60)), (1, (112, 82, 66))])
         al = np.asarray(i.convert('RGBA'))[..., 3:]; s.material = toon(f'hair{q}', P.save(np.dstack([c, al]), f'{who}_hair{q}'), (.55, .5, .56), .05, True)
     col = P.save(np.full((8, 8, 3), (34, 35, 41) if who == 'him' else (238, 224, 196), np.uint8), who + '_collar'); co = collar(who, arm, toon('collar', col, cl, .12), 0)
-    if who == 'him':                                   # stronger brows
-        pass
+    bi_ = next(i for i, s in enumerate(body.data.materials) if s.name == 'skin'); body.data.materials.append(toon('under', col, cl, .12)); un = len(body.data.materials) - 1; wm_ = body.matrix_world
+    for p in body.data.polygons:                       # skin that the jacket should cover never shows, however he bends
+        c_ = wm_ @ p.center
+        if p.material_index == bi_ and 1.0 < c_.z < 1.475 and (abs(c_.x) > .088 or c_.y > .035) and abs(c_.x) < .56 and not (abs(c_.x) < .07 and c_.z > 1.44): p.material_index = un
+    eb = {s.material.name: i for i, s in enumerate(face.material_slots)}; mw = np.array(face.matrix_world)
+    def pick(n): return sorted({v for p in face.data.polygons if p.material_index == eb[n] for v in p.vertices})
+    kbs = [face.data.vertices] + [k.data for k in face.data.shape_keys.key_blocks]; bi = pick('FaceBrow'); ii = sorted(set(pick('EyeIris')) | set(pick('EyeHighlight')))
+    uvb = {}; ul = face.data.uv_layers.active.data
+    for p in face.data.polygons:
+        if p.material_index == eb['FaceBrow']:
+            for l_ in p.loop_indices: uvb[face.data.loops[l_].vertex_index] = ul[l_].uv.y
+    bz = np.array([uvb[v] for v in bi]); bz = (bz - bz.mean()) / (np.ptp(bz) + 1e-6)
+    for kb in kbs:
+        c = np.zeros(len(kb) * 3, np.float32); kb.foreach_get('co', c); c = c.reshape(-1, 3); q = c[bi]
+        q[:, 2] += bz * (.0085 if who == 'him' else .001); q[:, 1] += .0012; c[bi] = q
+        if who == 'her':
+            q = c[ii]; sg = np.sign(q[:, 0])
+            for k in (-1, 1): m_ = sg == k; o_ = (q[m_].min(0) + q[m_].max(0)) / 2; q[m_] = o_ + (q[m_] - o_) * [.88, 1, .88]
+            c[ii] = q
+        kb.foreach_set('co', c.ravel())
+    for k in face.data.shape_keys.key_blocks:
+        if k.name.endswith('MTH_Fun'): k.value = .4 if who == 'him' else .22
+    bv = Q.world_bvh(body); ex_ = []; hs_ = .95 if who == 'him' else .98
+    grad = np.linspace(0, 1, 128)[:, None, None]; g3 = np.array([[(26, 19, 18), (38, 28, 25), (92, 72, 60)], [(46, 31, 26), (64, 43, 35), (112, 82, 66)]][who == 'her'], float)
+    tx = np.where(grad < .30, g3[1], np.where(grad < .40, g3[2], g3[1])); tx = np.where(grad > .8, g3[0], tx); cm = toon('clump', P.save(np.broadcast_to(tx, (128, 16, 3)), who + '_clump'), (.55, .5, .56), .02)
+    hh = (Q.him_hair if who == 'him' else Q.her_hair)(cm, [Q.world_bvh(face)]); Q.hang(hh, arm, 'J_Bip_C_Head'); hair.append(hh)
+    leather = toon('lapel', P.save(np.full((8, 8, 3), (40, 40, 46), np.uint8), 'lapel') if who == 'him' else col, cl, -.05); steel = toon('steel', P.save(np.full((8, 8, 3), (176, 178, 184), np.uint8), 'steel'), (.5, .5, .6), .2); boot = toon('boot', P.save(np.full((8, 8, 3), (44, 39, 38), np.uint8), who + '_boot'), (.45, .45, .5), .15); sole = toon('sole', P.save(np.full((8, 8, 3), (22, 20, 21), np.uint8), 'sole'), (.6, .6, .6), .1)
+    inkp = toon('inkp', P.save(np.full((8, 8, 3), (12, 10, 11), np.uint8), 'inkp'), (1, 1, 1), -2); D_ = Q.drape
+    def lay(n_, poly, bv_, m_, off): ex_.append(D_('collarink' if n_ == 'collarpt' else 'lapelink', Q.grow(poly, .0032), bv_, inkp, off - .0035)); return D_(n_, poly, bv_, m_, off)
+    for k in (-1, 1):
+        if who == 'him':
+            ex_ += [lay('lapel', [(k * x, z) for x, z in ((.050, 1.462), (.118, 1.462), (.162, 1.402), (.128, 1.378), (.158, 1.345), (.050, 1.205))], bv, leather, .016), lay('collarpt', [(k * x, z) for x, z in ((.046, 1.480), (.100, 1.486), (.150, 1.420), (.085, 1.402))], bv, leather, .027)]
+            for x, z in ((.132, 1.420), (.138, 1.352)): h_ = bv.ray_cast(Vector((k * x, -.6, z)), Vector((0, 1, 0)))[0]; ex_.append(Q.ring([(k * x, h_.y - .019, z), (k * x, h_.y - .010, z)], .0052, steel, 'stud'))
+        else:
+            ex_.append(lay('collarpt', [(k * x, z) for x, z in ((.040, 1.474), (.098, 1.478), (.160, 1.392), (.066, 1.378))], bv, toon('flower%d' % k, P.flower(k), cl, -.05), .016))
+            A_, B_ = Vector((k * .050, -.050, 1.452)), Vector((k * .076, -.088, 1.440)); black = toon('cup', P.save(np.full((8, 8, 3), (46, 45, 50), np.uint8), 'cup'), (.5, .5, .6), .25); ex_ += [Q.ring([A_, A_.lerp(B_, .45)], .026, sole, 'pad', 20), Q.ring([A_.lerp(B_, .45), A_.lerp(B_, .9), B_], [.029, .029, .023], black, 'cup', 20)]
+        fx = k * (.049 * (1 if who == 'him' else .95)); top = .30 if who == 'her' else .17; rr = .060 if who == 'him' else .064
+        ex_.append(Q.loft('shaft', [(fx, .030, .05, .046, .056), (fx, .030, .10, .047, .054), (fx, .028, .16, .052, .056)] + ([(fx, .022, .24, rr, .066), (fx, .020, top, rr + .004, .070), (fx, .020, top + .006, rr - .004, .062)] if who == 'her' else [(fx, .026, top, .053, .057)]), boot))
+        ex_.append(Q.loft('strap', [(fx, .026, .118, .050, .058), (fx, .026, .121, .055, .063), (fx, .026, .139, .056, .064), (fx, .026, .142, .051, .059)], sole)); ex_.append(Q.loft('sole', [(fx, -.040, -.002, .052, .132), (fx, -.040, .020, .054, .134), (fx, -.040, .024, .046, .126)], sole, 28))
+        for o_ in ex_[-3:]: Q.hang(o_, arm, f'J_Bip_{"L" if k > 0 else "R"}_Foot')
+        for o_ in ex_[:]:
+            if not o_.vertex_groups: Q.hang(o_, arm, None if o_.name.startswith(('lapel', 'collarpt', 'collarink', 'stud')) else 'J_Bip_C_UpperChest', body)
+    if who == 'her':
+        band = [(.075 * math.sin(R(a)), .012 - .080 * math.cos(R(a)) if False else .012 + .078 * math.cos(R(a)), 1.452 - .034 * (abs(a) / 125) ** 2) for a in range(-125, 126, 12)]; b_ = Q.ring(band, .0085, sole, 'band'); Q.hang(b_, arm, 'J_Bip_C_UpperChest'); ex_.append(b_)
     ik = ink()
-    for o, w in ((body, .0032), (co, .003)) + tuple((h, .0016) for h in hair):
+    for o, w in ((body, .0032), (co, .003)) + tuple((e, .0022) for e in ex_ if 'ink' not in e.name) + tuple((h, .0016) for h in hair):
         o.data.materials.append(ik); md = o.modifiers.new('ink', 'SOLIDIFY'); md.thickness = w; md.offset = 1; md.use_flip_normals = True; md.use_rim = False; md.material_offset = 99
     f2 = split(face, lambda i: 'face' in (face.material_slots[i].material.name if False else face.data.materials[i].name) and face.data.materials[i].name == 'face') if False else None
     # face hull: only the skin gets a line

@@ -388,3 +388,9 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 - **Do not use Mazat** (maravillalabs/mazat): MIT-labelled, but it ships what look like VRoid Studio's internal asset files.
 - Open: HIM's hair needs taller, spikier clumps, thicker brows and the half smile; biker lapels are too wide and flat; HER fringe is still blunt, eyes a little large, headphones and collar flowers missing; both need real boots. Not tested yet: riding, hugging, expressions.
 - Research notes: `research_notes/Anime human characters for Claude/`.
+
+### Round 18 — leads approved for polish, first riding test
+- The user approved the VRoid leads ("Yes, polish them"). Added in `tests/vroid_leads/polish.py`: hand-placed hair clumps (HIM spiky, HER parted fringe), heavier brows and a slight smile for HIM, biker lapels with ink edges, boots, HER flower collar and headphones.
+- `ride.py` seats either lead on any bike with two-bone IK to the bike's grip and peg mounts. HIM on the superbike and HER on her naked bike both hold.
+- Bike faults seen in these renders (environments session): mudguards and small panels float free of the frame on both bikes; her engine, radiator box and frame do not connect.
+- Leads still open: helmets, HER hands need gloves for riding, tighter rider tuck, expressions, hug, walk.

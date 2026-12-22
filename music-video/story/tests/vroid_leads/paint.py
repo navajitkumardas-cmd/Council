@@ -43,9 +43,6 @@ def jacket(a, who):
         d.line(zp, fill=(150, 152, 158) if who == 'him' else (120, 96, 74), width=16); d.line(zp, fill=line, width=6)
         lap = [(cx + s * 130, top), (cx + s * 100, 1370), (cx + s * 262, 1225), (cx + s * 226, 1168), (cx + s * 300, 1120), (cx + s * 262, top)]
         if who == 'him':
-            tint(lap, (40, 41, 48)); d.line(lap + [lap[0]], fill=line, width=9, joint='curve')
-            d.line([(cx + s * 172, top + 40), (cx + s * 146, 1240)], fill=(96, 98, 106), width=7)
-            for q in ((cx + s * 238, 1212), (cx + s * 274, 1118)): d.ellipse([q[0] - 13, q[1] - 13, q[0] + 13, q[1] + 13], fill=(196, 199, 204), outline=line, width=3)
             d.line([(cx + s * 230, 1560), (cx + s * 330, 1500)], fill=(160, 163, 170), width=12)
         else: d.line([(cx + s * 240, 1600), (cx + s * 330, 1700)], fill=trim, width=20)
     out = np.asarray(im).copy()
@@ -60,8 +57,8 @@ def jacket(a, who):
     return save(out, who + '_jacket')
 def pants(a, who):
     a = np.asarray(a.convert('RGBA')).copy(); L = cv2.bilateralFilter(lum(a), 7, .05, 7); n = L - cv2.GaussianBlur(L, (0, 0), 40); n /= n.std() + 1e-6
-    st = [(-1.4, (20, 24, 38)), (-.4, (34, 40, 58)), (.5, (44, 52, 74)), (1.2, (72, 84, 110))] if who == 'him' else [(-1.4, (70, 94, 124)), (-.4, (104, 134, 166)), (.5, (128, 160, 192)), (1.3, (168, 196, 220))]
-    c = ramp(n, st); belt = 115; c = np.where((np.arange(1024)[:, None, None] > 850) & (who == 'her'), ramp(n, [(-1, (22, 20, 21)), (.6, (40, 37, 38)), (1.2, (92, 90, 92))]), c); c[:belt] = c[:belt] * (.35 if who == 'him' else 1); a[..., :3] = np.clip(c, 0, 255); return save(a, who + '_pants')
+    st = [(-1.4, (20, 23, 31)), (-.4, (34, 38, 49)), (.5, (44, 49, 62)), (1.2, (74, 81, 96))] if who == 'him' else [(-1.4, (70, 94, 124)), (-.4, (104, 134, 166)), (.5, (128, 160, 192)), (1.3, (168, 196, 220))]
+    c = ramp(n, st); belt = 115;  c[:belt] = c[:belt] * (.35 if who == 'him' else 1); a[..., :3] = np.clip(c, 0, 255); return save(a, who + '_pants')
 def face(a, who):
     a = np.asarray(a.convert('RGB')).astype(np.float32); g = a / np.array([249, 232, 214]); tone = np.array([226, 172, 132]) if who == 'him' else np.array([246, 212, 184])
     flat = np.clip(cv2.GaussianBlur(g, (0, 0), 3), 0, 1.05); o = tone * (g * .55 + .45 * np.clip(g / (flat + 1e-3), .3, 1.05)); im = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA')
@@ -78,3 +75,12 @@ def recolor(a, n, col, gain=1., floor=0.):
 def brow(a, who):
     a = np.asarray(a.convert('RGBA')).copy(); al = a[..., 3]; k = np.ones((15, 9) if who == 'him' else (5, 5), np.uint8); al = cv2.dilate(np.where(al > 60, 255, al).astype(np.uint8), k)
     a[..., :3] = (36, 24, 20) if who == 'him' else (70, 46, 36); a[..., 3] = cv2.GaussianBlur(al, (0, 0), 1.2); return save(a, who + '_brow')
+def flower(k):
+    """Gold chrysanthemum stitched on her cream collar point (A3)."""
+    im = Image.new('RGB', (512, 512), (238, 224, 196)); d = ImageDraw.Draw(im); X = lambda u: u if k > 0 else 512 - u
+    for ang, L in ((200, 120), (250, 130), (310, 90)):
+        a = np.radians(ang); d.line([(X(265), 330), (X(265 + L * np.cos(a)), 330 - L * np.sin(a))], fill=(104, 104, 56), width=9)
+        for t in (.55, .85): q = (X(265 + L * t * np.cos(a)), 330 - L * t * np.sin(a)); d.ellipse([q[0] - 16, q[1] - 9, q[0] + 16, q[1] + 9], fill=(118, 116, 62))
+    for n, r0, c in ((16, 78, (196, 136, 34)), (14, 58, (222, 166, 52)), (10, 36, (240, 192, 84))):
+        for i in range(n): a = 2 * np.pi * i / n; q = (X(265) + r0 * .62 * np.cos(a), 300 + r0 * .62 * np.sin(a)); w = r0 * .3; d.ellipse([q[0] - w, q[1] - w, q[0] + w, q[1] + w], fill=c, outline=(120, 74, 20), width=3)
+    d.ellipse([X(265) - 15, 285, X(265) + 15, 315], fill=(150, 92, 26)); return save(np.asarray(im), 'flower%d' % (k > 0))
