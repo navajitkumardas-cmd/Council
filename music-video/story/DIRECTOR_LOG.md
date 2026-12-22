@@ -380,3 +380,11 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
   - The tiger embroidery is barely visible.
   - The free-tier watermark rules this out as final footage; it's a pacing and mood draft.
   - Kling also generated audio, which gets replaced by the song.
+
+### Round 17 — new leads on VRoid bases
+- The user rejected lemo-opuscar's flat vector look for people and asked for research on human models, then for a VRoid test.
+- **Test `story/tests/vroid_leads/`:** `leads.py` builds HIM and HER on VRoid's own CC0 sample models (HairSample_Male, AvatarSample_D; OpenGameArt "VRoid Studio CC0 models"). Aged-up proportions, repainted jackets and jeans, the user's A1 tiger on the back, two-tone shading with no cast shadows, ink hulls. Both leads share one skeleton and keep the VRoid face shapes (42-55 per head).
+- Models, textures and renders are gitignored. To rebuild: put both .vrm files in `src/`, clone saturday06/VRM-Addon-for-Blender, set `VRM_ADDON` to its `src`.
+- **Do not use Mazat** (maravillalabs/mazat): MIT-labelled, but it ships what look like VRoid Studio's internal asset files.
+- Open: HIM's hair needs taller, spikier clumps, thicker brows and the half smile; biker lapels are too wide and flat; HER fringe is still blunt, eyes a little large, headphones and collar flowers missing; both need real boots. Not tested yet: riding, hugging, expressions.
+- Research notes: `research_notes/Anime human characters for Claude/`.
