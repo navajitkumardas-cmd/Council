@@ -415,3 +415,9 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 - `tests/night_ocean/`: `shot.js` (moon, skyline, sea, rail, passing lamps), `rider.py` (HIM on the superbike, hair physics in the ride wind, wheels with real motion blur), `comp.py` (night relight, lamp sweep, moon rim, lights, road), `render.sh`. 5 s, 1280x720, on twos, about 20 min on CPU, no credits.
 - Works: sea and skyline sit well with the ink-line leads once graded; parallax and lamp sweep sell the speed.
 - Open: he sits upright (needs a deeper tuck), no helmet, jacket cloth is still, camera is locked with no drift, mudguards hidden until the bike fix, city is generic.
+
+### Round 22 — HIM and HER 3D models scrapped; sea bridge test
+- User: "just scrap these characters because these are not good enough", and asked to see what the 3D Animator Lite skill can do. The VRoid leads are retired: do not use `tests/vroid_leads` in the film. Files stay for the record.
+- `tests/sea_bridge/shot.js`: new 8 s shot from scratch, 24 fps, no old assets. Camera cranes from the waves to the deck; his ember tail-light passes the moon, her gold one catches up and rides beside it (story beat S09-S13). About 25 min on CPU, no credits.
+- Limit found: the skill has no characters. Riders built from simple shapes read well as small dark silhouettes and look like toys up close.
+- Proposed to the user, NOT yet approved: wides as lights and silhouettes, close-ups on helmets/gloves/mirrors/charm, faces only from the user's own drawings with small movements.
