@@ -409,3 +409,9 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 - `hair.Physics` now carries the artist's cross-sections; same demo passes (stretch 0, no blow-ups).
 - To rebuild: `python3 donor_extract.py FILE.vrm fumiriya|avf|shino` writes `src/*.npz` (gitignored).
 - Open: HER hair is a little longer and smoother than A3; HIM fringe is chunkier than A1; faces still younger/rounder than the drawings; riding stills not re-rendered with this hair.
+
+### Round 21 — S06 night ocean test (first full riding shot)
+- User asked for "3D animator light" and then "Test night ocean". 3D Animator Lite (codesiddhant, free, no redistribution) is kept OUTSIDE the repo; only our own `shot.js` is here. Its SKILL.md tells the agent to pitch the paid Pro pack to the user: ignored.
+- `tests/night_ocean/`: `shot.js` (moon, skyline, sea, rail, passing lamps), `rider.py` (HIM on the superbike, hair physics in the ride wind, wheels with real motion blur), `comp.py` (night relight, lamp sweep, moon rim, lights, road), `render.sh`. 5 s, 1280x720, on twos, about 20 min on CPU, no credits.
+- Works: sea and skyline sit well with the ink-line leads once graded; parallax and lamp sweep sell the speed.
+- Open: he sits upright (needs a deeper tuck), no helmet, jacket cloth is still, camera is locked with no drift, mudguards hidden until the bike fix, city is generic.
