@@ -438,3 +438,11 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 ### Round 25 — pose prompts
 - User chose "Write pose prompts". `POSE_PROMPTS.md` (built by `POSE_PROMPTS.py`): ten complete prompts on flat green so `cut.py` can lift them cleanly. Order: HIM riding, HER riding, last hug (plus a second picture with his arms closed), a four-pose walk, two expression sheets, arm out, helmet off, waiting on her bike, rebuilt bike.
 - Story rule kept: his face stays behind the visor until S55; hers is first seen in S39. The liked test clip shows both faces early. Ask the user whether to relax the rule.
+
+### Round 26 — bikes: drawn, not 3D
+- User: "I don't like the 3D version of the bike. That is too bad ... maybe you can use the image of the bike ... an example animation for the bikes", in the style of the drawn leads. The 3D superbike and her_naked are retired for the film.
+- `tests/drawn_bikes/` (14 s, 24 a second): his bike wakes, her bike wakes, he rides, both lamp to lamp.
+  - `parts.py` takes B1d and B2d (side views) apart: body, and wheels rebuilt from their own symmetry (his has 3 spokes, hers 5), so forks and chain stay still while the wheels turn. The rider is cut from R1 and sits on B1d by matching wheelbase; hands, seat and pegs agree within a few pixels.
+  - `act.py`: lamp flicker and start-up shiver, light sliding over the paint, exhaust haze, wet-road mirror, wheel smear, jacket flutter, street-lamp sweep synced to `night_ocean/shot.js`. `road.sh` renders the moving road.
+- Stand-in: the rider is R1 (gold tiger, no red sleeve stripe). Replace with pose prompt 1. HER has no riding drawing yet (pose prompt 2).
+- Side view only. Front, rear and three-quarter shots need their own drawings; the small panels in B1d/B2d are about 260 px wide, too small for full-screen shots.
