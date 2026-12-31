@@ -428,3 +428,9 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 - 10 s scene, 1280x720: HIM close, HER close, both face to face under the moon. Whole act renders in under a minute once the sea exists.
 - Limits: only the drawn angles (front, side, back). Riding, walking, hugging and three-quarter views each need a new drawing of that pose; then the same tools move it.
 - `tests/vroid_leads` stays retired.
+
+### Round 24 — drawn leads, richer and more natural
+- User: "more rich and natural as an animation. But I like this animation." The drawn leads are liked; this is the approved direction for characters unless the user says otherwise.
+- `act2.py` (12 s, 24 a second): settling head moves with roll, hair that arrives late, brows, eye darts and micro movements, lids that follow the gaze, sigh and breath, cheeks in the smile; crisp form shadow that crosses the face as the light passes; loose hair strands; gold petals from HER collar flowers (kept off faces); twinkling city; haze; wet road with reflections; breathing camera and slow push-in. `bg2.sh` adds the in-between sea pictures.
+- Lesson: the richness came from light moving over the drawing and from overlapping timing, not from more detail.
+- Open: the wide shot is the least alive (bodies only sway; arms and legs do not act). That needs limbs cut into parts or new pose drawings.
