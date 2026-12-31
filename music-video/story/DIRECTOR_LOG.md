@@ -421,3 +421,10 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 - `tests/sea_bridge/shot.js`: new 8 s shot from scratch, 24 fps, no old assets. Camera cranes from the waves to the deck; his ember tail-light passes the moon, her gold one catches up and rides beside it (story beat S09-S13). About 25 min on CPU, no credits.
 - Limit found: the skill has no characters. Riders built from simple shapes read well as small dark silhouettes and look like toys up close.
 - Proposed to the user, NOT yet approved: wides as lights and silhouettes, close-ups on helmets/gloves/mirrors/charm, faces only from the user's own drawings with small movements.
+
+### Round 23 — the user's own drawings are the leads
+- User: "I want full characters". Higgsfield account has 0 credits, so image-to-3D was ruled out (nothing generated, nothing spent). New route: animate the user's A1/A3 sheets directly.
+- `tests/drawn_leads/`: `cut.py` lifts the figures off the paper and cleans the ink; `act.py` animates them on twos (iris glance, painted lids for blinks, smile, small head turn by depth warp, breath, hair wind, jacket continued below the sheet's fade-out, night relight with moon edge); `bg.sh` renders the moving sea from `night_ocean/shot.js` with a still camera.
+- 10 s scene, 1280x720: HIM close, HER close, both face to face under the moon. Whole act renders in under a minute once the sea exists.
+- Limits: only the drawn angles (front, side, back). Riding, walking, hugging and three-quarter views each need a new drawing of that pose; then the same tools move it.
+- `tests/vroid_leads` stays retired.

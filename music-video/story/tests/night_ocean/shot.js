@@ -2,13 +2,13 @@
 // it runs on the 3D Animator Lite engine, which is NOT in this repo (licence: no redistribution).
 import { THREE, V, hash, lerp } from 'lite/engine.js';
 import { water, pack } from 'lite/water.js';
-const SECONDS = 5, SPEED = 22, ROAD = 4;
-export default async function (stage) {
-  const moon = V(0.17, 0.092, -1);
+const SECONDS = 5, ROAD = 4;
+export default async function (stage, q) {
+  const Q_ = (k, d) => +(q.get(k) ?? d), SPEED = Q_('v', 22), X0 = Q_('x0', 0), moon = V(Q_('mx', 0.17), Q_('my', 0.092), -1);
   stage.sky({ sun: moon, zenith: [0.006, 0.014, 0.060], horizon: [0.030, 0.045, 0.13], glow: [0.05, 0.06, 0.14], disc: 0, lit: [0.09, 0.11, 0.24], shade: [0.012, 0.018, 0.07], ground: [0.004, 0.006, 0.016], cover: 0.40, thick: 1.0, stars: 5, seed: 0.31 });
   stage.setAir({ haze: [0.0006, 40, 0.75] });
   const all = [];                                       // things that ride along with the camera get moved in at()
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(19, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.95, 0.93, 0.82), fog: false }));
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(Q_('mr', 19), 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.95, 0.93, 0.82), fog: false }));
   stage.scene.add(disc);
   // skyline: boxes with lit windows, three depths
   const N = 560, box = new THREE.BoxGeometry(1, 1, 1), city = new THREE.InstancedMesh(box, new THREE.ShaderMaterial({
@@ -27,7 +27,7 @@ export default async function (stage) {
   for (let i = 0; i < 60; i++) { city.getMatrixAt(i * 9, m); const e = m.elements; reds.setMatrixAt(i, new THREE.Matrix4().makeTranslation(e[12], e[13] + e[5] / 2 + 1.5, e[14] + 9)); }
   reds.frustumCulled = false; stage.scene.add(reds);
   const shore = new THREE.Mesh(new THREE.BoxGeometry(3000, 3, 30), new THREE.MeshBasicMaterial({ color: '#04050d' })); shore.position.set(0, 0.6, -548); stage.scene.add(shore);
-  const eyeX = (t) => SPEED * t;
+  const eyeX = (t) => X0 + SPEED * t;
   water(stage, { loop: SECONDS, waves: 64, longest: 16, steep: 0.030, wind: 0.5, fan: 1.3, foam: 0.05, rows: 1000, cols: 700,
     net: (t) => [pack(1000, -700, 700, (d) => 0.10 + Math.abs(d) * 0.012).map((d) => d + eyeX(t)), pack(700, -900, -6, (d) => 0.08 + Math.abs(d + 6) * 0.010)],
     deep: [0.004, 0.014, 0.045], glow: [0.02, 0.10, 0.16], sunLight: [0.55, 0.53, 0.48], mirror: { far: 420, hide: [] } });
@@ -42,6 +42,6 @@ export default async function (stage) {
   return {
     seconds: SECONDS, shutter: 0.35, look: { exposure: 0.88, contrast: 1.18, colour: 1.18, bloom: [0.20, 0.8, 0.9], grain: 0, corner: 0.25 },
     at(t) { const x = eyeX(t); all.forEach((o) => { o.position.x = x; }); disc.position.set(x + moon.x * 900, moon.y * 900 + 5, -900); },
-    camera: (t) => ({ eye: V(eyeX(t), ROAD + 1.15, 5), look: V(eyeX(t), ROAD + 1.15 - 0.035 * 100, 5 - 100), fov: 21 }),
+    camera: (t) => ({ eye: V(eyeX(t), ROAD + 1.15, 5), look: V(eyeX(t), ROAD + 1.15 - Q_('pitch', 0.035) * 100, 5 - 100), fov: Q_('fov', 21) }),
   };
 }
