@@ -434,3 +434,7 @@ Source: `reports/Weeknd top videos visual study.md` (top 5 by views: Starboy, Sa
 - `act2.py` (12 s, 24 a second): settling head moves with roll, hair that arrives late, brows, eye darts and micro movements, lids that follow the gaze, sigh and breath, cheeks in the smile; crisp form shadow that crosses the face as the light passes; loose hair strands; gold petals from HER collar flowers (kept off faces); twinkling city; haze; wet road with reflections; breathing camera and slow push-in. `bg2.sh` adds the in-between sea pictures.
 - Lesson: the richness came from light moving over the drawing and from overlapping timing, not from more detail.
 - Open: the wide shot is the least alive (bodies only sway; arms and legs do not act). That needs limbs cut into parts or new pose drawings.
+
+### Round 25 — pose prompts
+- User chose "Write pose prompts". `POSE_PROMPTS.md` (built by `POSE_PROMPTS.py`): ten complete prompts on flat green so `cut.py` can lift them cleanly. Order: HIM riding, HER riding, last hug (plus a second picture with his arms closed), a four-pose walk, two expression sheets, arm out, helmet off, waiting on her bike, rebuilt bike.
+- Story rule kept: his face stays behind the visor until S55; hers is first seen in S39. The liked test clip shows both faces early. Ask the user whether to relax the rule.
