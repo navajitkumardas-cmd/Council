@@ -18,6 +18,27 @@ The sea and road pictures use the free 3D Animator Lite skill. Clone https://git
 
 Set `LITE` to that skill folder and `CHROME_PATH` to Chrome. The `.sh` scripts need Git Bash on Windows; `python3` may be called `python` there.
 
+## Windows (the user's PC)
+Install only what is missing, one at a time, after the user says yes (PowerShell):
+
+```powershell
+winget install --id Git.Git -e
+winget install --id Python.Python.3.12 -e
+winget install --id OpenJS.NodeJS.LTS -e
+winget install --id Gyan.FFmpeg -e
+winget install --id Google.Chrome -e
+```
+
+Open a new terminal afterwards so the programs are found, then `python -m pip install numpy opencv-python`. Run the `.sh` scripts in Git Bash with:
+
+```bash
+export PY=python
+export CHROME_PATH="/c/Program Files/Google/Chrome/Application/chrome.exe"
+export LITE="/c/path/to/3d-animator-lite/skills/3d-animator-lite"
+```
+
+Use `python` wherever these notes say `python3`. If Chrome draws without the graphics card, the render script prints "No graphics card here"; it uses `--use-angle=d3d11` on Windows by itself. Keep the project out of OneDrive folders: thousands of pictures would sync.
+
 ## Check that it works (pictures and clips are not in git, so make them again)
 1. `story/tests/drawn_leads`: `mkdir -p out`, `python3 cut.py`, `./bg.sh`, `./bg2.sh`, `python3 act2.py 0 288`
 2. `ffmpeg -framerate 24 -i out/g_%03d.png -pix_fmt yuv420p -crf 15 out/drawn_leads_v2.mp4`
